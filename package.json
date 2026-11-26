@@ -9,6 +9,6 @@
     "test:mobile": "cypress run --e2e --config viewportWidth=390,viewportHeight=844"
   },
   "devDependencies": {
-    "cypress": "^13.17.0"
+    "cypress": "^16.4.0"
   }
 }
