@@ -5,7 +5,7 @@ describe("Diário", () => {
   });
 
   it("lista todos os dias registrados", () => {
-    cy.get("#count").should("have.text", "35 de 35 dias");
+    cy.get("#count").should("have.text", "35 dias registrados");
     cy.get("#list article.day").should("have.length", 35);
   });
 
@@ -30,9 +30,8 @@ describe("Diário", () => {
     cy.get("#list").should("contain", "Nenhum dia corresponde aos filtros.");
   });
 
-  it("filtra por tipo de atividade com os chips", () => {
-    cy.get('#chips .chip[data-t="M"]').as("chip").should("have.attr", "aria-pressed", "false").click();
-    cy.get("@chip").should("have.attr", "aria-pressed", "true");
+  it("filtra por tipo de atividade", () => {
+    cy.filtrar("Tipo de atividade", "Melhorias sugeridas");
     cy.get("#count").should("have.text", "7 de 35 dias");
     cy.get("#list article.day:visible").each(($dia) => {
       cy.wrap($dia).find(".tag.t-M").should("exist");
@@ -40,39 +39,39 @@ describe("Diário", () => {
   });
 
   it("filtra por time e por cliente", () => {
-    cy.get("#fPhase").select("Implantação");
+    cy.filtrar("Time", "Implantação");
     cy.get("#count").should("have.text", "8 de 35 dias");
 
-    cy.get("#fPhase").select("Todos os times");
-    cy.get("#fOs").select("UFVS");
+    cy.filtrar("Time", "Todos os times");
+    cy.filtrar("Cliente", "UFVS");
     cy.get("#count").should("have.text", "12 de 35 dias");
     cy.get("#list article.day:visible .os").should("contain", "UFVS");
   });
 
-  it("Limpar desfaz todos os filtros de uma vez", () => {
+  it("Limpar filtros desfaz tudo de uma vez", () => {
     cy.get("#q").type("UFVS");
-    cy.get('#chips .chip[data-t="V"]').click();
-    cy.get("#fPhase").select("Customização");
-    cy.get("#count").invoke("text").should("not.eq", "35 de 35 dias");
+    cy.filtrar("Time", "Customização");
+    cy.get("#count").invoke("text").should("not.eq", "35 dias registrados");
 
     cy.get("#clear").click();
     cy.get("#q").should("have.value", "");
     cy.get("#fPhase").should("have.value", "");
     cy.get('#chips .chip[aria-pressed="true"]').should("not.exist");
-    cy.get("#count").should("have.text", "35 de 35 dias");
+    cy.get("#count").should("have.text", "35 dias registrados");
   });
 
   it("abre um dia e depois expande e recolhe todos", () => {
-    cy.get("#list article.day").first().as("dia");
-    cy.get("@dia").find(".day-body").should("not.be.visible");
-    cy.get("@dia").find(".day-head").click();
-    cy.get("@dia").find(".day-head").should("have.attr", "aria-expanded", "true");
-    cy.get("@dia").find(".day-body").should("be.visible").and("contain", "Atividades realizadas");
-
     cy.get("#expAll").click().should("have.text", "Recolher tudo");
     cy.get("#list .day-body:visible").should("have.length", 35);
     cy.get("#expAll").click();
     cy.get("#list .day-body:visible").should("have.length", 0);
+
+    cy.get("#list .mhead").first().click();
+    cy.get("#list article.day").first().as("dia");
+    cy.get("@dia").find(".day-body").should("not.be.visible");
+    cy.get("@dia").find(".day-head").click();
+    cy.get("@dia").find(".day-head").should("have.attr", "aria-expanded", "true");
+    cy.get("@dia").find(".day-body").should("be.visible");
   });
 
   it("troca para o calendário e volta para a lista", () => {

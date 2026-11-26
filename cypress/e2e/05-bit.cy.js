@@ -1,10 +1,11 @@
 describe("Bit, o agente do relatório", () => {
   beforeEach(() => cy.abrirRelatorio());
 
-  it("abre o chat ao clicar no Bit e fecha com Esc", () => {
+  it("abre o chat ao tocar no Bit, já falando, e fecha com Esc", () => {
     cy.get("#bitChat:visible").should("not.exist");
     cy.get("#mascotBtn").click();
     cy.get("#bitChat").should("be.visible").and("have.attr", "role", "dialog");
+    cy.get("#bitChat .bc-m").should("have.length.greaterThan", 0);
     cy.get("#bcTxt").should("be.focused");
     cy.get("#bcTxt").type("{esc}");
     cy.get("#bitChat:visible").should("not.exist");
@@ -28,5 +29,23 @@ describe("Bit, o agente do relatório", () => {
       expect(Number(total)).to.be.greaterThan(0);
       expect(passaram, "testes que passaram").to.eq(total);
     });
+  });
+});
+
+describe("Tarefas", () => {
+  beforeEach(() => {
+    cy.abrirRelatorio();
+    cy.abrirAba("Tarefas");
+  });
+
+  it("lê as tarefas citadas no texto dos dias", () => {
+    cy.get("#taskCards").should("contain", "UFVS").and("contain", "Tarefa");
+  });
+
+  it("o Bit revisa os dias e as tarefas só entram depois de confirmar", () => {
+    cy.get("[data-tkrev]").click();
+    cy.get(".tk-rev", { timeout: 30000 }).should("contain", "O Bit leu");
+    cy.get(".tk-rev [data-trok]").first().click();
+    cy.get(".tk-rev").should("contain", "Confirmado");
   });
 });

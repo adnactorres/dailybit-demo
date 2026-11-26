@@ -1,11 +1,12 @@
 describe("Agenda", () => {
   beforeEach(() => cy.abrirRelatorio());
 
-  it("mostra compromissos de hoje, próximos dias e o reporte da daily", () => {
+  it("mostra eventos, próximos dias, lembretes e o meu reporte", () => {
     cy.get("#agn").within(() => {
-      cy.contains("h3", "Compromissos de hoje");
+      cy.contains("h3", "Eventos");
       cy.contains("h3", "Próximos dias");
-      cy.contains("h3", "Meu reporte para a daily");
+      cy.contains("h3", "Lembretes");
+      cy.contains("h3", "Meu reporte");
       cy.get(".agn-ev").should("have.length.greaterThan", 0);
     });
   });
@@ -17,7 +18,7 @@ describe("Agenda", () => {
   });
 
   it("agrupa o reporte por squad", () => {
-    cy.get("#agn .agn-g").contains("b", "Squad Atlas")
+    cy.get("#agn .agn-g").contains("Squad Atlas")
       .parents(".agn-g")
       .should("contain", "UFVS · 15");
   });
@@ -27,49 +28,34 @@ describe("Agenda", () => {
     cy.get('#agn .agn-ask button[data-agnsq="Squad Atlas"]').click();
 
     cy.get("#agn .agn-ask").should("not.exist");
-    cy.get("#agn .agn-g").contains("b", "Squad Atlas")
+    cy.get("#agn .agn-g").contains("Squad Atlas")
       .parents(".agn-g")
       .should("contain", "UECV · 5")
       .and("contain", "UFVS · 15");
   });
 
   it("adiciona um lembrete e só remove depois de confirmar", () => {
-    const daqui3dias = new Date(Date.now() + 3 * 864e5);
-    const data = [
-      daqui3dias.getFullYear(),
-      String(daqui3dias.getMonth() + 1).padStart(2, "0"),
-      String(daqui3dias.getDate()).padStart(2, "0"),
-    ].join("-");
+    cy.get("#agn [data-agnnew=lem]").click();
+    cy.get("#ev-t").should("have.value", "lembrete");
+    cy.get("#ev-ti").type("Revisar casos de teste");
+    cy.get("#evSave").click();
 
-    cy.get("#agn .agn-row").its("length").then((antes) => {
-      cy.get("#fabBtn").click();
-      cy.get("[data-fab=lem]").click();
-      cy.get("#ev-d").clear().type(data);
-      cy.get("#ev-h").type("16:00");
-      cy.get("#ev-t").select("Planning");
-      cy.get("#ev-ti").type("Revisar casos de teste");
-      cy.get("#evSave").click();
-      cy.get("#evStatus").should("have.text", "Lembrete salvo.");
+    const linha = () => cy.contains("#agn .lem-row", "Revisar casos de teste");
+    linha().should("exist");
 
-      cy.get("#agn .agn-row").should("have.length", antes + 1);
-      const linha = () => cy.contains("#agn .agn-row", "Revisar casos de teste");
-      linha().should("contain", "16h00");
+    // A Agenda é redesenhada a cada clique, então o botão é buscado de novo em cada passo.
+    // O primeiro clique só pede confirmação.
+    linha().find(".agn-del").click();
+    linha().find(".agn-del").should("have.text", "Remover?");
+    linha().should("exist");
 
-      // A Agenda é redesenhada a cada clique, então o botão é buscado de novo em cada passo.
-      // O primeiro clique só pede confirmação.
-      linha().find(".agn-del").click();
-      linha().find(".agn-del").should("have.text", "Remover?");
-      cy.get("#agn .agn-row").should("have.length", antes + 1);
-
-      linha().find(".agn-del").click();
-      cy.get("#agn .agn-row").should("have.length", antes);
-      cy.get("#agn").should("not.contain", "Revisar casos de teste");
-    });
+    linha().find(".agn-del").click();
+    cy.get("#agn").should("not.contain", "Revisar casos de teste");
   });
 
   it("Ver registro completo abre o dia no Diário", () => {
-    cy.get("#agn [data-goday]").invoke("attr", "data-goday").then((data) => {
-      cy.get("#agn [data-goday]").click();
+    cy.get("#agn [data-goday]").first().invoke("attr", "data-goday").then((data) => {
+      cy.get("#agn [data-goday]").first().click();
       cy.painelVisivel("diario");
       cy.get(`#d-${data} .day-head`).should("have.attr", "aria-expanded", "true");
     });

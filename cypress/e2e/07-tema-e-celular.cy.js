@@ -3,14 +3,17 @@ describe("Tema escuro", () => {
 
   it("alterna entre claro e escuro", () => {
     cy.get("html").should("not.have.attr", "data-theme", "dark");
-    cy.get("#themeBtn").should("contain", "Tema escuro").click();
+    cy.get("#themeBtn").should("have.attr", "aria-label").and("contain", "Mudar para o tema escuro");
+    cy.trocarTema();
     cy.get("html").should("have.attr", "data-theme", "dark");
-    cy.get("#themeBtn").should("contain", "Tema claro").click();
+    cy.get("#themeBtn").should("have.attr", "aria-label").and("contain", "Mudar para o tema claro");
+    cy.get("#themeBtn").click();
     cy.get("html").should("not.have.attr", "data-theme", "dark");
   });
 
   it("lembra o tema escolhido ao recarregar", () => {
-    cy.get("#themeBtn").click();
+    cy.trocarTema();
+    cy.get("html").should("have.attr", "data-theme", "dark");
     cy.reload();
     cy.get("html").should("have.attr", "data-theme", "dark");
   });
@@ -23,7 +26,7 @@ describe("No celular", () => {
   });
 
   it("não cria rolagem horizontal em nenhuma aba", () => {
-    ["Agenda", "Diário", "Indicadores", "Clientes", "Dados do estágio", "Acadêmico"].forEach((aba) => {
+    ["Agenda", "Diário", "Indicadores", "Tarefas", "Estágio", "Acadêmico"].forEach((aba) => {
       cy.abrirAba(aba);
       cy.document().then((doc) => {
         expect(doc.documentElement.scrollWidth, `largura na aba ${aba}`).to.be.at.most(
@@ -31,6 +34,13 @@ describe("No celular", () => {
         );
       });
     });
+  });
+
+  it("o menu abre numa gaveta pelo semicírculo e fecha ao tocar fora", () => {
+    cy.get(".md-tab").should("have.attr", "aria-expanded", "false").click();
+    cy.get(".sbar.md-open").should("be.visible");
+    cy.get(".md-scrim.on").click("right");
+    cy.get(".sbar.md-open").should("not.exist");
   });
 
   it("o chat do Bit cabe na tela", () => {

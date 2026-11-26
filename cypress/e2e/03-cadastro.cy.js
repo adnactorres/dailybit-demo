@@ -1,9 +1,7 @@
 describe("Cadastro de um dia", () => {
   beforeEach(() => {
     cy.abrirRelatorio();
-    cy.get("#fabBtn").click().should("have.attr", "aria-expanded", "true");
-    cy.get("[data-fab=dia]").click();
-    cy.painelVisivel("cadastrar");
+    cy.abrirCadastro();
   });
 
   it("identifica cliente, squad e tipo pelo texto digitado", () => {
@@ -14,20 +12,23 @@ describe("Cadastro de um dia", () => {
       .and("contain", "Validação");
   });
 
-  it("salva um dia novo e ele aparece no Diário", () => {
+  it("salva um dia novo, ele aparece no Diário e o Bit sugere as tarefas citadas", () => {
     cy.get("#f-d").invoke("val").then((data) => {
       cy.get(`#d-${data}`).should("not.exist");
 
-      cy.get("#f-txt").type("Executei os cenários da tarefa 1 da UECV 5.");
+      cy.get("#f-txt").type("Validei a tarefa 1 da UECV 5.");
       cy.get("#f-err").type("Botão de salvar fica ativo com campo obrigatório vazio.");
       cy.get("#saveBtn").click();
       cy.get("#saveStatus").should("have.text", "Dia salvo.");
 
+      // o Bit lê o texto e pede confirmação antes de registrar a tarefa
+      cy.get("#evSug").should("contain", "Tarefas que o Bit encontrou").and("contain", "UECV");
+      cy.get("#evSug [data-tsok]").first().click();
+      cy.get("#evSug").should("contain", "Confirmada");
+
       cy.abrirAba("Diário");
-      cy.get("#count").should("have.text", "36 de 36 dias");
-      cy.get(`#d-${data}`)
-        .should("exist")
-        .and("contain", "Executei os cenários da tarefa 1 da UECV 5.");
+      cy.get("#count").should("have.text", "36 dias registrados");
+      cy.get(`#d-${data}`).should("exist").and("contain", "Validei a tarefa 1 da UECV 5.");
     });
   });
 
@@ -35,15 +36,15 @@ describe("Cadastro de um dia", () => {
     cy.abrirAba("Diário");
     cy.get("#list article.day").first().invoke("attr", "id").then((id) => {
       const data = id.replace("d-", "");
-      cy.get("#fabBtn").click();
-      cy.get("[data-fab=dia]").click();
+      cy.abrirAba("Agenda");
+      cy.abrirCadastro();
       cy.get("#f-d").clear().type(data).trigger("change");
       cy.get("#saveStatus").should("have.text", "Registro deste dia carregado para edição.");
       cy.get("#f-txt").should("contain", "Validei a tarefa 5 da UFVS 15");
 
       cy.get("#saveBtn").click();
       cy.abrirAba("Diário");
-      cy.get("#count").should("have.text", "35 de 35 dias");
+      cy.get("#count").should("have.text", "35 dias registrados");
     });
   });
 
@@ -61,6 +62,6 @@ describe("Cadastro de um dia", () => {
     cy.get("#saveStatus").should("have.text", "Dia salvo.");
     cy.reload();
     cy.abrirAba("Diário");
-    cy.get("#count").should("have.text", "35 de 35 dias");
+    cy.get("#count").should("have.text", "35 dias registrados");
   });
 });
