@@ -23,13 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # serve a página por HTTP, como no GitHub Pages
+      - name: Servir a página
+        run: |
+          nohup npx --yes http-server@14 -p 8080 -a 127.0.0.1 -s > /tmp/servidor.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/index.html > /dev/null && exit 0; sleep 1; done
+          exit 1
+
       - name: Rodar os testes
         uses: cypress-io/github-action@v6
         with:
           browser: chrome
-          # serve a página como num site de verdade (igual ao GitHub Pages)
-          start: npx --yes http-server@14 -p 8080 -a 127.0.0.1 -s
-          wait-on: http://127.0.0.1:8080
           config: ${{ matrix.config }}
 
       - name: Guardar prints das falhas
