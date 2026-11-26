@@ -12,7 +12,7 @@ O **DailyBit** é o relatório interativo que eu uso no meu estágio em testes d
 
 - Todo estágio pede um relatório, então, desde o primeiro dia, eu anotava num caderno o que fazia e o que estava aprendendo. Com o tempo, passei a digitar num documento, que era mais rápido, mas as anotações continuavam sendo um texto corrido, difícil de acompanhar ao longo das semanas.
 - Meu estágio é bem dinâmico: trabalho em várias ordens de serviço (OS) de squads diferentes, com dailies em horários próximos. Toda manhã eu precisava lembrar de qual squad era cada OS e o horário de cada daily, e ainda reler meus registros do dia anterior para montar o reporte de cada uma.
-- Cada OS chega em PDF, com várias tarefas, e para cada uma eu escrevo cenários de teste. Depois preciso lembrar o que já validei, o que devolvi e o que está esperando.
+- Cada OS chega em PDF, com várias tarefas, e para cada uma eu escrevo cenários de teste. Depois, eu precisava lembrar o que já tinha validado, o que tinha devolvido e o que estava esperando.
 - Para achar um registro antigo, eu tinha que reler tudo.
 
 ## O Bit, o agente da página
