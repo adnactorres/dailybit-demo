@@ -109,5 +109,8 @@ Construí o DailyBit com o Claude, por desenvolvimento assistido por IA: eu leva
 
 ## Autora
 
-Adna Carolinne Torres, estudante de Análise e Desenvolvimento de Sistemas e estagiária de testes de software.
+Sou Adna Carolinne Torres, estudante de Análise e Desenvolvimento de Sistemas e estagiária de testes de software (QA).
+
+Sou formada em medicina veterinária, mas a curiosidade, a atenção aos detalhes e a facilidade com tecnologia me trouxeram para a área, e hoje são essas mesmas qualidades que uso no dia a dia de QA.
+
 [LinkedIn](https://www.linkedin.com/in/adna-carolinne-torres)
