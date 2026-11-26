@@ -15,9 +15,9 @@ jobs:
       matrix:
         include:
           - tela: computador
-            config: baseUrl=http://localhost:8080,viewportWidth=1280,viewportHeight=900
+            config: baseUrl=http://127.0.0.1:8080,viewportWidth=1280,viewportHeight=900
           - tela: celular
-            config: baseUrl=http://localhost:8080,viewportWidth=390,viewportHeight=844
+            config: baseUrl=http://127.0.0.1:8080,viewportWidth=390,viewportHeight=844
     env:
       TZ: America/Fortaleza
     steps:
@@ -28,8 +28,8 @@ jobs:
         with:
           browser: chrome
           # serve a página como num site de verdade (igual ao GitHub Pages)
-          start: npx --yes http-server@14 -p 8080 -s
-          wait-on: http://localhost:8080
+          start: npx --yes http-server@14 -p 8080 -a 127.0.0.1 -s
+          wait-on: http://127.0.0.1:8080
           config: ${{ matrix.config }}
 
       - name: Guardar prints das falhas
