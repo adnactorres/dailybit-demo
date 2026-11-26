@@ -5952,11 +5952,16 @@ window.RELAT={chatOk:bcOk,chatToggle:bcToggle,bitSay:bitSay,bitOpen:bitOpen,sqTe
     var P={x:Math.max(24,Math.min(W-24,L.x+dir*dist)),y:Math.max(40,Math.min(H-40,L.y+r.height*.28))};
     var bs=Math.max(16,Math.min(24,26*sc));
     /* trajeto: curva suave com passinhos, freando no fim */
-    var S={x:dir<0?-24:W+24,y:Math.max(40,Math.min(H-40,P.y+(Math.random()*2-1)*100))};
+    /* entra pela borda mais próxima do ponto de parada (nunca pelo lado do Bit), para o caminho ser curto */
+    var eds=[{d:P.y,s:function(){return {x:Math.max(24,Math.min(W-24,P.x+dir*(50+Math.random()*90))),y:-24}}},
+             {d:H-P.y,s:function(){return {x:Math.max(24,Math.min(W-24,P.x+dir*(50+Math.random()*90))),y:H+24}}},
+             {d:dir<0?P.x:W-P.x,s:function(){return {x:dir<0?-24:W+24,y:Math.max(40,Math.min(H-40,P.y+(Math.random()*2-1)*80))}}}];
+    eds.sort(function(a,b){return a.d-b.d});
+    var S=eds[0].s();
     var vx=P.x-S.x,vy=P.y-S.y,len=Math.hypot(vx,vy)||1,px=-vy/len,py=vx/len,o1=(Math.random()<.5?-1:1)*(18+Math.random()*26),o2=-o1*.7;
     var P1={x:S.x+vx*.33+px*o1,y:S.y+vy*.33+py*o1},P2={x:S.x+vx*.7+px*o2,y:S.y+vy*.7+py*o2};
     function bz(t){var u=1-t;return {x:u*u*u*S.x+3*u*u*t*P1.x+3*u*t*t*P2.x+t*t*t*P.x,y:u*u*u*S.y+3*u*u*t*P1.y+3*u*t*t*P2.y+t*t*t*P.y}}
-    var N=80,pts=[],kf=[],ang=0,D=Math.max(1500,Math.min(2600,len/0.12));
+    var N=80,pts=[],kf=[],ang=0,D=Math.max(1400,Math.min(2800,len/0.1));
     for(var i=0;i<=N;i++){var uu=i/N,tt=uu<.8?uu*.9/.8:.9+(1-Math.pow(1-(uu-.8)/.2,2))*.1,p0=bz(tt),w=Math.sin(uu*len/9)*2.6*(1-Math.pow(uu,5));pts.push({x:p0.x+px*w,y:p0.y+py*w})}
     for(i=0;i<=N;i++){var a=pts[Math.max(0,i-1)],b=pts[Math.min(N,i+1)];if(Math.hypot(b.x-a.x,b.y-a.y)>.3)ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;
       kf.push({transform:"translate("+(pts[i].x-bs/2)+"px,"+(pts[i].y-bs/2)+"px) rotate("+ang.toFixed(1)+"deg)"})}
