@@ -2818,7 +2818,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
       <tbody>
         <tr><td>Alguém toca nele</td><td>Abre a conversa e fala lá dentro: cumprimenta conforme a hora e informa o próximo compromisso do dia.</td></tr>
         <tr><td>Alguém arrasta o Bit</td><td>Ele gruda na borda mais próxima e lembra o lugar escolhido.</td></tr>
-        <tr><td>Alguém arremessa o Bit</td><td>Ele voa para o lado do movimento, quica na borda e fica tonto por alguns segundos, com os olhos apertados e estrelinhas girando na cabeça.</td></tr>
+        <tr><td>Alguém arremessa o Bit</td><td>Ele voa para o lado do movimento, gruda na borda e fica tonto por alguns segundos, com os olhos apertados e estrelinhas girando na cabeça.</td></tr>
         <tr><td>Um dia é salvo</td><td>Pula, solta confete e comemora o registro.</td></tr>
         <tr><td>Um erro é anotado no formulário</td><td>Fica com a expressão triste, balança e lembra de registrar os detalhes do bug.</td></tr>
         <tr><td>Uma melhoria é sugerida</td><td>Comemora a ideia.</td></tr>
@@ -6372,7 +6372,7 @@ window.RELAT={chatOk:bcOk,chatToggle:bcToggle,bitSay:bitSay,bitOpen:bitOpen,sqTe
       if(!was)return;
       justDragged=Date.now();
       var r=mbit.getBoundingClientRect(),p={side:(r.left+r.width/2)<vw()/2?"l":"r",y:Math.max(0,Math.min(1,r.top/vh()))};
-      /* arremesso: soltou rápido, ele voa para o lado do movimento, quica na borda e fica tonto */
+      /* arremesso: soltou rápido, ele voa para o lado do movimento, gruda na borda e fica tonto */
       var now=performance.now(),q=tr.filter(function(a){return now-a.t<120}),vx=0,vy=0;
       if(q.length>=2){var qa=q[0],qb=q[q.length-1],dt=Math.max(16,qb.t-qa.t);vx=(qb.x-qa.x)/dt;vy=(qb.y-qa.y)/dt}
       var thr=Math.hypot(vx,vy)>.9;
