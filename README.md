@@ -1,8 +1,8 @@
-# Relatório de Estágio com IA (demo)
+# DailyBit (demo)
 
 [![Testes Cypress](https://github.com/adnactorres/relatorio-estagio-demo/actions/workflows/cypress.yml/badge.svg)](https://github.com/adnactorres/relatorio-estagio-demo/actions/workflows/cypress.yml)
 
-Versão de demonstração do relatório interativo que eu uso no meu estágio em testes de software (QA). Ele registra o dia a dia, prepara a daily e tem um agente de IA, o **Bit**, que responde perguntas sobre os registros e executa ações na página.
+O **DailyBit** é o relatório interativo que eu uso no meu estágio em testes de software (QA). Ele registra o dia a dia, prepara a daily, acompanha as tarefas de cada ordem de serviço e tem um agente de IA, o **Bit**, que responde perguntas sobre os registros e executa ações na página.
 
 **Ver funcionando:** https://adnactorres.github.io/relatorio-estagio-demo/
 
@@ -11,20 +11,9 @@ Versão de demonstração do relatório interativo que eu uso no meu estágio em
 ## O problema
 
 - Meu relatório diário era um texto corrido, difícil de ler e de acompanhar ao longo das semanas.
-- Trabalho em ordens de serviço (OS) de squads diferentes, com dailies em horários próximos. Toda manhã eu precisava descobrir de qual participar e planejar o meu reporte para cada OS.
+- Trabalho em ordens de serviço (OS) de squads diferentes, com dailies em horários próximos. Toda manhã eu precisava descobrir de qual participar e montar o meu reporte para cada OS.
+- Cada OS chega em PDF, com várias tarefas, e para cada uma eu escrevo cenários de teste. Depois preciso lembrar o que já validei, o que devolvi e o que está esperando.
 - Para achar um registro antigo (um erro, um cliente, uma tarefa validada) eu precisava reler tudo.
-
-## O que o relatório faz
-
-| Área | O que tem |
-| --- | --- |
-| Agenda | Compromissos de hoje com as dailies e a indicação de qual participar pela OS do dia anterior, próximos dias e o meu reporte para a daily, agrupado por squad. Quando não sabe de qual squad é uma OS, a página pergunta. |
-| Diário | Um cartão por dia, com busca e filtros por time, cliente e tipo de atividade, em lista ou em calendário |
-| Indicadores | Números do estágio: dias registrados, clientes, erros, melhorias e bloqueios |
-| Clientes | Dias trabalhados por cliente e por ordem de serviço |
-| Dados do estágio | Informações do termo de compromisso e dos módulos do sistema |
-| Acadêmico | Provas e prazos da faculdade |
-| Botão + | Cadastra um dia, por formulário que identifica clientes, OS e tipo de atividade a partir do texto, ou cria um lembrete. Também dá para clicar em um dia vazio do calendário. |
 
 ## O Bit, o agente da página
 
@@ -32,7 +21,7 @@ O Bit recebe a mensagem, consulta os dados do relatório e, quando precisa agir,
 
 | Ferramenta | O que faz |
 | --- | --- |
-| `adicionar_lembrete` | Cria um lembrete na agenda. Se faltar a data, o Bit pergunta antes. |
+| `adicionar_lembrete` | Cria um lembrete na agenda. Se faltar a data ou o assunto, o Bit pergunta antes. |
 | `registrar_dia` | Salva o registro de um dia, só depois de mostrar o resumo e receber a confirmação. |
 | `registrar_pedido` | Anota um pedido de mudança na página. O Bit não altera o relatório sozinho. |
 
@@ -42,37 +31,42 @@ Regras que defini para ele:
 - Não inventar datas, clientes, ordens de serviço ou números.
 - Perguntar quando falta informação e pedir confirmação antes de salvar.
 - Nunca dizer que mudou a página.
+- Respostas curtas, porque o relatório é lido no celular.
 
-### Um mascote com personalidade
+O Bit também é um personagem: um banco de dados azul de três discos segurando um gráfico. Ele fica flutuando na tela (dá para arrastar, ele gruda na borda mais próxima e lembra o lugar), fala dentro do chat quando alguém toca nele, comemora quando um dia é salvo, fica preocupado quando há bloqueio e muda conforme a hora e a época do ano. As versões temáticas mudam só a aparência, e as animações são desligadas para quem prefere reduzir movimento.
 
-O Bit não é só o chat: é um personagem, um banco de dados azul de três discos segurando um gráfico, que vive no cabeçalho e reage ao que acontece na página.
+**Modo simulado:** no relatório real, quem responde no chat é o Claude. Aqui no GitHub Pages não há modelo de IA por trás: o Bit responde com regras fixas e avisa que a resposta é simulada.
 
-- **Muda ao longo do dia e do ano:** toma cafezinho no começo do expediente, dorme à noite, fica preocupado quando o dia tem bloqueio e ganha versões de Halloween, Natal, Ano Novo e aniversário.
-- **Reage ao que é registrado:** comemora com confete quando um dia é salvo, fica triste quando um erro é anotado e acompanha o preenchimento do formulário de um cantinho da tela.
-- **Tem um easter egg** para quem clicar nele várias vezes seguidas.
+## IA aplicada ao trabalho de QA
 
-Por que ter um mascote em uma ferramenta de trabalho:
+| O quê | Como funciona |
+| --- | --- |
+| Do PDF da OS aos cenários | Na aba **Tarefas**, envio o PDF da ordem de serviço. A página lê o texto e a IA separa as tarefas e escreve cenários de teste em BDD, em português (Dado, Quando, Então). Eu reviso, ajusto e levo para o Jira. |
+| Tarefas lidas do texto | O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas, com a situação de cada uma. Ao salvar um dia, o Bit sugere as tarefas que encontrou e nada entra sem a minha confirmação. Dias antigos podem ser revisados em lote com **Revisar com o Bit**. |
+| Reporte para a daily | O último dia registrado vira um reporte curto, agrupado por squad, pronto para copiar. Quando não sabe de qual squad é uma OS, a página pergunta, e a resposta passa a valer para os próximos dias. |
+| Testes do Bit | Um agente também precisa de casos de teste. A página **O Bit** tem nove casos, um para cada regra: cada um envia uma mensagem ao Bit, ao vivo, e confere a resposta e a ferramenta chamada. Durante os testes as ferramentas rodam em modo de ensaio, sem gravar nada. |
 
-- **Registrar o dia vira um hábito mais leve.** Um diário só funciona se for preenchido todo dia, e uma reação simpática ao salvar ajuda nisso.
-- **O retorno é imediato e não interrompe.** O Bit mostra que algo foi salvo ou que um bloqueio foi registrado sem abrir janelas.
-- **O agente tem um rosto.** Quem conversa no chat é o mesmo personagem que reage na página, então fica claro quem está respondendo.
-- **É divertido.** Uma ferramenta usada todo dia pode ter um pouco de alegria.
+Nesta demo, os cenários e as tarefas são gerados por regras fixas, para mostrar o fluxo sem depender de um modelo.
 
-As animações são desligadas para quem configurou o sistema para reduzir movimento, e as versões temáticas mudam só a aparência: as respostas do Bit continuam limitadas aos dados do relatório. Todas as versões aparecem lado a lado na página **O Bit**.
+## O que tem na página
 
-### Testes do Bit
+| Aba | O que tem |
+| --- | --- |
+| Agenda | Eventos do dia com as dailies e a indicação de qual participar pela OS do dia anterior, próximos dias, lembretes e o meu reporte. A partir das 18h, mostra o próximo dia útil. |
+| Diário | Um cartão por dia, com busca e filtros por time, cliente e tipo de atividade, em lista ou em calendário. Cadastro de dias com detecção de cliente, OS, squad e tipo de atividade a partir do texto. |
+| Indicadores | Números do estágio: dias registrados, clientes, erros, melhorias e bloqueios |
+| Tarefas | Tarefas por OS, com situação, cenários de teste e importação do PDF da OS |
+| Estágio | Dados dos termos de compromisso e dos módulos do sistema |
+| Acadêmico | Disciplinas, provas e prazos da faculdade |
 
-A página **O Bit** traz nove casos de teste, um para cada regra. Ao rodar, cada caso é enviado ao Bit na conversa, ao vivo, e a página confere a resposta e a ferramenta chamada. Durante os testes, as ferramentas rodam em modo de ensaio e não gravam nada.
-
-### Modo simulado
-
-No relatório real, quem responde no chat e resume os dias é o Claude. Aqui no GitHub Pages não há modelo de IA por trás: o Bit responde com regras fixas e avisa que a resposta é simulada. Os casos de teste são os mesmos nos dois modos.
-
-## Outras páginas da demo
+No menu também ficam as páginas de **bastidores**:
 
 - **Como foi feito:** a dor, o antes e depois, o fluxo do agente e a divisão de trabalho entre mim e a IA.
+- **O Bit:** todas as versões do mascote, como ele reage e os testes do agente.
 - **SQL:** os dados do diário em cinco tabelas, com consultas prontas e um campo para escrever um `SELECT`.
 - **Próximas automações:** duas automações projetadas (agenda do Google Workspace e painel de validação a partir do Jira) e um protótipo que classifica os erros do diário e gera um checklist de revisão.
+
+O DailyBit tem tema claro e escuro e foi pensado primeiro para o celular: lá o menu abre numa gaveta lateral pelo semicírculo com os bits; no computador, a barra lateral pode ser recolhida pelo mesmo semicírculo.
 
 ## Testes automatizados (Cypress)
 
@@ -80,13 +74,13 @@ Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](ht
 
 | Arquivo | O que verifica |
 | --- | --- |
-| `01-navegacao` | Cada aba mostra só o seu painel, os links do topo abrem as páginas de bastidores e o aviso de demonstração abre e fecha |
-| `02-diario` | Ordem dos dias, busca, chips de tipo, filtros de time e cliente, botão Limpar, expandir e recolher, troca para o calendário |
-| `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, salvar um dia novo, editar um dia existente sem duplicar, data obrigatória e nada salvo ao recarregar |
+| `01-navegacao` | Cada aba mostra só o seu painel, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
+| `02-diario` | Ordem dos dias, busca, filtros de tipo, time e cliente, botão Limpar, expandir e recolher, troca para o calendário |
+| `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória e nada salvo ao recarregar |
 | `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar |
-| `05-bit` | Chat abre e fecha com Esc, responde com os números do relatório e os testes da página do Bit passam |
+| `05-bit` | Chat abre e fecha com Esc, responde com os números do relatório, testes da página do Bit e revisão das tarefas lidas do texto |
 | `06-sql-e-checklist` | Consultas prontas, recusa de comandos que não são `SELECT` e checklist gerado a partir dos erros |
-| `07-tema-e-celular` | Tema escuro e lembrado ao recarregar, sem rolagem horizontal no celular |
+| `07-tema-e-celular` | Tema escuro lembrado ao recarregar, gaveta do menu no celular, chat que cabe na tela e nenhuma rolagem horizontal |
 
 Como as datas da demo acompanham o dia de hoje, os testes não usam datas fixas: leem a data da própria página.
 
@@ -104,12 +98,13 @@ npm run cy:open   # abre o Cypress para ver os testes rodando
 
 ## Como foi construído
 
-Construí o relatório com o Claude, por desenvolvimento assistido por IA: eu levantei o problema, defini os requisitos e as regras do Bit, testei cada entrega e pedi as correções; o Claude escreveu o código.
+Construí o DailyBit com o Claude, por desenvolvimento assistido por IA: eu levantei o problema, defini os requisitos e as regras do Bit, testei cada entrega e pedi as correções; o Claude escreveu o código.
 
 - HTML, CSS e JavaScript, sem framework
 - Cypress e GitHub Actions para os testes end-to-end
+- [PDF.js](https://mozilla.github.io/pdf.js/) para ler o texto do PDF da OS
 - [AlaSQL](https://github.com/AlaSQL/alasql) (licença MIT) para as consultas SQL no navegador
-- Claude como modelo do agente e dos resumos na versão real
+- Claude como modelo do agente, dos resumos e dos cenários na versão real
 
 ## Autora
 
