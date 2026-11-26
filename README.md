@@ -8,12 +8,12 @@ O **DailyBit** é o relatório interativo que eu uso no meu estágio em testes d
 
 > Todos os dados desta demo são fictícios: empresa, clientes, pessoas e ordens de serviço foram inventados, e as datas são recalculadas a partir do dia em que a página é aberta. Nada do que você digitar é salvo.
 
-## O problema
+## A dificuldade
 
-- Meu relatório diário era um texto corrido, difícil de ler e de acompanhar ao longo das semanas.
-- Trabalho em ordens de serviço (OS) de squads diferentes, com dailies em horários próximos. Toda manhã eu precisava descobrir de qual participar e montar o meu reporte para cada OS.
+- Todo estágio pede um relatório, então, desde o primeiro dia, eu anotava num caderno o que fazia e o que estava aprendendo. Com o tempo, passei a digitar num documento, que era mais rápido, mas as anotações continuavam sendo um texto corrido, difícil de acompanhar ao longo das semanas.
+- Meu estágio é bem dinâmico: trabalho em várias ordens de serviço (OS) de squads diferentes, com dailies em horários próximos. Toda manhã eu precisava lembrar de qual squad era cada OS e o horário de cada daily, e ainda reler meus registros do dia anterior para montar o reporte de cada uma.
 - Cada OS chega em PDF, com várias tarefas, e para cada uma eu escrevo cenários de teste. Depois preciso lembrar o que já validei, o que devolvi e o que está esperando.
-- Para achar um registro antigo (um erro, um cliente, uma tarefa validada) eu precisava reler tudo.
+- Para achar um registro antigo, eu tinha que reler tudo.
 
 ## O Bit, o agente da página
 
@@ -37,12 +37,13 @@ O Bit também é um personagem: um banco de dados azul de três discos segurando
 
 **Modo simulado:** no relatório real, quem responde no chat é o Claude. Aqui no GitHub Pages não há modelo de IA por trás: o Bit responde com regras fixas e avisa que a resposta é simulada.
 
-## IA aplicada ao trabalho de QA
+## IA e automação no trabalho de QA
 
 | O quê | Como funciona |
 | --- | --- |
 | Do PDF da OS aos cenários | Na aba **Tarefas**, envio o PDF da ordem de serviço. A página lê o texto e a IA separa as tarefas e escreve cenários de teste em BDD, em português (Dado, Quando, Então). Eu reviso, ajusto e levo para o Jira. |
-| Tarefas lidas do texto | O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas, com a situação de cada uma. Ao salvar um dia, o Bit sugere as tarefas que encontrou e nada entra sem a minha confirmação. Dias antigos podem ser revisados em lote com **Revisar com o Bit**. |
+| Tarefas lidas do texto | O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas, com a situação de cada uma, assim que salvo o dia. Para os dias antigos, o Bit revisa os registros em lote (**Revisar com o Bit**) e eu confirmo o que ele leu. |
+| Eventos tirados do texto | Se escrevo um compromisso futuro, como "review com a UFVS amanhã às 10h", ele entra na agenda automaticamente, com opção de desfazer. Se o evento já existe com outro horário, a página pergunta antes de mudar. |
 | Reporte para a daily | O último dia registrado vira um reporte curto, agrupado por squad, pronto para copiar. Quando não sabe de qual squad é uma OS, a página pergunta, e a resposta passa a valer para os próximos dias. |
 | Testes do Bit | Um agente também precisa de casos de teste. A página **O Bit** tem nove casos, um para cada regra: cada um envia uma mensagem ao Bit, ao vivo, e confere a resposta e a ferramenta chamada. Durante os testes as ferramentas rodam em modo de ensaio, sem gravar nada. |
 
