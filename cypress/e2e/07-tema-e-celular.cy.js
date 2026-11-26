@@ -39,8 +39,10 @@ describe("No celular", () => {
   it("o menu abre numa gaveta pelo semicírculo e fecha ao tocar fora", () => {
     cy.get(".md-tab").should("have.attr", "aria-expanded", "false").click();
     cy.get(".sbar.md-open").should("be.visible");
-    // toca na área escura à direita da gaveta
-    cy.get(".md-scrim.on").click("bottomRight");
+    // toca na área escura à direita da gaveta. O force evita um falso "coberto":
+    // quando o Cypress reduz a tela de celular dentro da janela do computador,
+    // ele calcula o ponto do clique em cima da gaveta.
+    cy.get(".md-scrim.on").click("right", { force: true });
     cy.get(".sbar.md-open").should("not.exist");
   });
 
