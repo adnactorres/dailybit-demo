@@ -33,7 +33,7 @@ Regras que defini para ele:
 - Nunca dizer que mudou a página.
 - Respostas curtas, porque o relatório é lido no celular.
 
-O Bit também é um personagem: um banco de dados azul de três discos segurando um gráfico. Ele fica flutuando na tela (dá para arrastar, ele gruda na borda mais próxima e lembra o lugar), fala dentro do chat quando alguém toca nele, comemora quando um dia é salvo, fica preocupado quando o dia salvo tem bloqueio e muda conforme a hora e a época do ano. Tem dois easter eggs: segurado por um instante, ele pega a lupa e caça uma joaninha (um bug, claro); arremessado, quica na borda e fica tonto. As versões temáticas mudam só a aparência, e as animações são desligadas para quem prefere reduzir movimento.
+O Bit também é um personagem: um banco de dados azul de três discos segurando um gráfico. Ele fica flutuando na tela (dá para arrastar, ele gruda na borda mais próxima e lembra o lugar), fala dentro do chat quando alguém toca nele, comemora quando um dia é salvo, fica preocupado quando o dia salvo tem bloqueio e muda conforme a hora e a época do ano. Tem dois easter eggs: segurado por um instante, ele pega a lupa para observar uma joaninha (um bug, claro) até ela sair voando; arremessado, quica na borda e fica tonto. As versões temáticas mudam só a aparência, e as animações são desligadas para quem prefere reduzir movimento.
 
 **Modo simulado:** no relatório real, quem responde no chat é o Claude. Aqui no GitHub Pages não há modelo de IA por trás: o Bit responde com regras fixas e avisa que a resposta é simulada.
 
