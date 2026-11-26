@@ -2668,8 +2668,18 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
         <tr><td>Escolher a daily</td><td>Lembrar qual squad cuida de cada OS</td><td>Indicação automática pela OS trabalhada no dia anterior; se a OS não tem squad, a página pergunta</td></tr>
         <tr><td>Achar um registro</td><td>Rolar o documento inteiro</td><td>Busca, calendário e filtros por cliente, time e tipo</td></tr>
         <tr><td>Lembretes</td><td>Fora do relatório</td><td>Na agenda do dia, criados pelo formulário ou pelo Bit</td></tr>
+        <tr><td>Acompanhar tarefas</td><td>Conferir uma a uma no Jira e nas anotações</td><td>Tarefas lidas do texto de cada dia, com a situação de cada uma; o Bit revisa e eu confirmo</td></tr>
+        <tr><td>Escrever cenários de teste</td><td>Ler a OS e escrever cada cenário à mão</td><td>Envio o PDF da OS e recebo as tarefas com cenários em BDD (Dado, Quando, Então), numerados CT01, CT02… para revisar e copiar</td></tr>
       </tbody>
     </table></div>
+  </div>
+
+  <div class="sec"><h2>IA aplicada ao meu trabalho de QA</h2>
+    <dl class="kv">
+      <dt>Do PDF da OS aos cenários</dt><dd>Na aba Tarefas, envio o PDF da ordem de serviço. A página lê o texto do PDF e o Claude separa as tarefas e escreve cenários de teste em BDD, em português (Dado, Quando, Então). Eu reviso, ajusto e copio para o Jira. Nesta demonstração os cenários são gerados por regras fixas, para mostrar o fluxo.</dd>
+      <dt>Tarefas lidas do texto</dt><dd>O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas, com a situação de cada uma. Ao salvar um dia, o Bit sugere as tarefas encontradas e nada entra sem a minha confirmação.</dd>
+      <dt>Resumo para a daily</dt><dd>O último dia registrado vira um reporte curto, agrupado por squad, pronto para copiar.</dd>
+    </dl>
   </div>
 
   <div class="sec"><h2>Como o Bit funciona</h2>
@@ -2708,6 +2718,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   <div class="sec"><h2>O que muda nesta demonstração</h2>
     <ul class="xlist">
       <li>Todos os dados são fictícios e as datas são recalculadas a partir de hoje.</li>
+      <li>O nome DailyBit, o semicírculo com os bits e a barra lateral são os mesmos do relatório real.</li>
       <li>O banco de dados fica só na memória da aba: nada é salvo.</li>
       <li>Fora do claude.ai, o Bit responde com regras fixas, e avisa quando a resposta é simulada.</li>
     </ul>
@@ -2741,7 +2752,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     <p class="xnav">Nesta página: <a href="#bit" data-go="bit" data-alvo="bitVers">Versões</a> · <a href="#bit" data-go="bit" data-alvo="bitReage">Como ele reage</a> · <a href="#bit" data-go="bit" data-alvo="bitTestes">Testes do Bit</a></p></div>
 
   <div class="sec" id="bitVers"><h2>Versões do Bit</h2>
-    <p class="xp">O Bit muda de aparência conforme a hora, a data e o que está registrado. Aqui estão todas as versões lado a lado, com o mesmo desenho animado que aparece no cabeçalho.</p>
+    <p class="xp">O Bit muda de aparência conforme a hora, a data e o que está registrado. Aqui estão todas as versões lado a lado, com o mesmo desenho animado que aparece no relatório.</p>
     <div class="bitgrid" id="bitGrid"></div>
   </div>
 
@@ -2749,7 +2760,8 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     <div class="xscroll"><table class="xt-table">
       <thead><tr><th>Quando</th><th>O que o Bit faz</th></tr></thead>
       <tbody>
-        <tr><td>Alguém clica nele</td><td>Cumprimenta conforme a hora, informa o próximo compromisso do dia e abre a conversa.</td></tr>
+        <tr><td>Alguém toca nele</td><td>Abre a conversa e fala lá dentro: cumprimenta conforme a hora e informa o próximo compromisso do dia.</td></tr>
+        <tr><td>Alguém arrasta o Bit</td><td>Ele gruda na borda mais próxima e lembra o lugar escolhido.</td></tr>
         <tr><td>Um dia é salvo</td><td>Pula, solta confete e comemora o registro.</td></tr>
         <tr><td>Um erro é anotado no formulário</td><td>Fica com a expressão triste, balança e lembra de registrar os detalhes do bug.</td></tr>
         <tr><td>Uma melhoria é sugerida</td><td>Comemora a ideia.</td></tr>
