@@ -147,6 +147,25 @@ html body.md-on .sbar nav.tabs .nav-sep{padding-left:44px}
 .mascot.m-dizzy .dzst g:nth-child(2){animation-delay:-.333s}
 .mascot.m-dizzy .dzst g:nth-child(3){animation-delay:-.667s}
 @keyframes bit-orb{0.0%{transform:translate(88.0px,20.0px) scale(1);opacity:1}8.33%{transform:translate(83.8px,24.0px) scale(1);opacity:1}16.67%{transform:translate(72.5px,26.9px) scale(1);opacity:1}25.0%{transform:translate(57.0px,28.0px) scale(1);opacity:1}33.33%{transform:translate(41.5px,26.9px) scale(1);opacity:1}41.67%{transform:translate(30.2px,24.0px) scale(1);opacity:1}50.0%{transform:translate(26.0px,20.0px) scale(1);opacity:1}58.33%{transform:translate(30.2px,16.0px) scale(0.72);opacity:0.55}66.67%{transform:translate(41.5px,13.1px) scale(0.72);opacity:0.55}75.0%{transform:translate(57.0px,12.0px) scale(0.72);opacity:0.55}83.33%{transform:translate(72.5px,13.1px) scale(0.72);opacity:0.55}91.67%{transform:translate(83.8px,16.0px) scale(0.72);opacity:0.55}100.0%{transform:translate(88.0px,20.0px) scale(0.72);opacity:0.55}}
+.mascot .lupa{display:none}
+.mascot.m-hunt.hunt-r .lupa.lr,.mascot.m-hunt.hunt-l .lupa.ll{display:inline}
+.mascot.m-hunt .wave,.mascot.m-hunt .chart,.mascot.m-hunt .coffee,.mascot.m-hunt .zhands,.mascot.m-hunt .bdhold,.mascot.m-hunt .hwarm,.mascot.m-hunt .hwbk{display:none!important}
+.mascot.m-hunt .eye{display:inline!important;transition:transform .12s ease-out}
+.mascot.m-hunt .shut,.mascot.m-hunt .zzz,.mascot.m-hunt .snore{display:none!important}
+.mascot .lupa .lp-flash,.mascot .lupa .lp-bug{opacity:0}
+.bitbug{position:fixed;left:0;top:0;z-index:97;pointer-events:none;will-change:transform}
+.bitbug .lg{transform-box:fill-box}
+.bitbug .lg.l{transform-origin:100% 50%}
+.bitbug .lg.r{transform-origin:0 50%}
+.bitbug.walk .lg.a.l,.bitbug.walk .lg.b.r{animation:bb-step .17s ease-in-out infinite alternate}
+.bitbug.walk .lg.b.l,.bitbug.walk .lg.a.r{animation:bb-step .17s ease-in-out infinite alternate-reverse}
+@keyframes bb-step{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+.bitbug .sh{transform-box:fill-box;transform-origin:50% 60%}
+.bitbug.walk .sh{animation:bb-sway .34s ease-in-out infinite}
+@keyframes bb-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.bitbug .ant{transform-box:fill-box;transform-origin:50% 100%}
+.bitbug.alert .ant{animation:bb-ant .11s ease-in-out 4 alternate}
+@keyframes bb-ant{to{transform:translateY(-.8px) scaleY(1.22)}}
 .bitfx-lab{font:600 13px/1.3 var(--f-body,system-ui);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap;box-shadow:var(--card-sh,0 8px 20px -12px rgba(0,0,0,.4))}
 @media (prefers-reduced-motion:reduce){.mascot.m-dizzy .dzy path,.mascot.m-dizzy .dzst g{animation:none}.mascot.m-dizzy .dzst{display:none}}
 </style>
@@ -2780,13 +2799,13 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
       <tbody>
         <tr><td>Alguém toca nele</td><td>Abre a conversa e fala lá dentro: cumprimenta conforme a hora e informa o próximo compromisso do dia.</td></tr>
         <tr><td>Alguém arrasta o Bit</td><td>Ele gruda na borda mais próxima e lembra o lugar escolhido.</td></tr>
-        <tr><td>Alguém arremessa o Bit</td><td>Ele voa para o lado do movimento, quica na borda e fica tonto por alguns segundos.</td></tr>
+        <tr><td>Alguém arremessa o Bit</td><td>Ele voa para o lado do movimento, quica na borda e fica tonto por alguns segundos, com os olhos apertados e estrelinhas girando na cabeça.</td></tr>
         <tr><td>Um dia é salvo</td><td>Pula, solta confete e comemora o registro.</td></tr>
         <tr><td>Um erro é anotado no formulário</td><td>Fica com a expressão triste, balança e lembra de registrar os detalhes do bug.</td></tr>
         <tr><td>Uma melhoria é sugerida</td><td>Comemora a ideia.</td></tr>
-        <tr><td>O dia tem bloqueio registrado</td><td>Fica preocupado até o fim do dia.</td></tr>
+        <tr><td>Um dia é salvo com bloqueio</td><td>Fica preocupado por alguns segundos e torce para que se resolva logo.</td></tr>
         <tr><td>A página Cadastrar dia é aberta</td><td>Voa para o canto da tela, acompanha o preenchimento e pode ser arrastado para onde não atrapalhe.</td></tr>
-        <tr><td>Alguém segura o Bit por um instante</td><td>Tem um easter egg. 🐞</td></tr>
+        <tr><td>Alguém segura o Bit por um instante</td><td>Ele pega a lupa e caça uma joaninha: acompanha o bug com os olhos até capturá-lo. 🐞</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -5941,52 +5960,102 @@ window.RELAT={chatOk:bcOk,chatToggle:bcToggle,bitSay:bitSay,bitOpen:bitOpen,sqTe
     for(var i=0;i<3;i++){var w=document.createElementNS(NS,"g"),sp=document.createElementNS(NS,"path");sp.setAttribute("d","M0 -6.5 L1.7 -1.7 L6.5 0 L1.7 1.7 L0 6.5 L-1.7 1.7 L-6.5 0 L-1.7 -1.7Z");sp.setAttribute("fill","#FFC53D");sp.setAttribute("stroke","#E8A317");sp.setAttribute("stroke-width",".8");sp.setAttribute("stroke-linejoin","round");w.appendChild(sp);st.appendChild(w)}
     svg.appendChild(st);
   })();
-  function fxEl(html,cls){var e=document.createElement("span");e.setAttribute("aria-hidden","true");if(cls)e.className=cls;e.innerHTML=html;e.style.cssText+=";position:fixed;z-index:97;pointer-events:none;left:0;top:0";document.body.appendChild(e);return e}
-  var BUG='<svg width="26" height="26" viewBox="0 0 26 26"><g stroke="#2A1A1A" stroke-width="1.4" stroke-linecap="round"><path d="M6 9 2 7M6 13H1.5M6 17l-4 2M20 9l4-2M20 13h4.5M20 17l4 2M10 5 8 2M16 5l2-3"/></g><ellipse cx="13" cy="14.5" rx="7.5" ry="8.5" fill="#E5484D"/><path d="M13 7v16" stroke="#2A1A1A" stroke-width="1.2"/><circle cx="13" cy="6.5" r="3.6" fill="#2A1A1A"/><circle cx="9.6" cy="12.5" r="1.5" fill="#2A1A1A"/><circle cx="16.4" cy="12.5" r="1.5" fill="#2A1A1A"/><circle cx="9.8" cy="18" r="1.3" fill="#2A1A1A"/><circle cx="16.2" cy="18" r="1.3" fill="#2A1A1A"/></svg>';
-  var LUPA='<svg width="40" height="40" viewBox="0 0 34 34"><path d="M21 21l9 9" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><circle cx="14" cy="14" r="10" fill="rgba(190,225,255,.45)" stroke="#2F5BEA" stroke-width="3"/><path d="M9 11a6 6 0 0 1 5-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/></svg>';
-  function fxLabel(t,x,y){
-    var l=fxEl(t,"bitfx-lab"),W=document.documentElement.clientWidth,w=l.offsetWidth,h=l.offsetHeight;
-    var lx=Math.max(8,Math.min(W-w-8,x-w/2)),ly=Math.max(8,y-h/2);
-    l.style.transform="translate("+lx+"px,"+ly+"px)";
-    if(l.animate&&!RMo)l.animate([{transform:"translate("+lx+"px,"+(ly+8)+"px)",opacity:0},{transform:"translate("+lx+"px,"+ly+"px)",opacity:1,offset:.12},{transform:"translate("+lx+"px,"+ly+"px)",opacity:1,offset:.85},{transform:"translate("+lx+"px,"+(ly-6)+"px)",opacity:0}],{duration:2800,easing:"ease-out",fill:"forwards"});
-    setTimeout(function(){l.remove()},2850);
-  }
-  function caught(M,r){
-    confetti();mood(D_BIG,2600);
-    if(duo()){svg.classList.add("m-hug");setTimeout(function(){svg.classList.remove("m-hug")},3000)}else jump();
-    setTimeout(function(){busyFx=false},2600);
-  }
+  /* --- caça ao bug: joaninha anda até o Bit, ele segura a lupa na mão, acompanha com os olhos e captura --- */
+  var NSV="http://www.w3.org/2000/svg";
+  (function(){
+    var ch=svg.querySelector(".chart");if(!ch)return;
+    function lupa(m,cls){ /* m(x) espelha para o lado esquerdo */
+      var k=function(x){return m?112-x:x};
+      return '<g class="lupa '+cls+'" aria-hidden="true">'+
+        '<path d="M'+k(27)+' 66 L'+k(21)+' 76" stroke="var(--m-body)" stroke-width="6" stroke-linecap="round"/><circle cx="'+k(20.5)+'" cy="77.5" r="4.8" fill="var(--m-body)"/>'+
+        '<g class="lp-arm">'+
+          '<path d="M'+k(86)+' 66 L'+k(96)+' 58" stroke="var(--m-body)" stroke-width="6" stroke-linecap="round"/>'+
+          '<path d="M'+k(97)+' 57 L'+k(101.2)+' 51.8" stroke="#7A4A24" stroke-width="3.6" stroke-linecap="round"/>'+
+          '<circle cx="'+k(108)+'" cy="43" r="12" fill="rgba(205,230,255,.5)" stroke="#3B4763" stroke-width="2.8"/>'+
+          '<circle class="lp-flash" cx="'+k(108)+'" cy="43" r="10.4" fill="#fff"/>'+
+          '<g class="lp-bug"><ellipse cx="'+k(108)+'" cy="44.6" rx="4.2" ry="4.8" fill="#E5484D"/><circle cx="'+k(108)+'" cy="39.6" r="2.2" fill="#2A1A1A"/><path d="M'+k(108)+' 40.6 V49.2" stroke="#2A1A1A" stroke-width=".8"/><circle cx="'+k(106)+'" cy="43.6" r="1" fill="#2A1A1A"/><circle cx="'+k(110)+'" cy="43.6" r="1" fill="#2A1A1A"/><circle cx="'+k(106.2)+'" cy="46.8" r=".85" fill="#2A1A1A"/><circle cx="'+k(109.8)+'" cy="46.8" r=".85" fill="#2A1A1A"/></g>'+
+          '<path d="'+(m?'M'+k(99.4)+' 41 A9 9 0 0 0 '+k(104.6)+' 34.8':'M99.4 41 A9 9 0 0 1 104.6 34.8')+'" stroke="#fff" stroke-opacity=".9" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+          '<circle cx="'+k(97)+'" cy="57" r="4.8" fill="var(--m-body)"/>'+
+        '</g></g>';
+    }
+    var t=document.createElementNS(NSV,"g");t.innerHTML=lupa(false,"lr")+lupa(true,"ll");
+    while(t.firstChild)ch.parentNode.insertBefore(t.firstChild,ch);
+  })();
+  var BUGSVG='<svg viewBox="-15 -16 30 31" width="100%" height="100%" style="overflow:visible;display:block">'+
+    '<ellipse cx="1" cy="3.2" rx="8" ry="9" fill="rgba(20,30,60,.16)"/>'+
+    '<g stroke="#2A1A1A" stroke-width="1.5" stroke-linecap="round"><path class="lg a l" d="M-5 -3 L-10.5 -7.5"/><path class="lg b l" d="M-6 1 L-12 1.5"/><path class="lg a l" d="M-5 5 L-10.5 10"/><path class="lg b r" d="M5 -3 L10.5 -7.5"/><path class="lg a r" d="M6 1 L12 1.5"/><path class="lg b r" d="M5 5 L10.5 10"/></g>'+
+    '<g class="sh"><g class="ant" stroke="#2A1A1A" stroke-width="1.2" stroke-linecap="round" fill="none"><path d="M-1.6 -10.5 Q-3.6 -14 -5.6 -14.6"/><path d="M1.6 -10.5 Q3.6 -14 5.6 -14.6"/></g>'+
+    '<circle cy="-8.2" r="4" fill="#2A1A1A"/><circle cx="-1.6" cy="-9.6" r=".95" fill="#fff"/><circle cx="1.6" cy="-9.6" r=".95" fill="#fff"/>'+
+    '<ellipse cy="1.5" rx="8" ry="9" fill="#E5484D"/><path d="M0 -6.6 V10.4" stroke="#2A1A1A" stroke-width="1.1"/>'+
+    '<g fill="#2A1A1A"><circle cx="-3.8" cy="-1.2" r="1.7"/><circle cx="3.8" cy="-1.2" r="1.7"/><circle cx="-4" cy="5" r="1.4"/><circle cx="4" cy="5" r="1.4"/><circle cx="-1.7" cy="9" r="1"/><circle cx="1.7" cy="9" r="1"/></g>'+
+    '<path d="M-5.6 -3.2 Q-4.6 -5.9 -2 -6.3" stroke="#fff" stroke-opacity=".6" stroke-width="1.3" fill="none" stroke-linecap="round"/></g></svg>';
+  function u2s(x,y){var m=svg.getScreenCTM(),p=svg.createSVGPoint();p.x=x;p.y=y;p=p.matrixTransform(m);return {x:p.x,y:p.y}}
   function hunt(){
     if(busyFx)return;busyFx=true;bub.classList.remove("on");
-    var r=svg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.6,W=document.documentElement.clientWidth,H=window.innerHeight;
-    var dir=cx>W/2?-1:1,M={x:cx+dir*(r.width*.8+24),y:Math.min(H-24,Math.max(24,cy+r.height*.18))};
-    temp=true;mouth.setAttribute("d",D_OH);setTimeout(function(){temp=false},1700);
-    if(RMo||!document.body.animate){caught(M,r);return}
-    var sx=dir<0?-30:W+30,sy=Math.min(H-30,Math.max(30,M.y+(Math.random()<.5?-1:1)*(60+Math.random()*90)));
-    var bug=fxEl(BUG),N=8,pts=[],k=[];
-    for(var i=0;i<=N;i++){var t=i/N;pts.push({x:sx+(M.x-sx)*t,y:sy+(M.y-sy)*t+(i&&i<N?Math.sin(t*Math.PI*3)*16:0)})}
-    for(i=0;i<=N;i++){var a=pts[Math.min(i,N-1)],b=pts[Math.min(i+1,N)],ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;k.push({transform:"translate("+(pts[i].x-13)+"px,"+(pts[i].y-13)+"px) rotate("+ang+"deg)"})}
-    bug.animate(k,{duration:1700,easing:"linear",fill:"forwards"});
-    var fx=dir>0?-1:1,L0={x:cx+dir*r.width*.66,y:cy},lupa=fxEl(LUPA);
-    function at(p,s,rot){return "translate("+(p.x-16.5)+"px,"+(p.y-16.5)+"px) scale("+(fx*s)+","+s+") rotate("+(rot||0)+"deg)"}
-    lupa.style.transformOrigin="16.5px 16.5px";
-    lupa.animate([{transform:at(L0,0)},{transform:at(L0,1),offset:.1},{transform:at(L0,1,-12),offset:.3},{transform:at(L0,1,10),offset:.45},{transform:at(L0,1),offset:.55},{transform:at(M,1),offset:.74},{transform:at(M,1.18),offset:.8},{transform:at(M,1),offset:.88},{transform:at(L0,0)}],{duration:2300,easing:"ease-in-out",fill:"forwards"});
-    setTimeout(function(){
-      bug.animate([{transform:"translate("+(M.x-13)+"px,"+(M.y-13)+"px) scale(1)",opacity:1},{transform:"translate("+(M.x-13)+"px,"+(M.y-13)+"px) scale(1.5)",opacity:1,offset:.4},{transform:"translate("+(M.x-13)+"px,"+(M.y-13)+"px) scale(0)",opacity:0}],{duration:360,easing:"ease-in",fill:"forwards"});
-      setTimeout(function(){bug.remove()},380);
-      caught(M,r);
-    },1700);
-    setTimeout(function(){lupa.remove()},2350);
-  }
-  function stars(ms){
-    if(RMo||!document.body.animate)return;
-    var r=svg.getBoundingClientRect(),hx=r.left+r.width*.48,hy=r.top+r.height*.2,R=r.width*.3,ry=R*.32;
-    for(var s=0;s<3;s++){
-      var e=fxEl("✦"),f=[];e.style.cssText+=";font-size:15px;line-height:1;color:#FFC53D;text-shadow:0 0 2px rgba(0,0,0,.25)";
-      for(var i=0;i<=24;i++){var a=(i/12+s/3)*Math.PI*2,sc=Math.sin(a)<0?.7:1;f.push({transform:"translate("+(hx+Math.cos(a)*R-6)+"px,"+(hy+Math.sin(a)*ry-6)+"px) scale("+sc+")",opacity:i===0||i===24?0:Math.sin(a)<0?.6:1})}
-      e.animate(f,{duration:ms,easing:"linear",fill:"forwards"});
-      (function(el){setTimeout(function(){el.remove()},ms+50)})(e);
+    var r=svg.getBoundingClientRect(),W=document.documentElement.clientWidth,H=window.innerHeight;
+    if(RMo||!document.body.animate||duo()||!svg.querySelector(".lupa")){
+      confetti();mood(D_BIG,2400);
+      if(duo()){svg.classList.add("m-hug");setTimeout(function(){svg.classList.remove("m-hug")},3000)}else jump();
+      setTimeout(function(){busyFx=false},2400);return;
     }
+    var cx=r.left+r.width/2,dir=cx>W/2?-1:1,k=dir,sc=r.width/120;
+    var grp=svg.querySelector(".lupa."+(dir>0?"lr":"ll")),arm=grp.querySelector(".lp-arm"),flash=grp.querySelector(".lp-flash"),mini=grp.querySelector(".lp-bug");
+    var shX=dir>0?86:26,lx=dir>0?108:4,dx=6*k,dy=3;
+    var Q=u2s(lx+dx,43+dy);
+    var bs=Math.max(13,Math.min(21,24*sc*.82));
+    /* começo: a lupa sobe na mão, o Bit se inclina e fica surpreso */
+    svg.classList.add("m-hunt",dir>0?"hunt-r":"hunt-l");
+    temp=true;mouth.setAttribute("d",D_OH);
+    arm.style.transformOrigin=shX+"px 66px";
+    arm.animate([{transform:"rotate("+(-30*k)+"deg) scale(.55)",opacity:0},{transform:"rotate("+(4*k)+"deg) scale(1.03)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.3,.9,.4,1)"});
+    var bg=svg.querySelector(".bitglow");
+    if(bg){bg.style.transformBox="view-box";bg.style.transformOrigin="56px 110px";bg.style.transition="transform .6s cubic-bezier(.34,1.3,.5,1)";requestAnimationFrame(function(){bg.style.transform="rotate("+(3*k)+"deg)"})}
+    /* trajeto da joaninha: curva suave vinda da borda até a lupa */
+    var S={x:dir<0?-24:W+24,y:Math.max(40,Math.min(H-40,Q.y+(Math.random()*2-1)*110))};
+    var vx=Q.x-S.x,vy=Q.y-S.y,len=Math.hypot(vx,vy),px=-vy/len,py=vx/len,o1=(Math.random()<.5?-1:1)*(28+Math.random()*34),o2=-o1*.7;
+    var P1={x:S.x+vx*.33+px*o1,y:S.y+vy*.33+py*o1},P2={x:S.x+vx*.7+px*o2,y:S.y+vy*.7+py*o2};
+    function bz(t){var u=1-t;return {x:u*u*u*S.x+3*u*u*t*P1.x+3*u*t*t*P2.x+t*t*t*Q.x,y:u*u*u*S.y+3*u*u*t*P1.y+3*u*t*t*P2.y+t*t*t*Q.y}}
+    var N=48,pts=[],kf=[],ang=0;
+    for(var i=0;i<=N;i++){var uu=i/N,tt=1-Math.pow(1-uu,1.45);pts.push(bz(tt))}
+    for(i=0;i<=N;i++){var a=pts[Math.max(0,i-1)],b=pts[Math.min(N,i+1)];if(Math.hypot(b.x-a.x,b.y-a.y)>.3)ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;kf.push({transform:"translate("+(pts[i].x-bs/2)+"px,"+(pts[i].y-bs/2)+"px) rotate("+ang+"deg)"})}
+    var D=Math.max(1200,Math.min(2000,len/0.3));
+    var bug=document.createElement("span");bug.className="bitbug walk";bug.setAttribute("aria-hidden","true");bug.style.width=bug.style.height=bs+"px";bug.innerHTML=BUGSVG;document.body.appendChild(bug);
+    bug.animate(kf,{duration:D,easing:"linear",fill:"forwards"});
+    /* os olhos acompanham a joaninha */
+    var eyes=[].filter.call(svg.querySelectorAll(".eye"),function(e){return !e.closest(".duo")}).slice(-2),track=true;
+    var EC=[u2s(46.5,65),u2s(65.5,65)];
+    (function look(){
+      if(!track)return;
+      var br=bug.getBoundingClientRect(),bx=br.left+br.width/2,by=br.top+br.height/2;
+      eyes.forEach(function(e,j){var ex=bx-EC[j].x,ey=by-EC[j].y,d=Math.hypot(ex,ey)||1,f=Math.min(1,d/60);e.style.transform="translate("+(ex/d*1.9*f).toFixed(2)+"px,"+(ey/d*1.5*f).toFixed(2)+"px)"});
+      requestAnimationFrame(look);
+    })();
+    /* chegou: para, percebe a lupa (anteninhas e pulinho) */
+    setTimeout(function(){
+      bug.classList.remove("walk");bug.classList.add("alert");
+      var T="translate("+(Q.x-bs/2)+"px,"+(Q.y-bs/2)+"px) rotate("+ang+"deg)";
+      bug.animate([{transform:T+" scale(1)"},{transform:T+" translateY(-2px) scale(1.16)",offset:.45},{transform:T+" scale(1)"}],{duration:260,easing:"ease-out"});
+      arm.animate([{transform:"none"},{transform:"rotate("+(-5*k)+"deg)",offset:.5},{transform:"none"}],{duration:320,easing:"ease-in-out"});
+      /* a lupa desce sobre o bug e captura */
+      setTimeout(function(){
+        arm.animate([{transform:"none"},{transform:"translate("+dx+"px,"+dy+"px) scale(1.06)",offset:.3},{transform:"translate("+dx+"px,"+dy+"px) scale(1.06)",offset:.7},{transform:"none"}],{duration:620,easing:"cubic-bezier(.4,0,.2,1)"});
+        setTimeout(function(){
+          bug.animate([{transform:T+" scale(1)",opacity:1},{transform:T+" scale(.3)",opacity:0}],{duration:190,easing:"ease-in",fill:"forwards"});
+          flash.animate([{opacity:0},{opacity:.9,offset:.25},{opacity:0}],{duration:360,easing:"ease-out"});
+          mini.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1)"}],{duration:260,delay:120,easing:"cubic-bezier(.3,1.5,.5,1)",fill:"forwards"});
+          mini.style.transformBox="fill-box";mini.style.transformOrigin="center";
+          setTimeout(function(){bug.remove()},220);
+        },170);
+        /* comemora */
+        setTimeout(function(){track=false;eyes.forEach(function(e){e.style.transform=""});confetti();mood(D_BIG,2200);jump()},520);
+        /* guarda a lupa e volta ao normal */
+        setTimeout(function(){
+          var out=arm.animate([{transform:"none",opacity:1},{transform:"rotate("+(-24*k)+"deg) scale(.6)",opacity:0}],{duration:300,easing:"ease-in",fill:"forwards"});
+          if(bg)bg.style.transform="";
+          setTimeout(function(){out.cancel();mini.getAnimations().forEach(function(x){x.cancel()});svg.classList.remove("m-hunt","hunt-r","hunt-l");busyFx=false},320);
+        },1700);
+      },380);
+    },D);
   }
   function dizzy(side){
     if(busyFx)return;busyFx=true;bub.classList.remove("on");
@@ -6963,4 +7032,41 @@ html body .xt .xst.xst-ok{background:color-mix(in srgb,var(--dot-m) 16%,var(--su
 /* subtítulos dos bastidores: mais respiro antes e depois */
 html body .xt h3.xh3{margin:30px 0 18px!important}
 </style>
+<style id="sql-seg">
+html body #p-sql .xpre.seg-sl{position:relative;isolation:isolate;display:flex;flex-wrap:nowrap;gap:2px;padding:3px;margin:0 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);width:fit-content;max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #p-sql .xpre.seg-sl::-webkit-scrollbar{display:none}
+html body #p-sql .xpre.seg-sl button.chip{flex:none;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font:500 13.5px var(--f-body)!important;padding:7px 16px!important;border-radius:999px!important;white-space:nowrap;outline:none;transition:color .3s cubic-bezier(.4,0,.2,1)!important}
+html body #p-sql .xpre.seg-sl button.chip[aria-pressed="true"]{color:var(--accent-ink,#fff)!important}
+html body #p-sql .xpre.seg-sl button.chip:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)!important}
+html body #p-sql .xpre.seg-sl .seg-hl{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--accent);box-shadow:0 2px 8px -2px rgba(47,91,234,.45);opacity:0;pointer-events:none;transition:opacity .2s ease}
+html body #p-sql .xpre.seg-sl .seg-hl.anim{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),opacity .2s ease}
+html body #p-sql .xpre.seg-sl.ovf{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+@media (prefers-reduced-motion:reduce){html body #p-sql .xpre.seg-sl .seg-hl.anim{transition:none}}
+</style>
+<script>
+(function(){
+  var box=document.getElementById("qPre");if(!box)return;
+  var hl=document.createElement("span");hl.className="seg-hl";hl.setAttribute("aria-hidden","true");
+  box.classList.add("seg-sl");box.insertBefore(hl,box.firstChild);
+  function place(anim){
+    var b=box.querySelector('button[aria-pressed="true"]');
+    if(!b||!box.offsetParent){hl.style.opacity=b?hl.style.opacity:"0";return}
+    hl.classList.toggle("anim",!!anim&&hl.style.opacity==="1");
+    hl.style.width=b.offsetWidth+"px";hl.style.height=b.offsetHeight+"px";
+    hl.style.transform="translate("+b.offsetLeft+"px,"+b.offsetTop+"px)";hl.style.opacity="1";
+    var l=b.offsetLeft-18,rr=b.offsetLeft+b.offsetWidth+18;
+    if(l<box.scrollLeft||rr>box.scrollLeft+box.clientWidth)box.scrollTo({left:Math.max(0,l),behavior:anim?"smooth":"auto"});
+  }
+  function fade(){var o=box.scrollWidth>box.clientWidth+1;box.classList.toggle("ovf",o);if(!o)return;
+    box.style.setProperty("--fl",box.scrollLeft>2?"18px":"0px");box.style.setProperty("--fr",box.scrollLeft+box.clientWidth<box.scrollWidth-2?"18px":"0px")}
+  box.addEventListener("scroll",fade,{passive:true});window.addEventListener("resize",fade);
+  new MutationObserver(function(){place(true)}).observe(box,{attributes:true,subtree:true,attributeFilter:["aria-pressed"]});
+  window.addEventListener("resize",function(){place(false)});
+  var tab=document.querySelector('nav.tabs button[data-tab="sql"]');
+  if(tab)tab.addEventListener("click",function(){setTimeout(function(){place(false)},30)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(false)});
+  place(false);fade();
+  if(tab)tab.addEventListener("click",function(){setTimeout(fade,60)});
+})();
+</script>
 </body></html>
