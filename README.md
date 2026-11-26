@@ -42,7 +42,7 @@ O Bit também é um personagem: um banco de dados azul de três discos segurando
 | O quê | Como funciona |
 | --- | --- |
 | Do PDF da OS aos cenários | Na aba **Tarefas**, envio o PDF da ordem de serviço. A página lê o texto e a IA separa as tarefas e escreve cenários de teste em BDD, em português (Dado, Quando, Então). Eu reviso, ajusto e levo para o Jira. |
-| Tarefas lidas do texto | O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas, com a situação de cada uma, assim que salvo o dia. Para os dias antigos, o Bit revisa os registros em lote (**Revisar com o Bit**) e eu confirmo o que ele leu. |
+| Tarefas lidas do texto | O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas assim que salvo o dia, por uma leitura simples do texto. Depois, no botão **Revisar com o Bit**, a IA relê os dias com mais cuidado, mostra o que entendeu de cada um e eu confirmo antes de valer. |
 | Eventos tirados do texto | Se escrevo um compromisso futuro, como "review com a UFVS amanhã às 10h", ele entra na agenda automaticamente, com opção de desfazer. Se o evento já existe com outro horário, a página pergunta antes de mudar. |
 | Reporte para a daily | O último dia registrado vira um reporte curto, agrupado por squad, pronto para copiar. Quando não sabe de qual squad é uma OS, a página pergunta, e a resposta passa a valer para os próximos dias. |
 | Testes do Bit | Um agente também precisa de casos de teste. A página **O Bit** tem nove casos, um para cada regra: cada um envia uma mensagem ao Bit, ao vivo, e confere a resposta e a ferramenta chamada. Durante os testes as ferramentas rodam em modo de ensaio, sem gravar nada. |
