@@ -2647,7 +2647,6 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </section>
 <section class="pane xt" id="p-sobre" hidden>
-  <div class="xback"><span class="xtag">Bastidores da demonstração</span><a href="#resumo" data-go="resumo">← Voltar ao relatório</a></div>
   <div class="block"><h2>Como foi construído</h2>
     <p>Este relatório nasceu de um problema do meu estágio em QA e foi construído por mim com o Claude, por desenvolvimento assistido por IA. Aqui está o que ele resolve, como o agente funciona e quais decisões foram minhas.</p></div>
 
@@ -2684,12 +2683,12 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
 
   <div class="sec"><h2>Como o Bit funciona</h2>
     <p class="xp">O Bit é um agente: recebe a pergunta, consulta os dados do relatório e, quando precisa agir, chama uma ferramenta da página.</p>
-    <ol class="xflow" aria-label="Fluxo de uma mensagem">
-      <li><b>1. Mensagem</b><span>A pessoa escreve no chat.</span></li>
-      <li><b>2. Contexto</b><span>A página junta as instruções do Bit e os dados do relatório em JSON: dias, clientes, squads, dailies, lembretes e provas.</span></li>
-      <li><b>3. Modelo</b><span>O Claude lê tudo e decide: responder ou chamar uma ferramenta.</span></li>
-      <li><b>4. Ferramenta</b><span>A página executa a ação e devolve o resultado ao modelo.</span></li>
-      <li><b>5. Resposta</b><span>O Bit confirma o que fez ou responde, em até quatro frases.</span></li>
+    <ol class="steps xflow" aria-label="Fluxo de uma mensagem">
+      <li><b>Mensagem</b><span>A pessoa escreve no chat.</span></li>
+      <li><b>Contexto</b><span>A página junta as instruções do Bit e os dados do relatório em JSON: dias, clientes, squads, dailies, lembretes e provas.</span></li>
+      <li><b>Modelo</b><span>O Claude lê tudo e decide: responder ou chamar uma ferramenta.</span></li>
+      <li><b>Ferramenta</b><span>A página executa a ação e devolve o resultado ao modelo.</span></li>
+      <li><b>Resposta</b><span>O Bit confirma o que fez ou responde, em até quatro frases.</span></li>
     </ol>
     <h3 class="xh3">Ferramentas</h3>
     <dl class="kv">
@@ -2726,7 +2725,6 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </section>
 <section class="pane xt" id="p-sql" hidden>
-  <div class="xback"><span class="xtag">Bastidores da demonstração</span><a href="#resumo" data-go="resumo">← Voltar ao relatório</a></div>
   <div class="block"><h2>Consultas SQL</h2>
     <p>Os dados do diário organizados em tabelas e consultados com SQL, direto no navegador. Escolha uma consulta pronta ou escreva a sua (somente SELECT).</p></div>
   <div class="sec"><h2>Tabelas</h2>
@@ -2746,7 +2744,6 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </section>
 <section class="pane xt" id="p-bit" hidden>
-  <div class="xback"><span class="xtag">Bastidores da demonstração</span><a href="#resumo" data-go="resumo">← Voltar ao relatório</a></div>
   <div class="block"><h2>Conheça o Bit</h2>
     <p>O Bit é o mascote do relatório: um banco de dados azul, de três discos empilhados, segurando um gráfico. Ele é a cara do agente de IA da página e reage ao que acontece nela.</p>
     <p class="xnav">Nesta página: <a href="#bit" data-go="bit" data-alvo="bitVers">Versões</a> · <a href="#bit" data-go="bit" data-alvo="bitReage">Como ele reage</a> · <a href="#bit" data-go="bit" data-alvo="bitTestes">Testes do Bit</a></p></div>
@@ -2792,21 +2789,20 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </section>
 <section class="pane xt" id="p-futuro" hidden>
-  <div class="xback"><span class="xtag">Bastidores da demonstração</span><a href="#resumo" data-go="resumo">← Voltar ao relatório</a></div>
   <div class="block"><h2>Próximas automações</h2>
     <p>Ideias de automação para o relatório. As duas primeiras estão desenhadas, mas dependem de acessos que não fazem parte do meu estágio hoje. A terceira já funciona como protótipo, com os dados desta demonstração.</p></div>
 
-  <div class="sec"><h2>1. Da agenda para o relatório <span class="xst">projetada</span></h2>
+  <div class="sec"><h2>1. Da agenda para o relatório <span class="xst">Projetada</span></h2>
     <dl class="kv">
       <dt>A dor</dt><dd>Dailies, reviews, plannings e workshops já estão na agenda de trabalho, mas eu digito cada um de novo no registro do dia e nos lembretes.</dd>
       <dt>A ideia</dt><dd>O relatório lê a agenda do dia e propõe os itens de reunião já escritos. Eu só confirmo.</dd>
     </dl>
-    <ol class="xflow" aria-label="Fluxo da automação de agenda">
-      <li><b>1. Gatilho</b><span>No fim do expediente, ou quando eu abro o cadastro do dia.</span></li>
-      <li><b>2. Leitura</b><span>Busca os eventos do dia na agenda do Google Workspace, em modo somente leitura.</span></li>
-      <li><b>3. Filtro</b><span>Mantém os eventos de trabalho que eu aceitei e descarta os privados e os recusados.</span></li>
-      <li><b>4. Classificação</b><span>Identifica o tipo (daily, review, planning, workshop) e o squad ou a OS pelo título.</span></li>
-      <li><b>5. Proposta</b><span>Preenche o rascunho do dia e cria os lembretes dos próximos eventos. Nada é salvo sem confirmação.</span></li>
+    <ol class="steps xflow" aria-label="Fluxo da automação de agenda">
+      <li><b>Gatilho</b><span>No fim do expediente, ou quando eu abro o cadastro do dia.</span></li>
+      <li><b>Leitura</b><span>Busca os eventos do dia na agenda do Google Workspace, em modo somente leitura.</span></li>
+      <li><b>Filtro</b><span>Mantém os eventos de trabalho que eu aceitei e descarta os privados e os recusados.</span></li>
+      <li><b>Classificação</b><span>Identifica o tipo (daily, review, planning, workshop) e o squad ou a OS pelo título.</span></li>
+      <li><b>Proposta</b><span>Preenche o rascunho do dia e cria os lembretes dos próximos eventos. Nada é salvo sem confirmação.</span></li>
     </ol>
     <h3 class="xh3">Regras</h3>
     <ul class="xlist">
@@ -2820,17 +2816,17 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     </dl>
   </div>
 
-  <div class="sec"><h2>2. Painel de validação a partir do Jira <span class="xst">projetada</span></h2>
+  <div class="sec"><h2>2. Painel de validação a partir do Jira <span class="xst">Projetada</span></h2>
     <dl class="kv">
       <dt>A dor</dt><dd>Para saber o que já validei, o que falta validar e quantas tarefas voltaram para desenvolvimento, preciso percorrer as tarefas uma a uma e conferir com as minhas anotações.</dd>
       <dt>A ideia</dt><dd>O relatório consulta as tarefas atribuídas a mim e monta as métricas de validação e um relatório dos cenários de teste por OS.</dd>
     </dl>
-    <ol class="xflow" aria-label="Fluxo da automação do Jira">
-      <li><b>1. Gatilho</b><span>Uma vez por dia, antes da primeira daily.</span></li>
-      <li><b>2. Consulta</b><span>Busca na API do Jira as tarefas de validação atribuídas a mim, com status e histórico.</span></li>
-      <li><b>3. Cruzamento</b><span>Liga cada tarefa à OS e aos registros do diário: cenários, erros e melhorias.</span></li>
-      <li><b>4. Métricas</b><span>Conta tarefas validadas, a validar e devolvidas, e os erros encontrados por OS.</span></li>
-      <li><b>5. Entrega</b><span>Mostra o painel no Resumo e inclui os números no texto da daily.</span></li>
+    <ol class="steps xflow" aria-label="Fluxo da automação do Jira">
+      <li><b>Gatilho</b><span>Uma vez por dia, antes da primeira daily.</span></li>
+      <li><b>Consulta</b><span>Busca na API do Jira as tarefas de validação atribuídas a mim, com status e histórico.</span></li>
+      <li><b>Cruzamento</b><span>Liga cada tarefa à OS e aos registros do diário: cenários, erros e melhorias.</span></li>
+      <li><b>Métricas</b><span>Conta tarefas validadas, a validar e devolvidas, e os erros encontrados por OS.</span></li>
+      <li><b>Entrega</b><span>Mostra o painel no Resumo e inclui os números no texto da daily.</span></li>
     </ol>
     <h3 class="xh3">Métricas do painel</h3>
     <div class="xscroll"><table class="xt-table">
@@ -2854,17 +2850,17 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
       <dt>Como medir</dt><dd>Tempo para responder "o que falta validar nesta OS?" antes e depois, e divergências entre o painel e a conferência manual.</dd>
     </dl>
   </div>
-  <div class="sec" id="ckSec"><h2>3. Checklist dos erros recorrentes <span class="xst xst-ok">protótipo funcionando</span></h2>
+  <div class="sec" id="ckSec"><h2>3. Checklist dos erros recorrentes <span class="xst xst-ok">Protótipo funcionando</span></h2>
     <dl class="kv">
       <dt>A dor</dt><dd>Erros do mesmo tipo voltam em OS diferentes, e cada um é registrado como se fosse a primeira vez. O histórico existe, mas não vira prevenção.</dd>
       <dt>A ideia</dt><dd>A IA classifica cada erro do diário em um tipo, a página conta os tipos e monta um checklist de revisão para a próxima tela, começando pelo que mais se repete.</dd>
     </dl>
-    <ol class="xflow" aria-label="Fluxo do checklist">
-      <li><b>1. Coleta</b><span>Reúne os erros registrados em todos os dias do diário.</span></li>
-      <li><b>2. Classificação</b><span>A IA atribui a cada erro um tipo de uma lista fixa.</span></li>
-      <li><b>3. Conferência</b><span>Tipo fora da lista vira "Outros": a página não aceita categoria inventada.</span></li>
-      <li><b>4. Contagem</b><span>Soma os erros por tipo e ordena do mais frequente ao menos.</span></li>
-      <li><b>5. Checklist</b><span>Cada tipo vira um item de revisão, com os erros reais como exemplo.</span></li>
+    <ol class="steps xflow" aria-label="Fluxo do checklist">
+      <li><b>Coleta</b><span>Reúne os erros registrados em todos os dias do diário.</span></li>
+      <li><b>Classificação</b><span>A IA atribui a cada erro um tipo de uma lista fixa.</span></li>
+      <li><b>Conferência</b><span>Tipo fora da lista vira "Outros": a página não aceita categoria inventada.</span></li>
+      <li><b>Contagem</b><span>Soma os erros por tipo e ordena do mais frequente ao menos.</span></li>
+      <li><b>Checklist</b><span>Cada tipo vira um item de revisão, com os erros reais como exemplo.</span></li>
     </ol>
     <div class="xbar"><button type="button" class="btn" id="ckRun">Analisar os erros do diário</button><span class="status" id="ckStatus" role="status"></span></div>
     <div id="ckOut"></div>
@@ -6839,4 +6835,24 @@ $("ckRun").onclick=analisar;
   if(s==="calendario")set("calendario",true);
 })();
 </script>
+<style id="xt-padrao">
+/* bastidores seguem os cartões do relatório: cantos de 18px, borda fina e a mesma sombra */
+html body .xt .xt-table{border-collapse:separate!important;border-spacing:0;border-radius:18px!important;overflow:hidden;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--g-hl,0 0 0 transparent),var(--card-sh)!important;font-size:14px}
+html body .xt .xt-table th,html body .xt .xt-table td{padding:10px 14px!important;border-bottom:1px solid var(--g-line,var(--line))!important}
+html body .xt .xt-table tr:last-child td{border-bottom:0!important}
+html body .xt .xt-table th{font:600 13px/1.3 var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important}
+html body .xt .xt-table td:first-child{font-size:13px;font-weight:500}
+/* fluxos numerados: iguais às etapas do processo seletivo */
+@media (min-width:900px){html body .xt ol.steps.xflow{grid-template-columns:repeat(5,1fr)!important}}
+html body .xt ol.steps.xflow{margin:12px 0 6px!important;gap:12px!important}
+html body .xt ol.steps.xflow li{display:block!important;padding:14px 16px!important}
+html body .xt ol.steps.xflow li b{display:block;font-size:15px!important}
+html body .xt ol.steps.xflow li span{display:block;margin-top:4px;font-size:13.5px!important;line-height:1.45}
+/* cartões do Bit e casos de teste */
+html body .xt .bitcard,html body .xt .tcase{border-radius:18px!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:var(--g-hl,0 0 0 transparent),var(--card-sh)!important}
+html body .xt .tcase{padding:14px 16px!important}
+/* etiquetas de situação: pílula como os status das Tarefas */
+html body .xt .xst{font:600 11.5px/1.3 var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;padding:4px 10px!important;border-radius:999px!important}
+html body .xt .xst.xst-ok{background:color-mix(in srgb,var(--dot-m) 16%,var(--surface))!important;color:var(--dot-m)!important}
+</style>
 </body></html>
