@@ -39,7 +39,8 @@ describe("No celular", () => {
   it("o menu abre numa gaveta pelo semicírculo e fecha ao tocar fora", () => {
     cy.get(".md-tab").should("have.attr", "aria-expanded", "false").click();
     cy.get(".sbar.md-open").should("be.visible");
-    cy.get(".md-scrim.on").click("right");
+    // toca na área escura à direita da gaveta
+    cy.get(".md-scrim.on").click("bottomRight");
     cy.get(".sbar.md-open").should("not.exist");
   });
 

@@ -24,7 +24,9 @@ describe("Agenda", () => {
   });
 
   it("pergunta o squad de uma OS desconhecida e move o item quando respondo", () => {
-    cy.get("#agn .agn-ask").should("contain", "De qual squad é a UECV 5?");
+    // o grupo "Sem squad definido" começa recolhido
+    cy.get('#agn [data-agngrp="Sem squad definido"]').click();
+    cy.get("#agn .agn-ask").should("be.visible").and("contain", "De qual squad é a UECV 5?");
     cy.get('#agn .agn-ask button[data-agnsq="Squad Atlas"]').click();
 
     cy.get("#agn .agn-ask").should("not.exist");

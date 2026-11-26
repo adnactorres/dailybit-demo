@@ -34,7 +34,7 @@ describe("Diário", () => {
     cy.filtrar("Tipo de atividade", "Melhorias sugeridas");
     cy.get("#count").should("have.text", "7 de 35 dias");
     cy.get("#list article.day:visible").each(($dia) => {
-      cy.wrap($dia).find(".tag.t-M").should("exist");
+      cy.wrap($dia).find(".dflag.f-mel").should("exist");
     });
   });
 

@@ -6205,8 +6205,10 @@ window.RELAT={chatOk:bcOk,chatToggle:bcToggle,bitSay:bitSay,bitOpen:bitOpen,sqTe
     }
     mdLater(function(){mdBusy=false;aside.classList.remove("md-anim")},RMd?50:900);
   }
+  var mdPT;
   function mdFechar(){
-    if(mdBusy||!mdOpen)return;mdBusy=true;mdClear();
+    if(!mdOpen)return;
+    if(mdBusy){clearTimeout(mdPT);mdPT=setTimeout(mdFechar,120);return}mdBusy=true;mdClear();
     var RMd=matchMedia("(prefers-reduced-motion: reduce)").matches;
     aside.classList.add("md-anim");mdScrim.classList.remove("on");body.classList.remove("md-aberta");
     if(RMd){mdSet(false);mdBusy=false;aside.classList.remove("md-anim");return}
