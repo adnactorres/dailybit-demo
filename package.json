@@ -2,7 +2,7 @@
   "name": "relatorio-estagio-demo",
   "version": "1.0.0",
   "private": true,
-  "description": "Demo do relatório de estágio com testes end-to-end em Cypress",
+  "description": "DailyBit (demo): relatório de estágio com agente de IA e testes end-to-end em Cypress",
   "scripts": {
     "cy:open": "cypress open --e2e",
     "test": "cypress run --e2e",
@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "cypress": "^16.4.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -33,7 +33,7 @@ Regras que defini para ele:
 - Nunca dizer que mudou a página.
 - Respostas curtas, porque o relatório é lido no celular.
 
-O Bit também é um personagem: um banco de dados azul de três discos segurando um gráfico. Ele fica flutuando na tela (dá para arrastar, ele gruda na borda mais próxima e lembra o lugar), fala dentro do chat quando alguém toca nele, comemora quando um dia é salvo, fica preocupado quando o dia salvo tem bloqueio e muda conforme a hora e a época do ano. Tem dois easter eggs: segurado por um instante, ele pega a lupa para observar uma joaninha (um bug, claro) até ela sair voando; arremessado, quica na borda e fica tonto. As versões temáticas mudam só a aparência, e as animações são desligadas para quem prefere reduzir movimento.
+O Bit também é um personagem: um banco de dados azul de três discos segurando um gráfico. No celular, e no computador com a barra lateral recolhida, ele fica flutuando na tela (dá para arrastar, ele gruda na borda mais próxima e lembra o lugar), fala dentro do chat quando alguém toca nele, comemora quando um dia é salvo, fica preocupado quando o dia salvo tem bloqueio e muda conforme a hora e a época do ano. Tem dois easter eggs: segurado por um instante, ele pega a lupa para observar uma joaninha (um bug, claro) até ela sair voando; arremessado, quica na borda e fica tonto. As versões temáticas mudam só a aparência, e as animações são desligadas para quem prefere reduzir movimento.
 
 **Modo simulado:** no relatório real, quem responde no chat é o Claude. Aqui no GitHub Pages não há modelo de IA por trás: o Bit responde com regras fixas e avisa que a resposta é simulada.
 
@@ -47,18 +47,18 @@ O Bit também é um personagem: um banco de dados azul de três discos segurando
 | Reporte para a daily | O último dia registrado vira um reporte curto, agrupado por squad, pronto para copiar. Quando não sabe de qual squad é uma OS, a página pergunta, e a resposta passa a valer para os próximos dias. |
 | Testes do Bit | Um agente também precisa de casos de teste. A página **O Bit** tem nove casos, um para cada regra: cada um envia uma mensagem ao Bit, ao vivo, e confere a resposta e a ferramenta chamada. Durante os testes as ferramentas rodam em modo de ensaio, sem gravar nada. |
 
-Nesta demo, os cenários e as tarefas são gerados por regras fixas, para mostrar o fluxo sem depender de um modelo.
+Nesta demo, os cenários, as tarefas e as respostas do Bit, inclusive nos testes, vêm de regras fixas, para mostrar o fluxo sem depender de um modelo.
 
 ## O que tem na página
 
 | Aba | O que tem |
 | --- | --- |
-| Agenda | Eventos do dia com as dailies e a indicação de qual participar pela OS do dia anterior, próximos dias, lembretes e o meu reporte. A partir das 18h, mostra o próximo dia útil. |
-| Diário | Um cartão por dia, com busca e filtros por time, cliente e tipo de atividade, em lista ou em calendário. Cadastro de dias com detecção de cliente, OS, squad e tipo de atividade a partir do texto. |
-| Indicadores | Números do estágio: dias registrados, clientes, erros, melhorias e bloqueios |
+| Agenda | Eventos do dia com as dailies e a indicação de qual participar pela OS do dia anterior, próximos dias, lembretes e o meu reporte. A partir das 18h, mostra o próximo dia útil. Pelo meu reporte se abre o cadastro do dia, que detecta cliente, OS, squad e tipo de atividade a partir do texto. |
+| Diário | Um cartão por dia, com busca e filtros por time, cliente e tipo de atividade, em lista ou em calendário. |
+| Indicadores | Números do estágio (dias registrados, clientes atendidos, tarefas validadas e dias com melhoria, workshop ou bloqueio) e os clientes com os dias de trabalho de cada um |
 | Tarefas | Tarefas por OS, com situação, cenários de teste e importação do PDF da OS |
-| Estágio | Dados dos termos de compromisso e dos módulos do sistema |
-| Acadêmico | Disciplinas, provas e prazos da faculdade |
+| Estágio | Os dois termos de compromisso, o processo seletivo e os métodos e ferramentas do dia a dia |
+| Acadêmico | Provas e disciplinas da faculdade, em andamento e finalizadas |
 
 No menu também ficam as páginas de **bastidores**:
 
@@ -74,7 +74,7 @@ Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](ht
 
 | Arquivo | O que verifica |
 | --- | --- |
-| `01-navegacao` | Cada aba mostra só o seu painel, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
+| `01-navegacao` | Abre na Agenda com o dia certo, cada aba mostra só o seu painel, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
 | `02-diario` | Ordem dos dias, busca, filtros de tipo, time e cliente, botão Limpar, expandir e recolher, troca para o calendário |
 | `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória e nada salvo ao recarregar |
 | `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar |
@@ -88,12 +88,13 @@ Como as datas da demo acompanham o dia de hoje, os testes não usam datas fixas:
 
 É um único arquivo. Baixe o `index.html` e abra no navegador, ou acesse o link do GitHub Pages acima. Não precisa instalar nada.
 
-Para rodar os testes na sua máquina (precisa do [Node.js](https://nodejs.org/)):
+Para rodar os testes na sua máquina (precisa do [Node.js](https://nodejs.org/) 22 ou mais recente):
 
 ```bash
 npm install
-npm test          # roda todos os testes no terminal
-npm run cy:open   # abre o Cypress para ver os testes rodando
+npm test             # roda todos os testes no terminal
+npm run test:mobile  # roda todos os testes em tela de celular
+npm run cy:open      # abre o Cypress para ver os testes rodando
 ```
 
 ## Como foi construído
