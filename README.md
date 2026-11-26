@@ -99,7 +99,7 @@ npm run cy:open      # abre o Cypress para ver os testes rodando
 
 ## Como foi construído
 
-Construí o DailyBit com o Claude, por desenvolvimento assistido por IA: eu levantei o problema, defini os requisitos e as regras do Bit, testei cada entrega e pedi as correções; o Claude escreveu o código.
+Construí o DailyBit com o Claude, por desenvolvimento assistido por IA: eu levantei o problema, defini os requisitos e as regras do Bit, testei cada entrega e pedi as correções; o Claude escreveu o código. Uso o DailyBit todos os dias, então cada mudança também passa pelo meu olhar de QA no uso real.
 
 - HTML, CSS e JavaScript, sem framework
 - Cypress e GitHub Actions para os testes end-to-end
