@@ -27,13 +27,3 @@ describe("Página de SQL", () => {
     });
   });
 });
-
-describe("Checklist de testes (Próximas automações)", () => {
-  it("classifica os erros do histórico e monta o checklist", () => {
-    cy.abrirRelatorio();
-    cy.abrirBastidores("Próximas automações");
-    cy.get("#ckRun").click();
-    cy.get("#ckStatus").should("contain", "classificados");
-    cy.get("#ckOut").should("contain", "Checklist para a próxima tela");
-  });
-});

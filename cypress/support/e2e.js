@@ -31,7 +31,7 @@ Cypress.Commands.add("abrirAba", (nome) => {
   });
 });
 
-// As páginas de bastidores (Como foi feito, O Bit, SQL, Próximas automações) ficam no mesmo menu.
+// As páginas de bastidores (Como foi feito, O Bit, SQL) ficam no mesmo menu.
 Cypress.Commands.add("abrirBastidores", (nome) => {
   cy.abrirAba(nome);
 });

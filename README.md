@@ -62,10 +62,9 @@ Nesta demo, os cenários e as tarefas são gerados por regras fixas, para mostra
 
 No menu também ficam as páginas de **bastidores**:
 
-- **Como foi feito:** a dor, o antes e depois, o fluxo do agente e a divisão de trabalho entre mim e a IA.
+- **Como foi feito:** a dificuldade, o antes e depois, a IA e a automação no meu trabalho de QA, o fluxo do agente, a divisão de trabalho entre mim e a IA e os próximos passos.
 - **O Bit:** todas as versões do mascote, como ele reage e os testes do agente.
 - **SQL:** os dados do diário em cinco tabelas, com consultas prontas e um campo para escrever um `SELECT`.
-- **Próximas automações:** duas automações projetadas (agenda do Google Workspace e painel de validação a partir do Jira) e um protótipo que classifica os erros do diário e gera um checklist de revisão.
 
 O DailyBit tem tema claro e escuro e foi pensado primeiro para o celular: lá o menu abre numa gaveta lateral pelo semicírculo com os bits; no computador, a barra lateral pode ser recolhida pelo mesmo semicírculo.
 
@@ -80,7 +79,7 @@ Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](ht
 | `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória e nada salvo ao recarregar |
 | `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar |
 | `05-bit` | Chat abre e fecha com Esc, responde com os números do relatório, testes da página do Bit e revisão das tarefas lidas do texto |
-| `06-sql-e-checklist` | Consultas prontas, recusa de comandos que não são `SELECT` e checklist gerado a partir dos erros |
+| `06-sql` | Consultas prontas e recusa de comandos que não são `SELECT` |
 | `07-tema-e-celular` | Tema escuro lembrado ao recarregar, gaveta do menu no celular, chat que cabe na tela e nenhuma rolagem horizontal |
 
 Como as datas da demo acompanham o dia de hoje, os testes não usam datas fixas: leem a data da própria página.

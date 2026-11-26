@@ -36,7 +36,6 @@ describe("Navegação", () => {
     ["Como foi feito", "sobre"],
     ["O Bit", "bit"],
     ["SQL", "sql"],
-    ["Próximas automações", "futuro"],
   ];
 
   bastidores.forEach(([nome, id]) => {

@@ -2427,7 +2427,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     <span class="eyebrow">Relatório de atividades</span>
     <h1>Ana Lima</h1>
     <p class="role">Testes de Software | QA <span>na Aurora Sistemas Educacionais (fictícia)</span></p>
-    <div class="hero-links"><a href="#sobre" data-go="sobre">Como foi feito</a><a href="#bit" data-go="bit">O Bit</a><a href="#sql" data-go="sql">SQL</a><a href="#futuro" data-go="futuro">Próximas automações</a></div>
+    <div class="hero-links"><a href="#sobre" data-go="sobre">Como foi feito</a><a href="#bit" data-go="bit">O Bit</a><a href="#sql" data-go="sql">SQL</a></div>
   </div>
   <div class="top-side">
     <div class="mslot"><button type="button" class="mascotw" id="mascotBtn" aria-label="Bit, o mascote do relatório. Clique para conversar"><span class="mbub" id="mBub" role="status" aria-live="polite"></span><span class="bitfixa">Oi, Ana! Registre seu dia aqui.</span>
@@ -2557,7 +2557,6 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   <button role="tab" data-tab="sobre" aria-selected="false" class="tab-x">Como foi feito</button>
   <button role="tab" data-tab="bit" aria-selected="false" class="tab-x">O Bit</button>
   <button role="tab" data-tab="sql" aria-selected="false" class="tab-x">SQL</button>
-  <button role="tab" data-tab="futuro" aria-selected="false" class="tab-x">Próximas automações</button>
 </nav><button class="theme" id="themeBtn" type="button">Tema</button></div>
 <main>
 <section class="pane acad" id="p-academico" hidden>
@@ -2763,6 +2762,13 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     </dl>
   </div>
 
+  <div class="sec"><h2>Próximos passos</h2>
+    <ul class="xlist">
+      <li>Trazer as reuniões direto da agenda do Google Workspace, para que dailies, reviews e plannings entrem no registro do dia sem eu digitar de novo.</li>
+      <li>Montar um painel de validação a partir do Jira, com o que já validei, o que falta validar e o que voltou para desenvolvimento em cada OS.</li>
+    </ul>
+  </div>
+
   <div class="sec"><h2>O que muda nesta demonstração</h2>
     <ul class="xlist">
       <li>Todos os dados são fictícios e as datas são recalculadas a partir de hoje.</li>
@@ -2839,87 +2845,6 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
       <li>As animações são desligadas para quem configurou o sistema para reduzir movimento, e o desenho tem descrição em texto para leitores de tela.</li>
       <li>As versões temáticas são só visuais: as respostas do Bit continuam limitadas aos dados do relatório.</li>
     </ul>
-  </div>
-</section>
-<section class="pane xt" id="p-futuro" hidden>
-  <div class="block"><h2>Próximas automações</h2>
-    <p>Ideias de automação para o relatório. As duas primeiras estão desenhadas, mas dependem de acessos que não fazem parte do meu estágio hoje. A terceira já funciona como protótipo, com os dados desta demonstração.</p></div>
-
-  <div class="sec"><h2>1. Da agenda para o relatório <span class="xst">Projetada</span></h2>
-    <dl class="kv">
-      <dt>A dor</dt><dd>Dailies, reviews, plannings e workshops já estão na agenda de trabalho, mas eu digito cada um de novo no registro do dia e nos lembretes.</dd>
-      <dt>A ideia</dt><dd>O relatório lê a agenda do dia e propõe os itens de reunião já escritos. Eu só confirmo.</dd>
-    </dl>
-    <ol class="steps xflow" aria-label="Fluxo da automação de agenda">
-      <li><b>Gatilho</b><span>No fim do expediente, ou quando eu abro o cadastro do dia.</span></li>
-      <li><b>Leitura</b><span>Busca os eventos do dia na agenda do Google Workspace, em modo somente leitura.</span></li>
-      <li><b>Filtro</b><span>Mantém os eventos de trabalho que eu aceitei e descarta os privados e os recusados.</span></li>
-      <li><b>Classificação</b><span>Identifica o tipo (daily, review, planning, workshop) e o squad ou a OS pelo título.</span></li>
-      <li><b>Proposta</b><span>Preenche o rascunho do dia e cria os lembretes dos próximos eventos. Nada é salvo sem confirmação.</span></li>
-    </ol>
-    <h3 class="xh3">Regras</h3>
-    <ul class="xlist">
-      <li>Acesso somente de leitura: a automação nunca cria, altera ou apaga eventos.</li>
-      <li>Só o título, a data e a hora entram no relatório. Descrição, participantes e anexos ficam de fora.</li>
-      <li>Evento sem tipo reconhecido não é adivinhado: aparece em uma lista para eu classificar.</li>
-    </ul>
-    <dl class="kv">
-      <dt>O que falta</dt><dd>Autorização da empresa para que o relatório leia a agenda corporativa.</dd>
-      <dt>Como medir</dt><dd>Percentual das reuniões do mês que chegaram ao relatório sem digitação, e tempo gasto no cadastro do dia antes e depois.</dd>
-    </dl>
-  </div>
-
-  <div class="sec"><h2>2. Painel de validação a partir do Jira <span class="xst">Projetada</span></h2>
-    <dl class="kv">
-      <dt>A dor</dt><dd>Para saber o que já validei, o que falta validar e quantas tarefas voltaram para desenvolvimento, preciso percorrer as tarefas uma a uma e conferir com as minhas anotações.</dd>
-      <dt>A ideia</dt><dd>O relatório consulta as tarefas atribuídas a mim e monta as métricas de validação e um relatório dos cenários de teste por OS.</dd>
-    </dl>
-    <ol class="steps xflow" aria-label="Fluxo da automação do Jira">
-      <li><b>Gatilho</b><span>Uma vez por dia, antes da primeira daily.</span></li>
-      <li><b>Consulta</b><span>Busca na API do Jira as tarefas de validação atribuídas a mim, com status e histórico.</span></li>
-      <li><b>Cruzamento</b><span>Liga cada tarefa à OS e aos registros do diário: cenários, erros e melhorias.</span></li>
-      <li><b>Métricas</b><span>Conta tarefas validadas, a validar e devolvidas, e os erros encontrados por OS.</span></li>
-      <li><b>Entrega</b><span>Mostra o painel no Resumo e inclui os números no texto da daily.</span></li>
-    </ol>
-    <h3 class="xh3">Métricas do painel</h3>
-    <div class="xscroll"><table class="xt-table">
-      <thead><tr><th>Métrica</th><th>De onde vem</th></tr></thead>
-      <tbody>
-        <tr><td>Tarefas validadas</td><td>Tarefas atribuídas a mim que passaram para o status de validada.</td></tr>
-        <tr><td>Tarefas a validar</td><td>Tarefas atribuídas a mim ainda abertas, em ordem de entrada na fila.</td></tr>
-        <tr><td>Devoluções</td><td>Vezes em que uma tarefa voltou para desenvolvimento depois da minha validação, contadas no histórico de status.</td></tr>
-        <tr><td>Erros por OS</td><td>Erros registrados no diário, agrupados pela OS da tarefa.</td></tr>
-        <tr><td>Cenários por tarefa</td><td>Cenários de teste executados em cada tarefa, com o resultado de cada um.</td></tr>
-      </tbody>
-    </table></div>
-    <h3 class="xh3">Regras</h3>
-    <ul class="xlist">
-      <li>Acesso somente de leitura: a automação não muda status, não comenta e não reatribui tarefas.</li>
-      <li>Todo número mostra de quais tarefas veio, para poder ser conferido.</li>
-      <li>Se a consulta falhar, o painel mostra a data da última atualização em vez de números antigos como se fossem atuais.</li>
-    </ul>
-    <dl class="kv">
-      <dt>O que falta</dt><dd>Um usuário individual no Jira, para que as tarefas fiquem atribuídas a mim e o rastreio por pessoa seja possível, e uma chave de acesso à API.</dd>
-      <dt>Como medir</dt><dd>Tempo para responder "o que falta validar nesta OS?" antes e depois, e divergências entre o painel e a conferência manual.</dd>
-    </dl>
-  </div>
-  <div class="sec" id="ckSec"><h2>3. Checklist dos erros recorrentes <span class="xst xst-ok">Protótipo funcionando</span></h2>
-    <dl class="kv">
-      <dt>A dor</dt><dd>Erros do mesmo tipo voltam em OS diferentes, e cada um é registrado como se fosse a primeira vez. O histórico existe, mas não vira prevenção.</dd>
-      <dt>A ideia</dt><dd>A IA classifica cada erro do diário em um tipo, a página conta os tipos e monta um checklist de revisão para a próxima tela, começando pelo que mais se repete.</dd>
-    </dl>
-    <ol class="steps xflow" aria-label="Fluxo do checklist">
-      <li><b>Coleta</b><span>Reúne os erros registrados em todos os dias do diário.</span></li>
-      <li><b>Classificação</b><span>A IA atribui a cada erro um tipo de uma lista fixa.</span></li>
-      <li><b>Conferência</b><span>Tipo fora da lista vira "Outros": a página não aceita categoria inventada.</span></li>
-      <li><b>Contagem</b><span>Soma os erros por tipo e ordena do mais frequente ao menos.</span></li>
-      <li><b>Checklist</b><span>Cada tipo vira um item de revisão, com os erros reais como exemplo.</span></li>
-    </ol>
-    <div class="xbar"><button type="button" class="btn" id="ckRun">Analisar os erros do diário</button><span class="status" id="ckStatus" role="status"></span></div>
-    <div id="ckOut"></div>
-    <dl class="kv">
-      <dt>Como medir</dt><dd>Erros do mesmo tipo por OS, antes e depois de adotar o checklist.</dd>
-    </dl>
   </div>
 </section>
 </main>
@@ -3417,7 +3342,7 @@ $("themeBtn").onclick=function(){var n=curDark()?"light":"dark";function apply()
 themeLabel();
 
 /* abas */
-var TABS=["resumo","diario","tarefas","cadastrar","dados","academico","indicadores","sobre","sql","bit","futuro"];
+var TABS=["resumo","diario","tarefas","cadastrar","dados","academico","indicadores","sobre","sql","bit"];
 var curTab="resumo";
 function syncNew(){var ok=typeof canWrite!=="undefined"&&canWrite;var d=$("dailyNew");if(d)d.hidden=!ok;var m=$("dMore");if(m)m.hidden=!ok}
 function showTab(t){
@@ -6963,36 +6888,7 @@ function galeria(){
 }
 document.querySelector('nav.tabs button[data-tab="bit"]').addEventListener("click",galeria);
 if(location.hash==="#bit")setTimeout(galeria,0);
-/* ================= Checklist dos erros recorrentes ================= */
-var TIPOS={
- "Validação de campos":"Testar cada campo com valor em branco, negativo, duplicado e fora do formato.",
- "Textos e títulos":"Comparar títulos, mensagens e grafia de cada tela com o documento da OS.",
- "Legenda e rótulos":"Conferir a legenda de campo obrigatório e os rótulos em todas as telas alteradas.",
- "Dados exibidos":"Conferir nome da instituição, cabeçalhos e dados gerados em comprovantes e relatórios.",
- "Regra de negócio":"Reexecutar as regras de cálculo e de permissão com perfis de usuário diferentes.",
- "Outros":"Reler os erros sem tipo definido e avaliar se pedem um novo item no checklist."
-};
-function brd(d){var a=d.split("-");return a[2]+"/"+a[1]}
-function analisar(){
-  var st=$("ckStatus"),bt=$("ckRun");if(!window.BIT)return;
-  var erros=[];window.BIT.dados().dias.forEach(function(x){(x.err||[]).forEach(function(e){erros.push({d:x.d,t:e,os:(x.os||[]).map(function(c){return c+(x.nums&&x.nums[c]?" "+x.nums[c]:"")}).join(", ")})})});
-  if(!erros.length){st.textContent="Nenhum erro registrado no diário.";return}
-  bt.disabled=true;st.className="status";st.textContent="Classificando "+erros.length+" erros…";
-  var p="TAREFA: classificar erros de teste de software.\nPara cada erro numerado, escolha exatamente um tipo desta lista: "+Object.keys(TIPOS).join("; ")+".\n"+
-    "Responda somente com JSON no formato {\"classes\":[{\"i\":número do erro,\"tipo\":\"tipo da lista\"}]}. Não crie tipos novos.\n\nERROS:\n"+erros.map(function(e,i){return (i+1)+". "+e.t}).join("\n");
-  window.BIT.json(p).then(function(r){
-    var cl=(r&&r.classes)||[],por={};
-    erros.forEach(function(e,i){var c=cl.filter(function(x){return +x.i===i+1})[0],t=c&&TIPOS[c.tipo]?c.tipo:"Outros";(por[t]=por[t]||[]).push(e)});
-    var ord=Object.keys(por).sort(function(a,b){return por[b].length-por[a].length}),max=por[ord[0]].length;
-    $("ckOut").innerHTML='<div class="ckbars">'+ord.map(function(t){return '<div class="ckbar"><span>'+esc(t)+'</span><span class="trk"><i style="width:'+Math.round(por[t].length/max*100)+'%"></i></span><em>'+por[t].length+'</em></div>'}).join("")+'</div>'+
-      '<h3 class="xh3">Checklist para a próxima tela</h3><ul class="cklist">'+ord.map(function(t,k){return '<li><label><input type="checkbox"><span>'+esc(TIPOS[t])+'<small>'+esc(t)+' · '+por[t].length+(por[t].length>1?" erros no histórico":" erro no histórico")+'</small></span></label>'+
-        '<details><summary>Ver os erros que geraram este item</summary><ul>'+por[t].map(function(e){return '<li>'+brd(e.d)+(e.os?" · "+esc(e.os):"")+": "+esc(e.t)+'</li>'}).join("")+'</ul></details></li>'}).join("")+'</ul>';
-    var modo=window.DEMO&&window.DEMO.modo?window.DEMO.modo():"simulado";
-    st.textContent=erros.length+" erros em "+ord.length+" tipos"+(modo==="claude"?", classificados pelo Claude.":", classificados por regras fixas (classificação simulada).");
-  },function(){st.className="status err";st.textContent="Não foi possível classificar agora. Tente de novo."})
-  .then(function(){bt.disabled=false;bt.textContent="Analisar de novo"});
-}
-$("ckRun").onclick=analisar;
+
 })();
 /* ================= balão "Oi, Ana!" some depois do primeiro clique no Bit ================= */
 (function(){
