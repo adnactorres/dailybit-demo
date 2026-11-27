@@ -2586,7 +2586,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
       <div class="dcol" id="dMineC" hidden><div class="sub">Esperando você</div><div id="dMine"></div></div>
       <div class="dcol"><div class="sub hi" id="dBloqL">Bloqueios</div><div id="dBloq"></div></div>
     </div>
-    <div class="dfoot"><span class="eyebrow">Próximos eventos da semana</span><div class="up" id="upList"></div></div>
+    <div class="dfoot"><span class="eyebrow">Próximos eventos</span><div class="up" id="upList"></div></div>
   </div>
   </section>
 
@@ -3918,9 +3918,7 @@ function ceRanges(t){
     var re=new RegExp("(^|[^A-Za-zÀ-ÿ0-9])("+cl.join("|")+")((?:\\s+(?:OS\\s+)?\\d{1,4})?)(?![A-Za-zÀ-ÿ0-9])","gi");
     while((m=re.exec(t))){var st=m.index+m[1].length;rg.push({s:st,e:st+m[2].length+m[3].length,k:"c"})}
   }
-  sqRanges(nt).forEach(function(r){rg.push({s:r.s,e:r.e,k:r.k})});
-  var rt=new RegExp(TRE.source,"g");
-  while((m=rt.exec(nt)))rg.push({s:m.index,e:m.index+m[0].length,k:"t"});
+  /* só as universidades viram etiqueta nos campos de texto */
   rg.sort(function(a,b){return a.s-b.s||b.e-a.e});
   var out=[],last=0;
   rg.forEach(function(r){if(r.s<last)return;out.push(r);last=r.e});
@@ -4505,7 +4503,7 @@ function buildDaily(){
   $("dMine").innerHTML=mine.length?'<ul>'+mine.map(function(t){return '<li>'+esc(dotLab(t.os))+' · '+esc(tName(t).toLowerCase())+' — '+(t.st==="n1"?"cenários pendentes":"em validação")+' '+tSince(t.d)+'</li>'}).join("")+'</ul><div class="dacts"><button type="button" class="link" data-tasks="1">Ver tarefas →</button></div>':"";
   var hoje=EVS.filter(function(e){return e.data===alvo}).sort(evSort);
   var nextI=-1;hoje.forEach(function(e,i){if(nextI<0&&!(alvo===HOJE&&e.hora&&e.hora<hm))nextI=i});
-  var wkx=P(alvo);wkx.setDate(wkx.getDate()+(7-wkx.getDay())%7);var wkEnd=iso(wkx);
+  var wkx=P(alvo);wkx.setDate(wkx.getDate()+15);var wkEnd=iso(wkx);
   var up=EVS.filter(function(e){return e.data>alvo&&e.data<=wkEnd}).sort(evSort);
   var gr=[];up.forEach(function(e){var g=gr.length&&gr[gr.length-1].d===e.data?gr[gr.length-1]:null;if(!g){g={d:e.data,l:[]};gr.push(g)}g.l.push(e)});
   function gLab(d){var n=dayDiff(HOJE,d);return n===1?"Amanhã":cap(DSEML[P(d).getDay()].slice(0,3))+", "+fmt(d)}
@@ -4514,7 +4512,7 @@ function buildDaily(){
       return '<span class="upc" title="'+esc(EVT[e.tipo]+": "+e.titulo)+'"><i class="ev-dot ev-'+e.tipo+'" aria-hidden="true"></i><em class="upt">'+esc(EVT[e.tipo])+'</em>'+(e.hora?'<b>'+e.hora.replace(":","h")+'</b>':'')+'<span>'+esc(String(e.titulo).replace(/tech talk/gi,"Tech Talk").replace(new RegExp("^"+EVT[e.tipo].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[:·-]?\\s*","i"),"")||e.titulo)+'</span>'+
       (canWrite?'<button type="button" data-evdel="'+esc(e.id)+'" class="'+(evArmed===e.id?"arm":"")+'" aria-label="Remover lembrete">'+(evArmed===e.id?"Remover?":"×")+'</button>':'')+'</span>';
     }).join("")+'</div></div>';
-  }).join(""):'<span class="muted" style="font-size:13px">Nenhum outro evento nesta semana.</span>';
+  }).join(""):'<span class="muted" style="font-size:13px">Nenhum evento nos próximos 15 dias.</span>';
   buildDailies();
   agendaNova();
   if(F&&$("f-detect"))updateDetect();
@@ -5492,7 +5490,7 @@ function agendaNova(){
   if(rs)acts.push('<button type="button" class="link" data-more="raw">'+(DEXP.raw?"Ver resumo":"Ver como digitei")+'</button>');
   if(D.ref&&D.fiz.length)acts.push('<button type="button" class="link" data-goday="'+D.ref+'">Ver registro completo</button>');
   /* ---- próximos dias e lembretes: mesma estrutura (rótulo do dia, depois linhas "hora · título") ---- */
-  var wkx=P(alvo);wkx.setDate(wkx.getDate()+(7-wkx.getDay())%7);var wkEnd=iso(wkx);
+  var wkx=P(alvo);wkx.setDate(wkx.getDate()+15);var wkEnd=iso(wkx);
   var up=EVS.filter(function(e){return e.data>alvo&&e.data<=wkEnd&&e.tipo!=="lembrete"}).sort(evSort);
   var lems=EVS.filter(function(e){return e.tipo==="lembrete"&&(!e.feito||e.feito===HOJE)}).sort(evSort);
   var dayLab=function(d){var n=dayDiff(HOJE,d);return n===0?"Hoje":n===1?"Amanhã":cap(DSEML[P(d).getDay()])+", "+fmt(d)};
@@ -5511,7 +5509,7 @@ function agendaNova(){
   var hUp=up.length?'<div class="agl">'+agGroups(up,function(e){return dayLab(e.data)}).map(function(g){
     return '<div class="agl-g"><div class="agl-d">'+esc(g.l)+'</div>'+g.its.map(function(e){
       return '<div class="agl-r"><span class="agl-m"><i class="ev-dot ev-'+e.tipo+'" role="img" aria-label="'+esc(EVT[e.tipo])+'" title="'+esc(EVT[e.tipo])+'"></i></span>'+
-        '<span class="agl-h">'+hrs(e.hora)+'</span><span class="agl-t">'+esc(String(e.titulo).replace(/tech talk/gi,"Tech Talk"))+'</span>'+delB(e)+'</div>'}).join("")+'</div>'}).join("")+'</div>':'<p class="agn-vazio">Nenhum outro evento nesta semana.</p>';
+        '<span class="agl-h">'+hrs(e.hora)+'</span><span class="agl-t">'+esc(String(e.titulo).replace(/tech talk/gi,"Tech Talk"))+'</span>'+delB(e)+'</div>'}).join("")+'</div>'}).join("")+'</div>':'<p class="agn-vazio">Nenhum evento nos próximos 15 dias.</p>';
   var miss=missingDays(),hMiss=miss.length?'<p class="agn-miss">'+miss.length+(miss.length>1?" dias úteis sem registro":" dia útil sem registro")+" ("+miss.slice(0,3).map(function(d){return fmt(d)}).join(", ")+(miss.length>3?"…":"")+")</p>":'';
   /* ---- cartões: cabeçalho padrão (alça de arrastar, título, botão de criar) e ordem escolhida pela pessoa ---- */
   var GRIP='<svg viewBox="0 0 12 16" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="9" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="9" cy="13" r="1.5"/></g></svg>';
