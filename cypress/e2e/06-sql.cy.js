@@ -11,10 +11,20 @@ describe("Página de SQL", () => {
     cy.get("#qOut").should("contain", "UFVS");
   });
 
-  it("cada consulta pronta preenche o editor e roda", () => {
-    cy.get("#qPre button").each(($b) => {
+  it("o resultado só aparece depois de executar", () => {
+    cy.get("#qOut").should("not.be.visible");
+    cy.get("#qStatus").should("have.text", "");
+    cy.get("#qRun").click();
+    cy.get("#qOut").should("be.visible").and("have.class", "on");
+  });
+
+  it("cada consulta pronta preenche o editor e roda ao executar", () => {
+    cy.get("#qPre button").should("have.length", 3).each(($b) => {
       cy.wrap($b).click();
+      cy.wrap($b).should("have.attr", "aria-pressed", "true");
       cy.get("#qSql").invoke("val").should("match", /^\s*SELECT/i);
+      cy.get("#qOut").should("not.be.visible");
+      cy.get("#qRun").click();
       cy.get("#qStatus").invoke("text").should("match", /\d+ linhas?/);
     });
   });

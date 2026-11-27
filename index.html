@@ -181,6 +181,32 @@ html body.md-on .sbar nav.tabs .nav-sep{padding-left:44px}
 .bitfx-lab{font:600 13px/1.3 var(--f-body,system-ui);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap;box-shadow:var(--card-sh,0 8px 20px -12px rgba(0,0,0,.4))}
 @media (prefers-reduced-motion:reduce){.mascot.m-dizzy .dzy path,.mascot.m-dizzy .dzst g{animation:none}.mascot.m-dizzy .dzst{display:none}}
 </style>
+<style id="ajustes-27">
+/* faixa da demonstração colada no topo da página */
+html body .wrap:has(> .demo-strip){padding-top:0!important}
+/* bastidores: um só tamanho de texto (o cinza do subtítulo), rótulos em tinta */
+html body .xt .block > p,html body .xt .sec p,html body .xt .xlist li,html body .xt dl.kv dd,html body .xt .xt-table td,html body .xt .xp{font:400 13.5px/1.6 var(--f-body)!important;color:var(--muted)!important}
+html body .xt dl.kv dt,html body .xt .xt-table td:first-child{font:600 13.5px/1.6 var(--f-body)!important;color:var(--ink)!important}
+html body .xt .xt-table th{font:600 13px/1.4 var(--f-body)!important;color:var(--muted)!important}
+html body .xt .xlist li{margin:0 0 8px}
+html body .xt .xlist li::marker{color:var(--muted)}
+/* bastidores: espaçamentos padronizados */
+html body .xt .block > h2{margin:0 0 10px!important}
+html body .xt .block > p{margin:0 0 10px!important}
+html body .xt .sec{margin-top:36px!important}
+html body .xt .sec > h2{margin:0 0 14px!important}
+/* tabelas: o cartão fica na moldura (assim a sombra não é cortada pela rolagem) */
+html body .xt .xscroll{border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--g-hl,0 0 0 transparent),var(--card-sh);overflow:auto;margin:0 0 6px}
+html body .xt .xscroll > .xt-table{border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;width:100%}
+/* SQL: resultado só depois de executar, com entrada suave */
+html body #p-sql #qOut{opacity:0;transform:translateY(8px);transition:opacity .32s ease,transform .38s cubic-bezier(.3,.9,.3,1)}
+html body #p-sql #qOut.on{opacity:1;transform:none}
+html body #p-sql #qOut:empty{display:none}
+html body #p-sql #qOut > .xp{margin:0;padding:14px 16px}
+/* SQL: três opções do mesmo tamanho, como Lista | Calendário */
+html body #p-sql .xpre.seg-sl button.chip{flex:1 1 0!important;min-width:96px;text-align:center}
+@media (prefers-reduced-motion:reduce){html body #p-sql #qOut{transition:none}}
+</style>
 </head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"><style id="db-identidade">:root{--f-body:"Inter","Segoe UI",system-ui,sans-serif!important;--f-mono:"JetBrains Mono",ui-monospace,"Segoe UI",monospace!important;--f-display:"Sora","Segoe UI",system-ui,sans-serif!important}.sb-logo,.mtop .sb-logo,.sbar .sb-logo{border-radius:34.4%!important;box-shadow:0 4px 10px -5px rgba(20,32,74,.5)!important}</style><style id="db-topo-tema">
 /* barra superior (celular): vidro mais encorpado, sem o conteúdo "vazando" por trás */
@@ -3077,6 +3103,8 @@ function rHash(x){var t=JSON.stringify([x.txt||[],x.err||[],x.mel||[]]),h=5381;f
 db._seed("eventos","demo-1",{data:addBiz(1),hora:"10:00",tipo:"review",titulo:"Review da UFVS 15",fonte:"demo"});
 db._seed("eventos","demo-2",{data:addBiz(2),hora:"14:00",tipo:"workshop",titulo:"Workshop: IA no dia a dia de QA",fonte:"demo"});
 db._seed("eventos","demo-3",{data:addBiz(4),hora:"09:30",tipo:"planning",titulo:"Planning da UECV 5",fonte:"demo"});
+  db._seed("eventos","demo-4",{data:iso(new Date()),hora:"",tipo:"lembrete",titulo:"Pedir acesso ao ambiente de homologação da UFLN",fonte:"demo"});
+  db._seed("eventos","demo-5",{data:iso(new Date()),hora:"",tipo:"lembrete",titulo:"Anexar as evidências da UECV 5 no Jira",feito:iso(new Date()),fonte:"demo"});
 
 /* ---------- Bit simulado ---------- */
 var avisou=false;
@@ -6799,13 +6827,11 @@ document.querySelector('nav.tabs button[data-tab="bit"]').addEventListener("clic
 
 /* ================= Consultas SQL ================= */
 var PRONTAS=[
- {t:"Dias por cliente",q:"Em quantos dias cada cliente foi atendido?",
+ {t:"Por cliente",q:"Em quantos dias cada cliente foi atendido?",
   sql:"SELECT cliente, COUNT(DISTINCT dia) AS dias\nFROM dia_cliente\nGROUP BY cliente\nORDER BY dias DESC"},
- {t:"Validações por squad",q:"Quantas tarefas foram validadas para cada squad?",
+ {t:"Validações",q:"Quantas tarefas foram validadas para cada squad?",
   sql:"SELECT dc.squad, COUNT(*) AS tarefas_validadas\nFROM validacoes v\nJOIN dia_cliente dc ON dc.dia = v.dia AND dc.cliente = v.cliente\nGROUP BY dc.squad\nORDER BY tarefas_validadas DESC"},
- {t:"Erros por fase",q:"Em qual fase do estágio foram encontrados mais erros?",
-  sql:"SELECT d.fase, COUNT(*) AS erros\nFROM erros e\nJOIN dias d ON d.dia = e.dia\nGROUP BY d.fase\nORDER BY erros DESC"},
- {t:"Dias com bloqueio",q:"Em quais dias houve bloqueio de ambiente?",
+ {t:"Bloqueios",q:"Em quais dias houve bloqueio de ambiente?",
   sql:"SELECT dia, titulo\nFROM dias\nWHERE bloqueio = 'sim'\nORDER BY dia DESC"}
 ];
 function tabelas(){
@@ -6820,22 +6846,24 @@ function tabelas(){
   });
   return T;
 }
-/* plano B, caso o navegador bloqueie o motor de SQL: as quatro consultas prontas calculadas em JavaScript */
+/* plano B, caso o navegador bloqueie o motor de SQL: as consultas prontas calculadas em JavaScript */
 function grupo(rows,chave,nome,distinto){var g={};rows.forEach(function(r){var k=r[chave];g[k]=g[k]||{};g[k][distinto?r[distinto]:Object.keys(g[k]).length]=1});
   return Object.keys(g).map(function(k){var o={};o[chave]=k;o[nome]=Object.keys(g[k]).length;return o}).sort(function(a,b){return b[nome]-a[nome]})}
 var PLANOB=[
  function(T){return grupo(T.dia_cliente,"cliente","dias","dia")},
  function(T){var j=[];T.validacoes.forEach(function(v){T.dia_cliente.forEach(function(dc){if(dc.dia===v.dia&&dc.cliente===v.cliente)j.push({squad:dc.squad})})});return grupo(j,"squad","tarefas_validadas")},
- function(T){var f={};T.dias.forEach(function(d){f[d.dia]=d.fase});return grupo(T.erros.map(function(e){return {fase:f[e.dia]}}),"fase","erros")},
  function(T){return T.dias.filter(function(d){return d.bloqueio==="sim"}).map(function(d){return {dia:d.dia,titulo:d.titulo}}).sort(function(a,b){return a.dia<b.dia?1:-1})}
 ];
 var motor=null;
 function temMotor(){if(motor!==null)return motor;try{motor=!!(window.alasql&&window.alasql("SELECT 1 AS um")[0].um===1)}catch(e){motor=false}return motor}
+function limpa(){var o=$("qOut");o.classList.remove("on");o.innerHTML="";var st=$("qStatus");st.className="status";st.textContent=""}
+function aparece(){var o=$("qOut");o.classList.remove("on");void o.offsetWidth;o.classList.add("on")}
 function mostra(rows){
-  if(!rows||!rows.length){$("qOut").innerHTML='<p class="xp">A consulta não retornou linhas.</p>';return}
+  if(!rows||!rows.length){$("qOut").innerHTML='<p class="xp">A consulta não retornou linhas.</p>';aparece();return}
   var cols=Object.keys(rows[0]);
   $("qOut").innerHTML='<table class="xt-table"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join("")+'</tr></thead><tbody>'+
     rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+esc(r[c]==null?"":r[c])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
+  aparece();
 }
 var atual=0;
 function executar(){
@@ -6855,7 +6883,7 @@ function executar(){
   }catch(e){st.className="status err";st.textContent="Erro na consulta: "+String(e&&e.message||e).split("\n")[0].slice(0,160);$("qOut").innerHTML=""}
 }
 function escolhe(i){atual=i;$("qSql").value=PRONTAS[i].sql;$("qWhy").textContent=PRONTAS[i].q;
-  document.querySelectorAll("#qPre button").forEach(function(b,k){b.setAttribute("aria-pressed",String(k===i))});executar()}
+  document.querySelectorAll("#qPre button").forEach(function(b,k){b.setAttribute("aria-pressed",String(k===i))});limpa()}
 $("qPre").innerHTML=PRONTAS.map(function(p,i){return '<button type="button" class="chip" data-q="'+i+'" aria-pressed="false">'+esc(p.t)+'</button>'}).join("");
 $("qPre").onclick=function(e){var b=e.target.closest("[data-q]");if(b)escolhe(+b.dataset.q)};
 $("qRun").onclick=executar;
