@@ -1,5 +1,5 @@
 {
-  "name": "relatorio-estagio-demo",
+  "name": "dailybit-demo",
   "version": "1.0.0",
   "private": true,
   "description": "DailyBit (demo): relatório de estágio com agente de IA e testes end-to-end em Cypress",

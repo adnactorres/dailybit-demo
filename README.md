@@ -1,10 +1,10 @@
 # DailyBit (demo)
 
-[![Testes Cypress](https://github.com/adnactorres/relatorio-estagio-demo/actions/workflows/cypress.yml/badge.svg)](https://github.com/adnactorres/relatorio-estagio-demo/actions/workflows/cypress.yml)
+[![Testes Cypress](https://github.com/adnactorres/dailybit-demo/actions/workflows/cypress.yml/badge.svg)](https://github.com/adnactorres/dailybit-demo/actions/workflows/cypress.yml)
 
 O **DailyBit** é o relatório interativo que eu uso no meu estágio em testes de software (QA). Ele registra o dia a dia, prepara a daily, acompanha as tarefas de cada ordem de serviço e tem um agente de IA, o **Bit**, que responde perguntas sobre os registros e executa ações na página.
 
-**Ver funcionando:** https://adnactorres.github.io/relatorio-estagio-demo/
+**Ver funcionando:** https://adnactorres.github.io/dailybit-demo/
 
 > Todos os dados desta demo são fictícios: empresa, clientes, pessoas e ordens de serviço foram inventados, e as datas são recalculadas a partir do dia em que a página é aberta. Nada do que você digitar é salvo.
 
