@@ -203,8 +203,6 @@ html body #p-sql #qOut{opacity:0;transform:translateY(8px);transition:opacity .3
 html body #p-sql #qOut.on{opacity:1;transform:none}
 html body #p-sql #qOut:empty{display:none}
 html body #p-sql #qOut > .xp{margin:0;padding:14px 16px}
-/* SQL: três opções do mesmo tamanho, como Lista | Calendário */
-html body #p-sql .xpre.seg-sl button.chip{flex:1 1 0!important;min-width:96px;text-align:center}
 @media (prefers-reduced-motion:reduce){html body #p-sql #qOut{transition:none}}
 </style>
 </head><body>
@@ -2746,7 +2744,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     </table></div>
   </div>
 
-  <div class="sec"><h2>IA e automação no meu trabalho de QA</h2>
+  <div class="sec"><h2>IA e automação</h2>
     <dl class="kv">
       <dt>Do PDF da OS aos cenários</dt><dd>Na aba Tarefas, envio o PDF da ordem de serviço. A página lê o texto do PDF e o Claude separa as tarefas e escreve cenários de teste em BDD, em português (Dado, Quando, Então). Eu reviso, ajusto e copio para o Jira. Nesta demonstração os cenários são gerados por regras fixas, para mostrar o fluxo.</dd>
       <dt>Tarefas lidas do texto</dt><dd>O que eu escrevo no diário ("validei a tarefa 5 da UFVS 15", "devolvi a 3") vira o quadro de tarefas assim que salvo o dia, por uma leitura simples do texto. Depois, no botão <b>Revisar com o Bit</b>, a IA relê os dias com mais cuidado, mostra o que entendeu de cada um e eu confirmo antes de valer.</dd>
@@ -2791,7 +2789,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
 
   <div class="sec"><h2>Próximos passos</h2>
     <ul class="xlist">
-      <li>Trazer as reuniões direto da agenda do Google Workspace, para que dailies, reviews e plannings entrem no registro do dia sem eu digitar de novo.</li>
+      <li>Trazer as reuniões direto da agenda do Google Workspace, para que dailies, reviews e plannings sejam registradas automaticamente.</li>
       <li>Montar um painel de validação a partir do Jira, com o que já validei, o que falta validar e o que voltou para desenvolvimento em cada OS.</li>
     </ul>
   </div>
@@ -2849,6 +2847,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
         <tr><td>Um erro é anotado no formulário</td><td>Fica com a expressão triste, balança e lembra de registrar os detalhes do bug.</td></tr>
         <tr><td>Uma melhoria é sugerida</td><td>Comemora a ideia.</td></tr>
         <tr><td>Um dia é salvo com bloqueio</td><td>Fica preocupado por alguns segundos e torce para que se resolva logo.</td></tr>
+        <tr><td>O tema escuro está ligado</td><td>Ele brilha no escuro, com um contorno azul suave.</td></tr>
         <tr><td>A página Cadastrar dia é aberta</td><td>Voa para o canto da tela, acompanha o preenchimento e pode ser arrastado para onde não atrapalhe.</td></tr>
         <tr><td>Alguém segura o Bit por um instante</td><td>Uma joaninha aparece, ele pega a lupa para observá-la de longe e ela sai voando. 🐞</td></tr>
       </tbody>
@@ -6989,40 +6988,29 @@ html body .xt .xst.xst-ok{background:color-mix(in srgb,var(--dot-m) 16%,var(--su
 html body .xt h3.xh3{margin:30px 0 18px!important}
 </style>
 <style id="sql-seg">
-html body #p-sql .xpre.seg-sl{position:relative;isolation:isolate;display:flex;flex-wrap:nowrap;gap:2px;padding:3px;margin:0 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);width:fit-content;max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-html body #p-sql .xpre.seg-sl::-webkit-scrollbar{display:none}
-html body #p-sql .xpre.seg-sl button.chip{flex:none;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font:500 13.5px var(--f-body)!important;padding:7px 16px!important;border-radius:999px!important;white-space:nowrap;outline:none;transition:color .3s cubic-bezier(.4,0,.2,1)!important}
-html body #p-sql .xpre.seg-sl button.chip[aria-pressed="true"]{color:var(--accent-ink,#fff)!important}
-html body #p-sql .xpre.seg-sl button.chip:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)!important}
-html body #p-sql .xpre.seg-sl .seg-hl{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--accent);box-shadow:0 2px 8px -2px rgba(47,91,234,.45);opacity:0;pointer-events:none;transition:opacity .2s ease}
-html body #p-sql .xpre.seg-sl .seg-hl.anim{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),opacity .2s ease}
-html body #p-sql .xpre.seg-sl.ovf{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
-@media (prefers-reduced-motion:reduce){html body #p-sql .xpre.seg-sl .seg-hl.anim{transition:none}}
+html body #p-sql .dview.qsel{position:relative;isolation:isolate;display:inline-flex;box-sizing:border-box;height:42px;align-items:stretch;margin:0 0 14px;max-width:100%}
+html body #p-sql .dview.qsel::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:0;width:var(--qw,0px);transform:translateX(var(--qx,3px));border-radius:999px;background:var(--accent);box-shadow:0 2px 8px -2px rgba(47,91,234,.45)}
+html body #p-sql .dview.qsel.q-ready::before{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1)}
+html body #p-sql .dview.qsel button{flex:1 1 0;min-width:108px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-align:center;white-space:nowrap;background:transparent!important;box-shadow:none!important;color:var(--muted);transition:color .3s cubic-bezier(.4,0,.2,1)!important}
+html body #p-sql .dview.qsel button[aria-pressed="true"]{color:var(--accent-ink)}
+@media (max-width:420px){html body #p-sql .dview.qsel button{min-width:0;padding:0 10px}html body #p-sql .dview.qsel{display:flex}}
+@media (prefers-reduced-motion:reduce){html body #p-sql .dview.qsel.q-ready::before{transition:none}}
 </style>
 <script>
 (function(){
   var box=document.getElementById("qPre");if(!box)return;
-  var hl=document.createElement("span");hl.className="seg-hl";hl.setAttribute("aria-hidden","true");
-  box.classList.add("seg-sl");box.insertBefore(hl,box.firstChild);
-  function place(anim){
-    var b=box.querySelector('button[aria-pressed="true"]');
-    if(!b||!box.offsetParent){hl.style.opacity=b?hl.style.opacity:"0";return}
-    hl.classList.toggle("anim",!!anim&&hl.style.opacity==="1");
-    hl.style.width=b.offsetWidth+"px";hl.style.height=b.offsetHeight+"px";
-    hl.style.transform="translate("+b.offsetLeft+"px,"+b.offsetTop+"px)";hl.style.opacity="1";
-    var l=b.offsetLeft-18,rr=b.offsetLeft+b.offsetWidth+18;
-    if(l<box.scrollLeft||rr>box.scrollLeft+box.clientWidth)box.scrollTo({left:Math.max(0,l),behavior:anim?"smooth":"auto"});
+  box.classList.add("dview","qsel");box.classList.remove("xpre");
+  [].forEach.call(box.querySelectorAll("button"),function(b){b.classList.remove("chip")});
+  function place(){
+    var b=box.querySelector('button[aria-pressed="true"]');if(!b||!box.offsetParent)return;
+    box.style.setProperty("--qx",b.offsetLeft+"px");box.style.setProperty("--qw",b.offsetWidth+"px");
   }
-  function fade(){var o=box.scrollWidth>box.clientWidth+1;box.classList.toggle("ovf",o);if(!o)return;
-    box.style.setProperty("--fl",box.scrollLeft>2?"18px":"0px");box.style.setProperty("--fr",box.scrollLeft+box.clientWidth<box.scrollWidth-2?"18px":"0px")}
-  box.addEventListener("scroll",fade,{passive:true});window.addEventListener("resize",fade);
-  new MutationObserver(function(){place(true)}).observe(box,{attributes:true,subtree:true,attributeFilter:["aria-pressed"]});
-  window.addEventListener("resize",function(){place(false)});
+  new MutationObserver(place).observe(box,{attributes:true,subtree:true,attributeFilter:["aria-pressed"]});
+  window.addEventListener("resize",function(){box.classList.remove("q-ready");place();requestAnimationFrame(function(){box.classList.add("q-ready")})});
   var tab=document.querySelector('nav.tabs button[data-tab="sql"]');
-  if(tab)tab.addEventListener("click",function(){setTimeout(function(){place(false)},30)});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(false)});
-  place(false);fade();
-  if(tab)tab.addEventListener("click",function(){setTimeout(fade,60)});
+  if(tab)tab.addEventListener("click",function(){box.classList.remove("q-ready");setTimeout(function(){place();requestAnimationFrame(function(){box.classList.add("q-ready")})},30)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  place();requestAnimationFrame(function(){box.classList.add("q-ready")});
 })();
 </script>
 </body></html>
