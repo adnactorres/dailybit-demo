@@ -73,7 +73,8 @@ describe("Cadastro de um dia", () => {
       expect(chaves.filter((k) => k.startsWith("rascunho-"))).to.have.length(0);
     });
     cy.reload();
-    cy.get("#p-resumo").should("be.visible");
+    cy.get("#agn h2").should("not.be.empty");
+    cy.abrirAba("Agenda");
     cy.abrirCadastro();
     cy.get("#f-txt").invoke("text").should("not.contain", "Rascunho que não deve voltar.");
     cy.get("#saveStatus").should("not.contain", "Rascunho recuperado");
