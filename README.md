@@ -64,23 +64,24 @@ No menu também ficam as páginas de **bastidores**:
 
 - **Como foi feito:** a dificuldade, o antes e depois, a IA e a automação no meu trabalho de QA, o fluxo do agente, a divisão de trabalho entre mim e a IA e os próximos passos.
 - **O Bit:** todas as versões do mascote, como ele reage e os testes do agente.
-- **SQL:** os dados do diário em cinco tabelas, com consultas prontas e um campo para escrever um `SELECT`.
+- **SQL:** os dados do diário em cinco tabelas, com consultas prontas e um campo para escrever um `SELECT` (só leitura: a página recusa `INTO`, funções de arquivo e JavaScript embutido).
 
 O DailyBit tem tema claro e escuro e foi pensado primeiro para o celular: lá o menu abre em uma gaveta lateral pelo semicírculo com os bits; no computador, a barra lateral pode ser recolhida pelo mesmo semicírculo.
 
 ## Testes automatizados (Cypress)
 
-Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](https://www.cypress.io/). Eles rodam no GitHub Actions a cada mudança, em tela de computador e de celular, e o selo no topo deste README mostra se estão passando.
+Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](https://www.cypress.io/). Eles rodam no GitHub Actions a cada mudança e também todo dia, antes e depois das 18h (porque a demo muda com a data), em tela de computador e de celular, e o selo no topo deste README mostra se estão passando.
 
 | Arquivo | O que verifica |
 | --- | --- |
-| `01-navegacao` | Abre na Agenda com o dia certo, cada aba mostra só o seu painel, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
+| `01-navegacao` | Abre na Agenda com o dia certo, a página é um documento só em português com prévia de link, cada aba mostra só o seu painel e aponta para ele, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
 | `02-diario` | Ordem dos dias, busca, filtros de tipo, time e cliente, botão Limpar, expandir e recolher, troca para o calendário |
 | `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória e nada salvo ao recarregar |
 | `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar |
 | `05-bit` | Chat abre e fecha com Esc, responde com os números do relatório, testes da página do Bit e revisão das tarefas lidas do texto |
-| `06-sql` | Consultas prontas e recusa de comandos que não são `SELECT` |
+| `06-sql` | Consultas prontas, recusa de comandos que não são `SELECT` e de consultas que não são só leitura (`INTO`, arquivos, JavaScript embutido) |
 | `07-tema-e-celular` | Tema escuro lembrado ao recarregar, gaveta do menu no celular, chat que cabe na tela e nenhuma rolagem horizontal |
+| `08-importar-os` | Leitura de uma OS de exemplo em PDF (com o PDF.js conferido por integrity) e recusa de arquivo que não é PDF |
 
 Como as datas da demo acompanham o dia de hoje, os testes não usam datas fixas: leem a data da própria página.
 

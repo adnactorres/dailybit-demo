@@ -54,6 +54,29 @@ describe("Navegação", () => {
     cy.get("#demoFull").should("not.be.visible");
   });
 
+  it("é um documento só, em português, com título e prévia de link", () => {
+    cy.document().then((doc) => {
+      expect(doc.documentElement.lang).to.eq("pt-BR");
+      expect(doc.querySelectorAll("head > title")).to.have.length(1);
+      expect(doc.title).to.contain("DailyBit");
+      expect(doc.head.querySelector('meta[name="description"]')).to.not.be.null;
+      expect(doc.head.querySelector('meta[property="og:image"]').content).to.match(/og-image\.png$/);
+      expect(doc.body.querySelectorAll("meta, link[rel=icon], :not(svg) > title")).to.have.length(0);
+    });
+  });
+
+  it("cada aba aponta para o painel dela (tabpanel)", () => {
+    cy.get("nav.tabs [role=tab]").each(($t) => {
+      const painel = $t.attr("aria-controls");
+      expect(painel, $t.text()).to.match(/^p-/);
+      cy.get(`#${painel}`).should("have.attr", "role", "tabpanel").and("have.attr", "aria-labelledby", $t.attr("id"));
+    });
+  });
+
+  it("a listra da aba ativa existe uma vez só", () => {
+    cy.get(".tabline").should("have.length", 1);
+  });
+
   it("no computador, o semicírculo recolhe e abre a barra lateral", () => {
     cy.get("body").then(($b) => {
       if (!$b.hasClass("sb-on")) return; // no celular a gaveta é testada pelos outros casos

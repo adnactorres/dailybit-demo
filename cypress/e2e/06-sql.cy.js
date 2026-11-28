@@ -36,4 +36,43 @@ describe("Página de SQL", () => {
       cy.get("#qStatus").should("have.text", "Use uma única consulta SELECT.");
     });
   });
+
+  // a demo só lê os dados: nada de JavaScript embutido, arquivos, parâmetros ou INTO
+  [
+    ["SELECT ``document.title`` AS t", /crases/],
+    ["SELECT * FROM (SELECT ``1+1`` AS a)", /crases/],
+    ["SELECT * INTO CSV('dias.csv') FROM dias", /INTO/],
+    ["SELECT * FROM dias INTO dias", /INTO/],
+    ["SELECT * FROM CSV('dias.csv')", /função CSV/],
+    ["SELECT * FROM ?", /\?/],
+    ["SELECT titulo->length FROM dias", /->/],
+  ].forEach(([sql, msg]) => {
+    it(`recusa o que não é só leitura: "${sql}"`, () => {
+      cy.get("#qSql").clear().type(sql, { parseSpecialCharSequences: false });
+      cy.get("#qRun").click();
+      cy.get("#qStatus").should("have.class", "err").invoke("text").should("match", msg);
+      cy.get("#qOut").should("be.empty");
+    });
+  });
+
+  it("aceita consultas de leitura com JOIN, subconsulta e texto entre aspas", () => {
+    [
+      "SELECT d.dia FROM dias d JOIN validacoes v ON d.dia = v.dia",
+      "SELECT * FROM dias WHERE dia IN (SELECT dia FROM validacoes)",
+      "SELECT UPPER(titulo) AS t FROM dias WHERE titulo != 'a: `b`'",
+    ].forEach((sql) => {
+      cy.get("#qSql").clear().type(sql, { parseSpecialCharSequences: false });
+      cy.get("#qRun").click();
+      cy.get("#qStatus").should("not.have.class", "err").invoke("text").should("match", /\d+ linhas?/);
+    });
+  });
+
+  it("depois de uma recusa, o resultado anterior some", () => {
+    cy.get("#qRun").click();
+    cy.get("#qOut tr").should("have.length.greaterThan", 1);
+    cy.get("#qSql").clear().type("DELETE FROM dias");
+    cy.get("#qRun").click();
+    cy.get("#qStatus").should("have.text", "Use uma única consulta SELECT.");
+    cy.get("#qOut").should("be.empty").and("not.have.class", "on");
+  });
 });

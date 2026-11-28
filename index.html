@@ -1,4 +1,27 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0' cy='.3' r='1.2'%3E%3Cstop offset='0' stop-color='%2322306A'/%3E%3Cstop offset='.7' stop-color='%2314204A'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='13' y='18' width='32' height='7' rx='3.5' fill='%237C9BFF'/%3E%3Crect x='19' y='28.5' width='32' height='7' rx='3.5' fill='%23fff'/%3E%3Crect x='13' y='39' width='32' height='7' rx='3.5' fill='%23fff'/%3E%3C/svg%3E"><style id="db-gaveta">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DailyBit · demonstração</title>
+<meta name="description" content="Demonstração do DailyBit, um relatório de estágio em QA com um agente de IA (o Bit), agenda, quadro de tarefas, consultas SQL e testes end-to-end em Cypress. Todos os dados são fictícios.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="DailyBit">
+<meta property="og:title" content="DailyBit · demonstração">
+<meta property="og:description" content="Relatório de estágio em QA com um agente de IA, agenda, tarefas, SQL e testes em Cypress. Dados fictícios.">
+<meta property="og:url" content="https://adnactorres.github.io/dailybit-demo/">
+<meta property="og:image" content="https://adnactorres.github.io/dailybit-demo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O Bit, mascote do DailyBit, ao lado do nome do projeto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0' cy='.3' r='1.2'%3E%3Cstop offset='0' stop-color='%2322306A'/%3E%3Cstop offset='.7' stop-color='%2314204A'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='13' y='18' width='32' height='7' rx='3.5' fill='%237C9BFF'/%3E%3Crect x='19' y='28.5' width='32' height='7' rx='3.5' fill='%23fff'/%3E%3Crect x='13' y='39' width='32' height='7' rx='3.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style id="db-gaveta">
 /* ===== celular: barra lateral em gaveta, aberta pelo semicírculo com os bits ===== */
 body.md-on .sbar nav.tabs{display:flex!important;flex-direction:column!important;gap:2px!important;overflow:visible!important;position:relative!important;border:0!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;flex:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.md-on .sbar nav.tabs button{display:flex!important;align-items:center;gap:11px;width:100%;padding:9px 12px!important;margin:0!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--muted)!important;font:500 14px var(--f-body)!important;text-align:left;position:relative;z-index:1;cursor:pointer;transition:color .25s ease!important;white-space:nowrap}
@@ -47,7 +70,8 @@ body.md-on .mbit{bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;t
 body.md-on.md-aberta .mbit{opacity:0;transform:scale(.92);pointer-events:none}
 html.vt-noglass body.md-on .sbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#F0F4FF!important}
 html.vt-noglass[data-theme="dark"] body.md-on .sbar{background:#16203F!important}
-</style><style id="db-lateral-pc">
+</style>
+<style id="db-lateral-pc">
 /* ===== computador: barra lateral recolhível pelo semicírculo com os bits ===== */
 body.sb-on.sb-col .mbit{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:47}
 body.sb-on.sb-col .mbit .mslot{position:relative!important;width:76px!important;height:76px!important;background:none!important;box-shadow:none!important}
@@ -70,21 +94,24 @@ body.sb-on .sbar .sb-app{padding-left:34px!important;min-height:44px}
 .md-tab.sd-tab{top:18px}
 html body.sb-on.sb-col .bchat{left:var(--bcl,auto)!important;right:var(--bcr,24px)!important;top:var(--bct,auto)!important;bottom:var(--bcb,122px)!important;max-height:min(520px,var(--bcm,calc(100dvh - 150px)))!important}
 @media (prefers-reduced-motion:reduce){body.sb-on,body.sb-on .sbar{transition:none}}
-</style><style id="db-cal-azul">
+</style>
+<style id="db-cal-azul">
 /* Diário › calendário: dias registrados em azul; no hover, azul mais escuro (sem sombra) */
 html body #p-diario .cal button.reg{background:color-mix(in srgb,var(--accent) 14%,var(--surface))!important;color:var(--accent)!important;border-color:transparent!important;box-shadow:none!important}
 html body #p-diario .cal button.reg:hover,html body #p-diario .cal button.reg:focus-visible{background:color-mix(in srgb,var(--accent) 30%,var(--surface))!important;color:var(--accent)!important;box-shadow:none!important}
 html body #p-diario .cal button.reg[aria-pressed="true"]{background:var(--accent)!important;color:#fff!important;box-shadow:none!important}
 html body #p-diario .cal button.reg[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--accent) 82%,#000)!important}
 html body #p-diario .cal button.reg{transition:background-color .2s ease,color .2s ease!important}
-</style><style id="db-seg-igual">
+</style>
+<style id="db-seg-igual">
 /* Estágio: troca termo A/termo B igual à troca Lista/Calendário do Diário */
 html body #p-dados .seg.seg-sl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:fit-content;max-width:100%;box-sizing:border-box;height:42px;padding:3px!important;gap:0!important;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:999px!important;align-items:stretch}
 html body #p-dados .seg.seg-sl button{display:inline-flex;align-items:center;justify-content:center;min-width:96px;height:auto;padding:0 16px!important;font:500 13.5px var(--f-body)!important;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px!important}
 html body #p-dados .seg.seg-sl button[aria-pressed="true"]{color:var(--accent-ink,#fff)!important}
 html body #p-dados .seg-sl .seg-hl{top:3px!important;bottom:3px!important;height:auto!important;box-shadow:0 2px 8px -2px rgba(47,91,234,.45)!important}
 @media (max-width:420px){html body #p-dados .seg.seg-sl button{padding:0 10px!important;font-size:13px!important}}
-</style><style id="db-tarefas-bit">
+</style>
+<style id="db-tarefas-bit">
 /* tarefas encontradas pelo Bit (confirmação) */
 .tsg-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .tsg-dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:5px;background:var(--muted)}
@@ -98,7 +125,8 @@ html body #p-dados .seg-sl .seg-hl{top:3px!important;bottom:3px!important;height
 .tk-revd{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .tk-revd .tsg-hd>span:first-child{font-weight:600;color:var(--ink)}
 .tk-rev .sg-a{display:inline-flex;gap:6px}
-</style><style id="db-bit-arrasta">
+</style>
+<style id="db-bit-arrasta">
 /* Bit flutuante arrastável */
 html body .mbit.bit-pos.bit-pos.bit-pos{left:var(--bx)!important;top:var(--by)!important;right:auto!important;bottom:auto!important}
 html body .mbit.bit-anim.bit-anim.bit-anim{transition:left .38s cubic-bezier(.3,.9,.3,1),top .38s cubic-bezier(.3,.9,.3,1)!important}
@@ -106,7 +134,8 @@ html body .mbit .mascotw{touch-action:none!important;-webkit-user-select:none;us
 html body .mbit.bit-drag{z-index:96!important;cursor:grabbing}
 html body .mbit.bit-drag .mascot{transform:scale(1.08);transition:transform .2s ease}
 html body .mbit.bit-drag .mslot::after{opacity:.4}
-</style><style id="db-padroes">
+</style>
+<style id="db-padroes">
 /* Indicadores: números todos na cor do texto */
 html body #stats .stat b,html body #stats .stat:nth-child(n) b{color:var(--ink)!important}
 /* menu do computador: pílula azul deslizante, colada na borda como no celular */
@@ -118,7 +147,8 @@ html body.sb-on .sbar .sb-hl.anim{transition:transform .45s cubic-bezier(.22,1,.
 /* títulos das abas Diário, Estágio e Acadêmico */
 .pane>.pg-tit{margin-bottom:14px}
 #p-dados>.pg-tit+.seg{margin-top:0}
-</style><style id="db-bloqueio-amarelo">
+</style>
+<style id="db-bloqueio-amarelo">
 /* bloqueio sempre em amarelo (igual ao Diário e ao calendário) */
 :root{--blq:#E08A00;--blq-ink:#A86500}
 :root[data-theme="dark"]{--blq:#F0A43A;--blq-ink:#F5B358}
@@ -127,7 +157,8 @@ html body :is(#agn,.agn-ghost) .agn-bl{background:color-mix(in srgb,var(--blq) 1
 html body :is(#agn,.agn-ghost) .agn-bl b{color:var(--blq-ink)!important}
 html body .bdot,html body .legend .bdot-l{background:var(--blq)!important}
 html body #daily .sub.hi{color:var(--blq-ink)!important}
-</style><style id="demo-bastidores">
+</style>
+<style id="demo-bastidores">
 /* menu: páginas de bastidores da demonstração */
 html body:is(.sb-on,.md-on) .sbar nav.tabs button[data-tab="sobre"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z'/%3E%3C/svg%3E")}
 html body:is(.sb-on,.md-on) .sbar nav.tabs button[data-tab="bit"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v10h-9l-5 4z'/%3E%3Cpath d='M9 10.5h.01M12 10.5h.01M15 10.5h.01'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5.5h15v10h-9l-5 4z'/%3E%3Cpath d='M9 10.5h.01M12 10.5h.01M15 10.5h.01'/%3E%3C/svg%3E")}
@@ -136,7 +167,9 @@ html body:is(.sb-on,.md-on) .sbar nav.tabs button[data-tab="futuro"]::before{-we
 nav.tabs .nav-sep{display:none}
 html body:is(.sb-on,.md-on) .sbar nav.tabs .nav-sep{display:block;margin:14px 0 4px;padding-left:26px;font:600 11px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 html body.md-on .sbar nav.tabs .nav-sep{padding-left:44px}
-</style><style id="demo-faixa">html body.md-on .demo-strip{padding-left:44px!important}</style><style id="bit-toque">html body.mb-on .mbit .mascotw,html body.sb-on.sb-col .mbit .mascotw,html body .mbit .mascotw{touch-action:none!important}</style>
+</style>
+<style id="demo-faixa">html body.md-on .demo-strip{padding-left:44px!important}</style>
+<style id="bit-toque">html body.mb-on .mbit .mascotw,html body.sb-on.sb-col .mbit .mascotw,html body .mbit .mascotw{touch-action:none!important}</style>
 <style id="bit-fx">
 .mascot .dzy{display:none}
 .mascot.m-dizzy .dzy{display:inline}
@@ -207,8 +240,9 @@ html body #p-sql #qOut > .xp{margin:0;padding:14px 16px}
 html body #p-bit .tst{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:23px;line-height:1;padding:0 10px 2px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html body #p-sql #qOut{transition:none}}
 </style>
-</head><body>
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"><style id="db-identidade">:root{--f-body:"Inter","Segoe UI",system-ui,sans-serif!important;--f-mono:"JetBrains Mono",ui-monospace,"Segoe UI",monospace!important;--f-display:"Sora","Segoe UI",system-ui,sans-serif!important}.sb-logo,.mtop .sb-logo,.sbar .sb-logo{border-radius:34.4%!important;box-shadow:0 4px 10px -5px rgba(20,32,74,.5)!important}</style><style id="db-topo-tema">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style id="db-identidade">:root{--f-body:"Inter","Segoe UI",system-ui,sans-serif!important;--f-mono:"JetBrains Mono",ui-monospace,"Segoe UI",monospace!important;--f-display:"Sora","Segoe UI",system-ui,sans-serif!important}.sb-logo,.mtop .sb-logo,.sbar .sb-logo{border-radius:34.4%!important;box-shadow:0 4px 10px -5px rgba(20,32,74,.5)!important}</style>
+<style id="db-topo-tema">
 /* barra superior (celular): vidro mais encorpado, sem o conteúdo "vazando" por trás */
 html body.mb-on div.mtop{background:rgba(228,234,255,.9)!important;-webkit-backdrop-filter:blur(24px) saturate(150%)!important;backdrop-filter:blur(24px) saturate(150%)!important}
 html:root[data-theme="dark"] body.mb-on div.mtop{background:rgba(26,38,78,.9)!important}
@@ -216,7 +250,8 @@ html:root[data-theme="dark"] body.mb-on div.mtop{background:rgba(26,38,78,.9)!im
 /* troca de tema: transição de cor em cada elemento (funciona com vidro/blur por trás) */
 html.theme-anim #themeBtn .tg-knob{transition:transform .32s cubic-bezier(.3,.9,.3,1),background-color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1)!important}
 html.theme-anim body{transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1)!important}
-</style><style id="db-campos-bit">
+</style>
+<style id="db-campos-bit">
 /* celular: o texto do campo fica em 16px (evita o zoom automático do iPhone), então os títulos sobem para 15px e o texto de exemplo também */
 @media (hover:none) and (pointer:coarse){
   html body :is(.fld,.evf label)>span,html body .fset legend{font-size:15px!important;line-height:1.3!important}
@@ -224,7 +259,8 @@ html.theme-anim body{transition:background-color .5s cubic-bezier(.4,0,.2,1),col
 }
 /* chat do Bit sem os botões de atalho */
 html body .bchat .bc-quick,html body.mb-on .bchat .bc-quick{display:none!important}
-</style><style id="db-diario-barra">
+</style>
+<style id="db-diario-barra">
 /* Diário: Lista | Calendário com os textos centralizados em cada metade */
 html body #p-diario .dbar .dview button{justify-content:center!important;text-align:center}
 /* Diário: busca e Filtros com o mesmo contorno, fundo, altura e arredondamento (pílula) */
@@ -235,7 +271,8 @@ html body #p-diario .dfbtn{font:400 14px var(--f-body)!important;color:var(--ph-
 html body #p-diario .dfbtn>:not(.dfn){color:var(--ph-text)!important;-webkit-text-fill-color:var(--ph-text)!important}
 html body #p-diario #q::placeholder{font-size:14px!important;font-weight:400!important}
 @media (hover:none) and (pointer:coarse){html body #p-diario .dfbtn{font-size:15px!important}html body #p-diario #q::placeholder{font-size:15px!important}}
-</style><style id="db-tema-suave">
+</style>
+<style id="db-tema-suave">
 /* troca de tema: as cores do tema mudam juntas na raiz (sem atraso entre títulos e textos) */
 @property --accent{syntax:'<color>';inherits:true;initial-value:transparent}
 @property --accent-ink{syntax:'<color>';inherits:true;initial-value:transparent}
@@ -302,18 +339,22 @@ html body #p-diario #q::placeholder{font-size:14px!important;font-weight:400!imp
 html.theme-anim{transition:--accent .5s cubic-bezier(.4,0,.2,1),--accent-ink .5s cubic-bezier(.4,0,.2,1),--accent-soft .5s cubic-bezier(.4,0,.2,1),--bg .5s cubic-bezier(.4,0,.2,1),--blob1 .5s cubic-bezier(.4,0,.2,1),--blob2 .5s cubic-bezier(.4,0,.2,1),--blob3 .5s cubic-bezier(.4,0,.2,1),--blob4 .5s cubic-bezier(.4,0,.2,1),--btn-line .5s cubic-bezier(.4,0,.2,1),--cl .5s cubic-bezier(.4,0,.2,1),--cl-soft .5s cubic-bezier(.4,0,.2,1),--dot-b .5s cubic-bezier(.4,0,.2,1),--dot-m .5s cubic-bezier(.4,0,.2,1),--field-bg .5s cubic-bezier(.4,0,.2,1),--g-bg .5s cubic-bezier(.4,0,.2,1),--g-bg-soft .5s cubic-bezier(.4,0,.2,1),--g-bg-strong .5s cubic-bezier(.4,0,.2,1),--g-edge .5s cubic-bezier(.4,0,.2,1),--g-line .5s cubic-bezier(.4,0,.2,1),--hi .5s cubic-bezier(.4,0,.2,1),--hi-dot .5s cubic-bezier(.4,0,.2,1),--hi-soft .5s cubic-bezier(.4,0,.2,1),--ink .5s cubic-bezier(.4,0,.2,1),--line .5s cubic-bezier(.4,0,.2,1),--m-bar .5s cubic-bezier(.4,0,.2,1),--m-body .5s cubic-bezier(.4,0,.2,1),--m-card .5s cubic-bezier(.4,0,.2,1),--m-cheek .5s cubic-bezier(.4,0,.2,1),--m-face .5s cubic-bezier(.4,0,.2,1),--m-lid .5s cubic-bezier(.4,0,.2,1),--m-ring .5s cubic-bezier(.4,0,.2,1),--m-shadow .5s cubic-bezier(.4,0,.2,1),--muted .5s cubic-bezier(.4,0,.2,1),--ph-cu .5s cubic-bezier(.4,0,.2,1),--ph-cu-soft .5s cubic-bezier(.4,0,.2,1),--ph-im .5s cubic-bezier(.4,0,.2,1),--ph-im-soft .5s cubic-bezier(.4,0,.2,1),--ph-on .5s cubic-bezier(.4,0,.2,1),--ph-on-soft .5s cubic-bezier(.4,0,.2,1),--ph-text .5s cubic-bezier(.4,0,.2,1),--st-cen .5s cubic-bezier(.4,0,.2,1),--st-cen-bg .5s cubic-bezier(.4,0,.2,1),--st-cen-dot .5s cubic-bezier(.4,0,.2,1),--st-cen-fg .5s cubic-bezier(.4,0,.2,1),--st-dev .5s cubic-bezier(.4,0,.2,1),--st-dev-bg .5s cubic-bezier(.4,0,.2,1),--st-dev-dot .5s cubic-bezier(.4,0,.2,1),--st-dev-fg .5s cubic-bezier(.4,0,.2,1),--st-hl .5s cubic-bezier(.4,0,.2,1),--st-hl-edge .5s cubic-bezier(.4,0,.2,1),--st-n1 .5s cubic-bezier(.4,0,.2,1),--st-ok-bg .5s cubic-bezier(.4,0,.2,1),--st-ok-dot .5s cubic-bezier(.4,0,.2,1),--st-ok-fg .5s cubic-bezier(.4,0,.2,1),--st-ret-bg .5s cubic-bezier(.4,0,.2,1),--st-ret-dot .5s cubic-bezier(.4,0,.2,1),--st-ret-fg .5s cubic-bezier(.4,0,.2,1),--surface .5s cubic-bezier(.4,0,.2,1),--tk .5s cubic-bezier(.4,0,.2,1),--tk-soft .5s cubic-bezier(.4,0,.2,1),--vig .5s cubic-bezier(.4,0,.2,1),--warn .5s cubic-bezier(.4,0,.2,1)!important}
 html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1),fill .5s cubic-bezier(.4,0,.2,1),stroke .5s cubic-bezier(.4,0,.2,1)!important}
 html.theme-anim #themeBtn .tg-knob{transition:transform .32s cubic-bezier(.3,.9,.3,1),background-color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1)!important}
-</style><style id="db-agn-data">html body .agn-top h2{margin-top:0!important}</style><style id="db-reporte-cinza">
+</style>
+<style id="db-agn-data">html body .agn-top h2{margin-top:0!important}</style>
+<style id="db-reporte-cinza">
 /* Reporte: destaque do squad no mesmo cinza dos destaques de Tarefas e Diário */
 html body :is(#agn,.agn-ghost) .agn-rep .ag-hl{background:var(--st-hl)!important;border-color:var(--st-hl-edge)!important;box-shadow:0 8px 18px -14px rgba(20,30,50,.35)!important}
 /* tags das universidades no azul claro da primeira barrinha do ícone do DailyBit */
 html body :is(#agn,.agn-ghost) .tdl-os{background:var(--accent-soft)!important;color:var(--accent)!important;-webkit-text-fill-color:var(--accent)}
-</style><style id="db-bit-fala">
+</style>
+<style id="db-bit-fala">
 /* sem o balão fixo; as reações rápidas (erro anotado, dia salvo) aparecem num balão curto ao lado do Bit e somem sozinhas; o chat fica só para a conversa */
 html body .mascotw .bitfixa{display:none!important}
 html body.bc-on .mascotw .mbub{display:none!important}
 html body .mascotw .mbub{background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 24px -12px rgba(30,50,130,.35);-webkit-backdrop-filter:none;backdrop-filter:none;z-index:60;font:500 13px/1.4 var(--f-body);color:var(--ink)}
 html body .mascotw .mbub::after{border-color:var(--line)}
-</style><style id="db-tema-vt">
+</style>
+<style id="db-tema-vt">
 /* troca de tema: transição única da tela inteira (sem atrasos entre partes); durante a troca o vidro fica sólido para a "foto" sair certa */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.42s!important;animation-timing-function:cubic-bezier(.4,0,.2,1)!important;mix-blend-mode:normal}
 ::view-transition-group(root){animation-duration:.42s!important}
@@ -321,7 +362,8 @@ html.vt-noglass *,html.vt-noglass *::before,html.vt-noglass *::after{-webkit-bac
 html.vt-noglass body.mb-on div.mtop{background:#E4EAFF!important}
 html.vt-noglass[data-theme="dark"] body.mb-on div.mtop{background:#1A264E!important}
 html.vt-noglass body.mb-on .mbar,html.vt-noglass .bchat,html.vt-noglass :is(#evForm,#acForm).evf{background:var(--surface)!important}
-</style><style id="db-barra-pilula">
+</style>
+<style id="db-barra-pilula">
 /* ===== barra superior (celular) em pílula, com o semicírculo e os bits na borda esquerda ===== */
 html:root body.mb-on div.mtop.mtop.mtop{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;position:sticky!important;padding-left:44px!important;padding-right:30px!important;isolation:isolate}
 html:root body.mb-on .mtop .sb-logo{display:none!important}
@@ -342,12 +384,9 @@ html[data-theme="dark"] .mtop .db-fill{background:rgba(26,38,78,.9)}
 html.vt-noglass body.mb-on div.mtop.mtop.mtop{background:transparent!important}
 html.vt-noglass .mtop .db-fill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#E4EAFF!important}
 html.vt-noglass[data-theme="dark"] .mtop .db-fill{background:#1A264E!important}
-</style></head><body>
-<title>DailyBit · demonstração</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2222%22%20fill%3D%22%2314204A%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%2228%22%20height%3D%228.5%22%20rx%3D%224.25%22%20fill%3D%22%237C9BFF%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2227.75%22%20width%3D%2228%22%20height%3D%228.5%22%20rx%3D%224.25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2239.5%22%20width%3D%2228%22%20height%3D%228.5%22%20rx%3D%224.25%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap">
+</style>
+</head>
+<body>
 <style>
 /* Layout: cabeçalho fixo com abas; Resumo (calendário + números), Diário filtrável, Cadastrar dia, Clientes, Dados do estágio.
    Paleta: azul-cobalto como cor de interface; violeta (customização), verde (implantação) e ardósia (onboarding) para os times;
@@ -2573,23 +2612,23 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </header>
 <div class="tabrow"><nav class="tabs" role="tablist" aria-label="Seções">
-  <button role="tab" data-tab="resumo" aria-selected="true">Agenda</button>
-  <button role="tab" data-tab="diario" aria-selected="false">Diário</button>
-  <button role="tab" data-tab="indicadores" aria-selected="false">Indicadores</button>
-  <button role="tab" data-tab="tarefas" aria-selected="false">Tarefas</button>
-  <button role="tab" data-tab="dados" aria-selected="false">Estágio</button>
-  <button role="tab" data-tab="academico" aria-selected="false">Acadêmico</button>
+  <button role="tab" id="tab-resumo" aria-controls="p-resumo" data-tab="resumo" aria-selected="true">Agenda</button>
+  <button role="tab" id="tab-diario" aria-controls="p-diario" data-tab="diario" aria-selected="false">Diário</button>
+  <button role="tab" id="tab-indicadores" aria-controls="p-indicadores" data-tab="indicadores" aria-selected="false">Indicadores</button>
+  <button role="tab" id="tab-tarefas" aria-controls="p-tarefas" data-tab="tarefas" aria-selected="false">Tarefas</button>
+  <button role="tab" id="tab-dados" aria-controls="p-dados" data-tab="dados" aria-selected="false">Estágio</button>
+  <button role="tab" id="tab-academico" aria-controls="p-academico" data-tab="academico" aria-selected="false">Acadêmico</button>
   <span class="nav-sep" aria-hidden="true">Bastidores</span>
-  <button role="tab" data-tab="sobre" aria-selected="false" class="tab-x">Como foi feito</button>
-  <button role="tab" data-tab="bit" aria-selected="false" class="tab-x">O Bit</button>
-  <button role="tab" data-tab="sql" aria-selected="false" class="tab-x">SQL</button>
+  <button role="tab" id="tab-sobre" aria-controls="p-sobre" data-tab="sobre" aria-selected="false" class="tab-x">Como foi feito</button>
+  <button role="tab" id="tab-bit" aria-controls="p-bit" data-tab="bit" aria-selected="false" class="tab-x">O Bit</button>
+  <button role="tab" id="tab-sql" aria-controls="p-sql" data-tab="sql" aria-selected="false" class="tab-x">SQL</button>
 </nav><button class="theme" id="themeBtn" type="button">Tema</button></div>
 <main>
-<section class="pane acad" id="p-academico" hidden>
+<section class="pane acad" id="p-academico" role="tabpanel" aria-labelledby="tab-academico" hidden>
   <div class="block pg-tit"><h2>Acadêmico</h2><p>Provas e disciplinas da faculdade.</p></div>
   <div id="acadCards"></div>
 </section>
-<section class="pane" id="p-resumo">
+<section class="pane" id="p-resumo" role="tabpanel" aria-labelledby="tab-resumo">
   <div id="agn" class="agn"></div>
   <div class="daily" id="daily" aria-labelledby="dailyH">
     <div class="dhead">
@@ -2616,7 +2655,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
   </section>
 
-<section class="pane" id="p-diario" hidden>
+<section class="pane" id="p-diario" role="tabpanel" aria-labelledby="tab-diario" hidden>
   <div class="block pg-tit"><h2>Diário</h2><p>Seus registros de cada dia, em lista ou no calendário.</p></div>
   <div class="dbar">
     <div class="dbar-tools">
@@ -2643,7 +2682,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </section>
 
-<section class="pane" id="p-tarefas" hidden>
+<section class="pane" id="p-tarefas" role="tabpanel" aria-labelledby="tab-tarefas" hidden>
   <div class="block"><h2>Tarefas</h2><p>Situação de cada tarefa, lida do que você registra no diário. Toque em uma tarefa para ver o histórico e no status colorido para mudá-lo.</p></div>
   <div class="relu osi" id="osi">
     <div class="relu-tx"><h2>Importar OS</h2>
@@ -2679,7 +2718,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </form>
 </section>
 
-<section class="pane" id="p-indicadores" hidden>
+<section class="pane" id="p-indicadores" role="tabpanel" aria-labelledby="tab-indicadores" hidden>
   <div class="block"><h2>Indicadores</h2><p>Os números do estágio, calculados a partir dos dias registrados no diário.</p></div>
   <div class="stats" id="stats"></div>
   <div class="block cli-sec">
@@ -2689,7 +2728,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
   </div>
 </section>
 
-<section class="pane" id="p-dados" hidden>
+<section class="pane" id="p-dados" role="tabpanel" aria-labelledby="tab-dados" hidden>
   <div class="block pg-tit"><h2>Estágio</h2><p>Termo de compromisso, processo seletivo e ferramentas do dia a dia.</p></div>
   <div class="seg" role="group" aria-label="Termo de compromisso">
     <button id="tceA" aria-pressed="true" type="button">1º termo · instituição A</button>
@@ -2716,7 +2755,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     <div class="pills" id="tools"></div>
   </div>
 </section>
-<section class="pane xt" id="p-sobre" hidden>
+<section class="pane xt" id="p-sobre" role="tabpanel" aria-labelledby="tab-sobre" hidden>
   <div class="block"><h2>Como foi construído</h2>
     <p>O DailyBit nasceu de uma dificuldade no meu estágio em QA e foi construído por mim com o Claude, por desenvolvimento assistido por IA.</p>
     <p>Tudo começou com a necessidade de ter um relatório de estágio e com a minha curiosidade em acompanhar métricas. Uso o DailyBit todos os dias desde que ele foi criado, para acompanhar o meu dia a dia no estágio. Construí-lo também foi uma oportunidade de colocar em prática conhecimentos importantes que aprendi sobre IA, testes e UX.</p>
@@ -2809,7 +2848,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">Claude</span><span class="pill">PDF.js</span><span class="pill">SQL (AlaSQL)</span><span class="pill">Cypress</span><span class="pill">GitHub Actions</span></div>
   </div>
 </section>
-<section class="pane xt" id="p-sql" hidden>
+<section class="pane xt" id="p-sql" role="tabpanel" aria-labelledby="tab-sql" hidden>
   <div class="block"><h2>Consultas SQL</h2>
     <p>Os dados do diário organizados em tabelas e consultados com SQL, direto no navegador. Escolha uma consulta pronta ou escreva a sua (somente SELECT).</p></div>
   <div class="sec"><h2>Tabelas</h2>
@@ -2828,7 +2867,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
     <div class="xscroll" id="qOut"></div>
   </div>
 </section>
-<section class="pane xt" id="p-bit" hidden>
+<section class="pane xt" id="p-bit" role="tabpanel" aria-labelledby="tab-bit" hidden>
   <div class="block"><h2>Conheça o Bit</h2>
     <p>O Bit é o mascote do relatório: um banco de dados azul, de três discos empilhados, segurando um gráfico. Ele é a cara do agente de IA da página e reage ao que acontece nela.</p>
     <p class="xnav">Nesta página: <a href="#bit" data-go="bit" data-alvo="bitVers">Versões</a> · <a href="#bit" data-go="bit" data-alvo="bitReage">Como ele reage</a> · <a href="#bit" data-go="bit" data-alvo="bitTestes">Testes do Bit</a></p></div>
@@ -3087,7 +3126,7 @@ function MemDB(){
 var db=MemDB();
 
 /* ---------- resumo simulado de um dia (no relatório real é o Claude que escreve) ---------- */
-function curto(t){var s=String(t).split(/(?<=[.!?;:])\s/)[0].replace(/[;:]$/,".");var w=s.split(/\s+/);return w.length>20?w.slice(0,20).join(" ")+"…":s}
+function curto(t){var s=String(t).replace(/([.!?;:])\s[\s\S]*$/,"$1").replace(/[;:]$/,".");var w=s.split(/\s+/);return w.length>20?w.slice(0,20).join(" ")+"…":s}
 function resumoDe(txt,err,mel){
   var it=(txt||[]).slice(0,3).map(curto);
   var e=(err||[]).length,m=(mel||[]).length;
@@ -3271,7 +3310,7 @@ function tipoErro(t){
 function tarefasDe(txt){
   var out=[];
   (txt||[]).forEach(function(l){
-    String(l).split(/(?<=[.;])\s+/).forEach(function(s){
+    String(l).replace(/([.;])\s+/g,"$1\u0000").split("\u0000").forEach(function(s){
       var st=/devolvi|retornei/i.test(s)?"ret":/^(executei|testei|iniciei|comecei)/i.test(s.trim())?"val":/validei|finalizei/i.test(s)?"ok":/cen[aá]rios/i.test(s)&&/criei|gerei|escrevi|fiz/i.test(s)?"cen":"";
       if(!st)return;
       var c=/\b([A-Z]{3,})\s+(\d+)\b/.exec(s);if(!c)return;
@@ -3413,16 +3452,6 @@ function merge(){
   BYD=m;
   DIAS=Object.keys(m).sort().map(function(k){return m[k]});
   DIAS.forEach(function(x){x.tags=x.tags||[];if(x.tags.indexOf("B")<0&&isBloq([x.t].concat(x.txt||[],x.err||[],x.pend||[]).join("\n")))x.tags.push("B")});
-  DIAS.forEach(function(x){
-    var all=[x.t].concat(x.txt||[],x.err||[],x.mel||[],x.pend||[]).join("\n");
-    ["UEZZ"].forEach(function(c){
-      if(!/(^|[^A-Za-zÀ-ÿ0-9])UEZZ(?![A-Za-zÀ-ÿ0-9])/i.test(all))return;
-      x.os=x.os||[];if(x.os.indexOf(c)<0)x.os.push(c);
-      var re=/(?:^|[^A-Za-zÀ-ÿ0-9])UEZZ\s+(?:OS\s+)?(\d{1,4})(?!\d)/gi,m,l=x.nums&&x.nums[c]?String(x.nums[c]).split(", "):[];
-      while((m=re.exec(all)))if(l.indexOf(m[1])<0)l.push(m[1]);
-      if(l.length){x.nums=x.nums||{};x.nums[c]=l.join(", ")}
-    });
-  });
   oss={};
   DIAS.forEach(function(x){(x.os||[]).forEach(function(o){(oss[o]=oss[o]||[]).push(x.d)})});
   osList=Object.keys(oss).sort(function(a,b){return oss[b].length-oss[a].length||a.localeCompare(b)});
@@ -3446,9 +3475,9 @@ function buildStats(){
   ].map(function(s){return '<div class="stat"'+(s[3]?' title="'+esc(s[3])+'"':'')+'><b>'+s[0]+'</b><span>'+s[1]+(s[2]?'<small class="stsub">'+esc(s[2])+'</small>':'')+'</span></div>'}).join("");
 }
 $("legend").innerHTML='<span><i class="lg lg-e"></i>Erro encontrado</span><span><i class="lg lg-m"></i>Melhoria sugerida</span><span><i class="lg lg-b"></i>Bloqueio</span>';
-var CALM=null,CAL_FIRST="2026-01";
+var CALM=null,CAL_INI=String(window.DEMO_START||HOJE),CAL_FIRST=CAL_INI.slice(0,7);
 var MESN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-function calLast(){var last="2026-01-01";DIAS.forEach(function(x){if(x.d>last)last=x.d});if(HOJE>last)last=HOJE;return last.slice(0,7)}
+function calLast(){var last=CAL_INI;DIAS.forEach(function(x){if(x.d>last)last=x.d});if(HOJE>last)last=HOJE;return last.slice(0,7)}
 function calShift(ym,n){var y=+ym.slice(0,4),m=+ym.slice(5,7)-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+"-"+String(m+1).padStart(2,"0")}
 function buildCal(){
   var lastM=calLast();
@@ -3467,7 +3496,7 @@ function buildCal(){
     var row='',any=false;
     for(var k=0;k<5;k++){
       var c=new Date(w);c.setDate(c.getDate()+k);var s=iso(c),e=BYD[s],n=c.getDate();
-      if(c.getMonth()!==mo||s<"2026-01-01"){row+='<span class="c nil"></span>';continue}
+      if(c.getMonth()!==mo||s<CAL_INI){row+='<span class="c nil"></span>';continue}
       any=true;var cal0=cal;cal='';
       if(false){}
       else if(e){var ne=(e.err||[]).length,hm=(e.mel||[]).length||e.tags.indexOf("M")>=0,hb=e.tags.indexOf("B")>=0;var ex=[];if(ne)ex.push(ne+(ne>1?" erros":" erro"));if(hm)ex.push("melhoria sugerida");if(hb)ex.push("bloqueio");cal+='<button type="button" class="reg" data-d="'+s+'" title="'+esc(fmt(s)+": "+((e.txt&&e.txt[0])||"")+(ex.length?" ("+ex.join(", ")+")":""))+'">'+n+((ne||hm||hb)?'<span class="cdots" aria-hidden="true">'+(ne?'<i class="cd cd-e"></i>':'')+(hm?'<i class="cd cd-m"></i>':'')+(hb?'<i class="cd cd-b"></i>':'')+'</span>':'')+'</button>'}
@@ -4701,7 +4730,7 @@ function tLocalAll(days){
     var ev=[],dayCl=(x.os||[]).map(function(c){return String(c).toUpperCase()});
     (x.txt||[]).forEach(function(line){
       var prevT=[];
-      String(line).split(/(?<=[.;:!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])|;\s*/).forEach(function(sen){
+      String(line).split(/;\s*/).reduce(function(a,p){return a.concat(p.replace(/([.:!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/g,"$1\u0000").split("\u0000"))},[]).forEach(function(sen){
         /* registra números de OS citados (ex.: "UFVS 15") */
         sen.replace(new RegExp("\\b("+(clRe||"ZZZZ")+")\\s+(\\d{1,4})\\b","g"),function(_,c,n){NUM[c.toUpperCase()]=n;return _});
         /* tokens em ordem: verbos, tarefas, clientes */
@@ -4907,9 +4936,9 @@ $("taskCards").addEventListener("click",function(ev){
   var x=TIMP[b.dataset.ctcopy];if(x)copyTxt(ctText(x.os,x,ctOk(b.dataset.ctcopy)),b);
 },true);
 (function(){
-  var OSI=null,busy=false,PJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  var OSI=null,busy=false,PJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/",SRI={"pdf.min.js":"sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==","pdf.worker.min.js":"sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw=="};
   function st(m,err){var e=$("osiSt");e.textContent=m||"";e.classList.toggle("err",!!err)}
-  function loadJs(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no(new Error("load"))};document.head.appendChild(s)})}
+  function loadJs(src){return new Promise(function(ok,no){var s=document.createElement("script");s.crossOrigin="anonymous";s.integrity=SRI[src.split("/").pop()];s.src=src;s.onload=ok;s.onerror=function(){no(new Error("load"))};document.head.appendChild(s)})}
   async function pdfLib(){
     if(window.pdfjsLib&&window.pdfjsWorker)return window.pdfjsLib;
     if(!window.pdfjsLib)await loadJs(PJS+"pdf.min.js");
@@ -5197,7 +5226,7 @@ buildAcad();setInterval(buildAcad,60000);
 /* cadastro de disciplina e de prova: painel flutuante no mesmo padrão do formulário de lembrete */
 (function(){
   var F=$("acForm"),M=null,anim=null,opener=null,armT=null;
-  function hojeF(){try{return typeof hojeFortaleza==="function"?hojeFortaleza():HOJE}catch(e){return HOJE}}
+  function hojeF(){try{return typeof hojeLocal==="function"?hojeLocal():HOJE}catch(e){return HOJE}}
   function prox(D){var mx=0;D.p.forEach(function(p){var m=/^A(\d+)$/i.exec(p.n);if(m)mx=Math.max(mx,+m[1])});return "A"+(mx+1)}
   function open(mode,discId,btn){
     if(anim){try{anim.cancel()}catch(e){}anim=null}
@@ -5650,8 +5679,8 @@ function agnSave(){
 /* botões "+ Novo …" dos cartões abrem o mesmo formulário, já com tipo e data */
 var _openRem0=openReminder;
 openReminder=function(){var t=document.querySelector("#evForm .evtitle");if(t)t.textContent="Novo lembrete";$("evForm").setAttribute("aria-label","Novo lembrete");evModo(false);_openRem0.apply(this,arguments)};
-/* "+ Lembrete": só horário (opcional) e texto; tipo fixo e data de hoje no fuso de Fortaleza */
-function hojeFortaleza(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Fortaleza",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return HOJE}}
+/* "+ Lembrete": só horário (opcional) e texto; tipo fixo e data de hoje, no mesmo fuso do resto da página (o do navegador) */
+function hojeLocal(){try{return iso(new Date())}catch(e){return HOJE}}
 function evModo(lem){
   var f=$("evForm");f.classList.toggle("lem-mode",!!lem);
   ["ev-d","ev-t"].forEach(function(id){var l=$(id).closest("label");if(l)l.hidden=!!lem});
@@ -5665,7 +5694,7 @@ function agnNovo(k){
   openReminder();
   var t=document.querySelector("#evForm .evtitle");if(t)t.textContent=cfg[0];$("evForm").setAttribute("aria-label",cfg[0]);
   evModo(k==="lem");
-  $("ev-t").value=cfg[1];$("ev-d").value=k==="lem"?hojeFortaleza():cfg[2];$("ev-ti").placeholder=cfg[3];
+  $("ev-t").value=cfg[1];$("ev-d").value=k==="lem"?hojeLocal():cfg[2];$("ev-ti").placeholder=cfg[3];
 }
 (function(){
   var box=$("agn");if(!box)return;
@@ -6448,7 +6477,6 @@ window.RELAT={chatOk:bcOk,chatToggle:bcToggle,bitSay:bitSay,bitOpen:bitOpen,sqTe
   window.addEventListener("resize",function(){move(false)});
 })();
 </script>
-</body></html>
 <script>
 /* AlaSQL (MIT): motor de SQL em JavaScript usado na aba SQL */
 "use strict";//! AlaSQL v4.22.2 build: develop-303856d6 | © 2014-2025 Andrey Gershun & Mathias Wulff | License: MIT
@@ -6866,6 +6894,28 @@ function mostra(rows){
     rows.slice(0,200).map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+esc(r[c]==null?"":r[c])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
   aparece();
 }
+function limpaOut(){var o=$("qOut");o.classList.remove("on");o.innerHTML=""}
+/* a demo só aceita leitura: uma única consulta SELECT, sem INTO, sem funções de arquivo, sem JavaScript embutido e sem parâmetros */
+var SQL_FN_OK=/^(count|sum|avg|min|max|upper|ucase|lower|lcase|len|length|substring|substr|mid|left|right|trim|ltrim|rtrim|replace|concat|round|abs|ceil|ceiling|floor|coalesce|ifnull|isnull|nullif|iif|cast|convert|instr|day|month|year|in|exists|from|join|on|and|or|not|where|having|select|by|when|then|else|case|union|all|any|some|is|like|between|distinct|as|value)$/i;
+function sqlRecusa(sql){
+  var LER="Use uma única consulta SELECT.";
+  if(!/^select\b/i.test(sql)||/;/.test(sql))return LER;
+  var s=sql.replace(/'(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*"/g,"''");
+  if(/[`?$:]|->|!(?!=)|@/.test(s))return "Na demo, a consulta não pode usar crases, ->, ?, @, $ ou dois-pontos fora de aspas.";
+  if(/\binto\b/i.test(s))return "Na demo, a consulta não pode usar INTO.";
+  var re=/([A-Za-z_]\w*)\s*\(/g,m;
+  while((m=re.exec(s)))if(!SQL_FN_OK.test(m[1]))return "A função "+m[1].toUpperCase()+" não está liberada na demo.";
+  var A=window.alasql,q;
+  try{q=A.parse(sql).statements}catch(e){return ""}
+  if(!q||q.length!==1||!(q[0] instanceof A.yy.Select))return LER;
+  var vistos=[],ruim=false;
+  (function anda(o,d){
+    if(ruim||!o||typeof o!=="object"||d>40||vistos.indexOf(o)>=0)return;vistos.push(o);
+    if(o.into||o instanceof A.yy.JavaScript||o instanceof A.yy.ParamValue||(o.funcid&&!SQL_FN_OK.test(String(o.funcid)))){ruim=true;return}
+    for(var k in o)if(Object.prototype.hasOwnProperty.call(o,k))anda(o[k],d+1);
+  })(q[0],0);
+  return ruim?LER:"";
+}
 var atual=0;
 function executar(){
   var sql=$("qSql").value.trim().replace(/;\s*$/,""),st=$("qStatus");st.className="status";
@@ -6873,9 +6923,9 @@ function executar(){
   var T=tabelas();
   if(!temMotor()){
     var i=-1;PRONTAS.forEach(function(p,k){if(p.sql.replace(/\s+/g," ")===sql.replace(/\s+/g," "))i=k});
-    if(i<0){st.className="status err";st.textContent="Neste navegador só as consultas prontas estão disponíveis.";return}
+    if(i<0){st.className="status err";st.textContent="Neste navegador só as consultas prontas estão disponíveis.";limpaOut();return}
     var r0=PLANOB[i](T);mostra(r0);st.textContent=r0.length+(r0.length===1?" linha":" linhas");return}
-  if(!/^select\b/i.test(sql)||/;/.test(sql)){st.className="status err";st.textContent="Use uma única consulta SELECT.";return}
+  var nao=sqlRecusa(sql);if(nao){st.className="status err";st.textContent=nao;limpaOut();return}
   try{
     var db=new window.alasql.Database();
     Object.keys(T).forEach(function(n){db.exec("CREATE TABLE "+n);db.tables[n].data=T[n]});
@@ -6922,49 +6972,6 @@ function galeria(){
 document.querySelector('nav.tabs button[data-tab="bit"]').addEventListener("click",galeria);
 if(location.hash==="#bit")setTimeout(galeria,0);
 
-})();
-/* ================= balão "Oi, Ana!" some depois do primeiro clique no Bit ================= */
-(function(){
-  var K="bit-oi-ok",b=document.body;
-  try{if(sessionStorage.getItem(K)==="1")b.classList.add(K)}catch(e){}
-  var m=document.getElementById("mascotBtn");if(!m)return;
-  m.addEventListener("click",function(){
-    if(b.classList.contains(K))return;
-    setTimeout(function(){b.classList.add(K)},50);
-    try{sessionStorage.setItem(K,"1")}catch(e){}
-  });
-})();
-/* faixa de demonstração: "Saiba mais" */
-(function(){var b=document.getElementById("demoMore"),f=document.getElementById("demoFull");if(!b||!f)return;
-  b.onclick=function(){var o=f.hidden;f.hidden=!o;b.setAttribute("aria-expanded",String(o));b.textContent=o?"Mostrar menos":"Saiba mais"}})();
-/* listra das abas: acompanha a aba ativa com transição suave */
-(function(){
-  var nav=document.querySelector(".tabrow nav.tabs");if(!nav)return;
-  var ln=document.createElement("span");ln.className="tabline";ln.setAttribute("aria-hidden","true");nav.appendChild(ln);
-  var first=true;
-  function place(){
-    var b=nav.querySelector('button[aria-selected="true"]');
-    if(!b||b.hidden||!b.offsetWidth){ln.classList.remove("on");return}
-    if(first){ln.style.transition="none"}
-    ln.style.width=b.offsetWidth+"px";ln.style.transform="translateX("+b.offsetLeft+"px)";
-    ln.classList.toggle("acad",b.classList.contains("tab-acad"));ln.classList.add("on");
-    if(first){void ln.offsetWidth;ln.style.transition="";first=false}
-  }
-  new MutationObserver(place).observe(nav,{subtree:true,attributes:true,attributeFilter:["aria-selected"]});
-  window.addEventListener("resize",place);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){first=true;place()});
-  setTimeout(place,0);
-})();
-/* Diário: alterna entre lista e calendário (lembra a última escolha neste navegador) */
-(function(){
-  var bl=document.getElementById("dvBtnLista"),bc=document.getElementById("dvBtnCal"),L=document.getElementById("dvLista"),C=document.getElementById("dvCal");
-  if(!bl||!bc||!L||!C)return;
-  function set(v,keep){var cal=v==="calendario";L.hidden=cal;C.hidden=!cal;bl.setAttribute("aria-pressed",String(!cal));bc.setAttribute("aria-pressed",String(cal));
-    if(!keep)try{localStorage.setItem("diario-vista",cal?"calendario":"lista")}catch(e){}}
-  window.diarioView=function(v){set(v==="calendario"?"calendario":"lista",true)};
-  bl.onclick=function(){set("lista")};bc.onclick=function(){set("calendario")};
-  var s=null;try{s=localStorage.getItem("diario-vista")}catch(e){}
-  if(s==="calendario")set("calendario",true);
 })();
 </script>
 <style id="xt-padrao">
@@ -7015,4 +7022,5 @@ html body #p-sql .dview.qsel button[aria-pressed="true"]{color:var(--accent-ink)
   place();requestAnimationFrame(function(){box.classList.add("q-ready")});
 })();
 </script>
-</body></html>
+</body>
+</html>

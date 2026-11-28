@@ -5,6 +5,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # a demo muda com a data (fim de semana, depois das 18h, virada de mês, versões do Bit),
+  # então os testes também rodam sozinhos todo dia, antes e depois das 18h de Fortaleza
+  schedule:
+    - cron: "17 11 * * *"
+    - cron: "17 22 * * *"
+
+permissions:
+  contents: read
 
 jobs:
   cypress:
