@@ -6,7 +6,7 @@ O **DailyBit** é o relatório interativo que eu uso no meu estágio em testes d
 
 **Ver funcionando:** https://adnactorres.github.io/dailybit-demo/
 
-> Todos os dados desta demo são fictícios: empresa, clientes, pessoas e ordens de serviço foram inventados, e as datas são recalculadas a partir do dia em que a página é aberta. Nada do que você digitar é salvo.
+> Todos os dados desta demo são fictícios: empresa, clientes, pessoas e ordens de serviço foram inventados, e as datas são recalculadas a partir do dia em que a página é aberta. Nada do que você digitar fica salvo; a página só lembra, no seu navegador, preferências de exibição, como o tema e a escolha entre lista e calendário.
 
 ## A dificuldade
 
@@ -76,7 +76,7 @@ Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](ht
 | --- | --- |
 | `01-navegacao` | Abre na Agenda com o dia certo, a página é um documento só em português com prévia de link, cada aba mostra só o seu painel e aponta para ele, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
 | `02-diario` | Ordem dos dias, busca, filtros de tipo, time e cliente, botão Limpar, expandir e recolher, troca para o calendário |
-| `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória e nada salvo ao recarregar |
+| `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória, nada salvo ao recarregar e rascunho que não volta depois de recarregar |
 | `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar |
 | `05-bit` | Chat abre e fecha com Esc, responde com os números do relatório, testes da página do Bit e revisão das tarefas lidas do texto |
 | `06-sql` | Consultas prontas, recusa de comandos que não são `SELECT` e de consultas que não são só leitura (`INTO`, arquivos, JavaScript embutido) |
@@ -115,3 +115,7 @@ Sou Adna Carolinne Torres, estudante de Análise e Desenvolvimento de Sistemas e
 Sou formada em medicina veterinária, mas a curiosidade, a atenção aos detalhes e a facilidade com tecnologia me trouxeram para a área, e hoje são essas mesmas qualidades que uso no dia a dia de QA.
 
 [LinkedIn](https://www.linkedin.com/in/adna-carolinne-torres)
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). O AlaSQL, embutido na página, também é MIT; o PDF.js (Apache 2.0) e as fontes são carregados de fora e seguem as licenças deles.

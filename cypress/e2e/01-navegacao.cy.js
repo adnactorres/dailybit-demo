@@ -49,7 +49,7 @@ describe("Navegação", () => {
     cy.get("#demoFull").should("not.be.visible");
     cy.get("#demoMore").should("have.attr", "aria-expanded", "false").click();
     cy.get("#demoMore").should("have.attr", "aria-expanded", "true");
-    cy.get("#demoFull").should("be.visible").and("contain", "nada do que você digitar é salvo");
+    cy.get("#demoFull").should("be.visible").and("contain", "nada do que você digitar fica salvo");
     cy.get("#demoMore").click();
     cy.get("#demoFull").should("not.be.visible");
   });

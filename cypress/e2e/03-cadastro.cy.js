@@ -64,4 +64,18 @@ describe("Cadastro de um dia", () => {
     cy.abrirAba("Diário");
     cy.get("#count").should("have.text", "35 dias registrados");
   });
+
+  it("o rascunho não sobrevive ao recarregar", () => {
+    cy.get("#f-txt").type("Rascunho que não deve voltar.");
+    cy.wait(1000); // o rascunho era gravado 400 ms depois de digitar
+    cy.getAllLocalStorage().then((tudo) => {
+      const chaves = Object.values(tudo).flatMap((o) => Object.keys(o));
+      expect(chaves.filter((k) => k.startsWith("rascunho-"))).to.have.length(0);
+    });
+    cy.reload();
+    cy.get("#p-resumo").should("be.visible");
+    cy.abrirCadastro();
+    cy.get("#f-txt").invoke("text").should("not.contain", "Rascunho que não deve voltar.");
+    cy.get("#saveStatus").should("not.contain", "Rascunho recuperado");
+  });
 });

@@ -46,6 +46,9 @@ describe("Página de SQL", () => {
     ["SELECT * FROM CSV('dias.csv')", /função CSV/],
     ["SELECT * FROM ?", /\?/],
     ["SELECT titulo->length FROM dias", /->/],
+    // comentários não escondem nada do filtro
+    [`SELECT /* ' */ "a"->constructor->name /* ' */ AS t`, /->/],
+    ["SELECT /* ' */ ``1+1`` /* ' */ AS t", /crases/],
   ].forEach(([sql, msg]) => {
     it(`recusa o que não é só leitura: "${sql}"`, () => {
       cy.get("#qSql").clear().type(sql, { parseSpecialCharSequences: false });
@@ -60,6 +63,8 @@ describe("Página de SQL", () => {
       "SELECT d.dia FROM dias d JOIN validacoes v ON d.dia = v.dia",
       "SELECT * FROM dias WHERE dia IN (SELECT dia FROM validacoes)",
       "SELECT UPPER(titulo) AS t FROM dias WHERE titulo != 'a: `b`'",
+      "SELECT dia FROM dias -- comentário",
+      "SELECT /* comentário */ dia FROM dias WHERE titulo != '-- não é comentário'",
     ].forEach((sql) => {
       cy.get("#qSql").clear().type(sql, { parseSpecialCharSequences: false });
       cy.get("#qRun").click();

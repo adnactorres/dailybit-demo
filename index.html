@@ -2486,7 +2486,7 @@ body .dfbtn,body .dfbtn *{color:var(--muted)!important;-webkit-text-fill-color:v
 </style>
 
 <div class="wrap">
-<div class="demo-strip" role="note"><b>Versão de demonstração:</b> <span>empresa, clientes e registros são fictícios.</span> <button type="button" class="demo-more" id="demoMore" aria-expanded="false" aria-controls="demoFull">Saiba mais</button><span class="demo-full" id="demoFull" hidden>As datas acompanham o dia de hoje e nada do que você digitar é salvo: tudo volta ao estado inicial ao recarregar. O relatório real usa o Claude para resumir os dias e responder no chat do Bit.</span></div>
+<div class="demo-strip" role="note"><b>Versão de demonstração:</b> <span>empresa, clientes e registros são fictícios.</span> <button type="button" class="demo-more" id="demoMore" aria-expanded="false" aria-controls="demoFull">Saiba mais</button><span class="demo-full" id="demoFull" hidden>As datas acompanham o dia de hoje e nada do que você digitar fica salvo: tudo volta ao estado inicial ao recarregar. A página só lembra, neste navegador, preferências de exibição, como o tema e a escolha entre lista e calendário. O relatório real usa o Claude para resumir os dias e responder no chat do Bit.</span></div>
 <header class="top hero">
   <div>
     <span class="eyebrow">Relatório de atividades</span>
@@ -4058,17 +4058,18 @@ function delRange(ta,a,b){
     ta.dispatchEvent(new Event("input",{bubbles:true}));
   }
 }
-/* rascunho */
+/* rascunho: na demo fica só na memória da página (some ao recarregar, como todo o resto) */
+function rasc(){return window.DEMO_RASC||(window.DEMO_RASC={})}
 function draftKey(d){return "rascunho-"+d}
 function saveDraft(){
   if(!F)return;var d=$("f-d").value;if(!d||BYD[d])return;
   var o={},any=false;TAIDS.forEach(function(id){var v=$(id).value;o[id]=v;if(v.replace(/[•\s]/g,""))any=true});
-  if(any)store(draftKey(d),JSON.stringify(o));else store(draftKey(d),"");
+  if(any)rasc()[draftKey(d)]=JSON.stringify(o);else delete rasc()[draftKey(d)];
 }
-function clearDraft(d){try{localStorage.removeItem(draftKey(d))}catch(e){}}
+function clearDraft(d){delete rasc()[draftKey(d)]}
 function applyDraft(){
   if(!F||BYD[F.d])return;
-  var raw=store(draftKey(F.d));if(!raw)return;
+  var raw=rasc()[draftKey(F.d)];if(!raw)return;
   var o;try{o=JSON.parse(raw)}catch(e){return}
   if(!o||TAIDS.some(function(id){return $(id).value.replace(/[•\s]/g,"")}))return;
   TAIDS.forEach(function(id){if(typeof o[id]==="string")$(id).value=o[id]});
@@ -6900,7 +6901,8 @@ var SQL_FN_OK=/^(count|sum|avg|min|max|upper|ucase|lower|lcase|len|length|substr
 function sqlRecusa(sql){
   var LER="Use uma única consulta SELECT.";
   if(!/^select\b/i.test(sql)||/;/.test(sql))return LER;
-  var s=sql.replace(/'(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*"/g,"''");
+  /* textos entre aspas e comentários saem numa passada só, da esquerda para a direita, como o AlaSQL lê */
+  var s=sql.replace(/'(?:[^'\\]|\\.|'')*'|"(?:[^"\\]|\\.|"")*"|\/\*[\s\S]*?(?:\*\/|$)|--[^\n]*/g,function(m){return m.charAt(0)==="'"||m.charAt(0)==='"'?"''":" "});
   if(/[`?$:]|->|!(?!=)|@/.test(s))return "Na demo, a consulta não pode usar crases, ->, ?, @, $ ou dois-pontos fora de aspas.";
   if(/\binto\b/i.test(s))return "Na demo, a consulta não pode usar INTO.";
   var re=/([A-Za-z_]\w*)\s*\(/g,m;
@@ -6911,7 +6913,7 @@ function sqlRecusa(sql){
   var vistos=[],ruim=false;
   (function anda(o,d){
     if(ruim||!o||typeof o!=="object"||d>40||vistos.indexOf(o)>=0)return;vistos.push(o);
-    if(o.into||o instanceof A.yy.JavaScript||o instanceof A.yy.ParamValue||(o.funcid&&!SQL_FN_OK.test(String(o.funcid)))){ruim=true;return}
+    if(o.into||o instanceof A.yy.JavaScript||o instanceof A.yy.ParamValue||(o instanceof A.yy.Op&&(o.op==="->"||o.op==="!"))||(o.funcid&&!SQL_FN_OK.test(String(o.funcid)))){ruim=true;return}
     for(var k in o)if(Object.prototype.hasOwnProperty.call(o,k))anda(o[k],d+1);
   })(q[0],0);
   return ruim?LER:"";
