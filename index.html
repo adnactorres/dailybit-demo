@@ -385,6 +385,28 @@ html.vt-noglass body.mb-on div.mtop.mtop.mtop{background:transparent!important}
 html.vt-noglass .mtop .db-fill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#E4EAFF!important}
 html.vt-noglass[data-theme="dark"] .mtop .db-fill{background:#1A264E!important}
 </style>
+<style id="agn-alterar">
+/* botão de alterar (lápis) ao lado do × nos cartões da Agenda */
+:is(#agn,.agn-ghost) .agl-a{display:flex;align-items:center;gap:2px}
+:is(#agn,.agn-ghost) .agn-edit{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;transition:color .15s ease,background-color .15s ease}
+:is(#agn,.agn-ghost) .agn-edit svg{width:15px;height:15px}
+:is(#agn,.agn-ghost) .agn-edit:hover{color:var(--accent);background:var(--accent-soft)}
+:is(#agn,.agn-ghost) .agn-edit:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+:is(#agn,.agn-ghost) .agn-ev>.agn-edit{align-self:center;margin:-4px -6px -4px 0;flex:none}
+@media (hover:hover){:is(#agn,.agn-ghost) .agn-ev .agn-edit,:is(#agn,.agn-ghost) .agl-r .agn-edit{opacity:.75}:is(#agn,.agn-ghost) :is(.agn-ev,.agl-r):hover .agn-edit,:is(#agn,.agn-ghost) .agn-edit:focus-visible{opacity:1}}
+@media (prefers-reduced-motion:reduce){:is(#agn,.agn-ghost) .agn-edit{transition:none}}
+</style>
+<style id="evf-centro">
+/* mesmos 40px de altura, mas com espaço igual em cima e embaixo: o Safari (iPhone) centraliza data e hora assim */
+html body :is(#evForm,#acForm).evf input,html body :is(#evForm,#acForm).evf select{height:auto!important;min-height:40px;padding-top:9px!important;padding-bottom:9px!important;line-height:20px!important}
+html body :is(#evForm,#acForm).evf :is(input[type=date],input[type=time]){padding-top:8px!important;padding-bottom:8px!important}
+html body :is(#evForm,#acForm).evf :is(input[type=date],input[type=time])::-webkit-date-and-time-value{min-height:20px;line-height:20px;margin:0}
+html body :is(#evForm,#acForm).evf :is(input[type=date],input[type=time])::-webkit-datetime-edit{padding:0;line-height:20px}
+</style>
+<style id="sem-barra-dia">
+/* o dia aberto pelo "Ver registro completo" não ganha mais a barra na lateral esquerda */
+html body :is(#list,#calDay) .day.flash,html body .day.flash{box-shadow:none!important}
+</style>
 </head>
 <body>
 <style>
@@ -4437,7 +4459,8 @@ function evCreate(d,list){
   list.forEach(function(e){
     if(!e||!e.titulo||e.data<HOJE)return;
     if(EVS.some(function(v){return evDup(v,e)})||AUTO.l.some(function(a){return a.st!=="undo"&&evDup(a.e,e)}))return;
-    var id="d-"+e.data+"-"+evSlug(e.titulo),rec={e:e,id:id,st:"busy"};AUTO.l.push(rec);
+    var id="d-"+e.data+"-"+evSlug(e.titulo);if(EVS.some(function(v){return v.id===id}))return;
+    var rec={e:e,id:id,st:"busy"};AUTO.l.push(rec);
     dbh.doc("eventos/"+id).set({data:e.data,hora:e.hora||"",tipo:e.tipo,titulo:e.titulo,fonte:"diario",criado:new Date().toISOString()})
       .then(function(){rec.st="ok";buildSug()},function(){rec.st="err";buildSug()});
   });
@@ -4606,6 +4629,15 @@ function closeReminder(){
   a.onfinish=function(){if(evAnim!==a)return;fin();try{a.cancel()}catch(e){}};
 }
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("evForm").hidden)closeReminder()});
+
+/* tocar fora do formulário de evento/lembrete ou de disciplina fecha, como no chat do Bit */
+document.addEventListener("pointerdown",function(e){
+  var dock=$("evDock");if(!dock||dock.hidden)return;
+  var t=e.target;if(!t||!t.closest||dock.contains(t))return;
+  if(t.closest(".tk-menu,[data-agnnew],[data-evedit],.bc-quick,#mascotBtn,.mbit"))return;
+  if(!$("evForm").hidden)closeReminder();
+  else if(!$("acForm").hidden){var c=$("acClose");if(c)c.click()}
+});
 $("evClose").onclick=closeReminder;
 $("evForm").onsubmit=function(ev){
   ev.preventDefault();
@@ -5507,13 +5539,13 @@ function agendaNova(){
       sub:hits.length?"Você trabalhou na "+labs.join(" e na ")+" "+refDia+".":"Nenhuma OS sua "+(nomes.length>1?"nesses squads":"nesse squad")+"."};
   });
   EVS.filter(function(e){return e.data===alvo&&e.tipo!=="lembrete"}).forEach(function(e){
-    itens.push({k:e.hora||"00:00",hora:e.hora?e.hora.replace(":","h"):"Dia",st:e.hora?slotSt(alvo,e.hora,60):"fut",tit:String(e.titulo).replace(/tech talk/gi,"Tech Talk"),sub:EVT[e.tipo]+"."});
+    itens.push({id:e.id,k:e.hora||"00:00",hora:e.hora?e.hora.replace(":","h"):"Dia",st:e.hora?slotSt(alvo,e.hora,60):"fut",tit:String(e.titulo).replace(/tech talk/gi,"Tech Talk"),sub:EVT[e.tipo]+"."});
   });
   itens.sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:0});
   var nx=ehHoje?itens.findIndex(function(c){return c.st!=="past"}):-1;
   var hComp=itens.map(function(c,i){
     var cl=c.st==="past"?"past":i===nx?"next":"fut",lab=cl==="past"?'<small>Já passou</small>':cl==="next"?'<small>'+(c.st==="now"?"Agora":"Em seguida")+'</small>':"";
-    return '<div class="agn-ev '+cl+'"><b>'+esc(c.hora)+'</b><div><span class="agn-evt"><strong>'+esc(c.tit)+'</strong>'+lab+'</span>'+(c.sub?'<span class="agn-evs">'+esc(c.sub)+'</span>':'')+'</div></div>';
+    return '<div class="agn-ev '+cl+'"><b>'+esc(c.hora)+'</b><div><span class="agn-evt"><strong>'+esc(c.tit)+'</strong>'+lab+'</span>'+(c.sub?'<span class="agn-evs">'+esc(c.sub)+'</span>':'')+'</div>'+(c.id&&canWrite?'<button type="button" class="agn-edit" data-evedit="'+esc(c.id)+'" aria-label="Alterar: '+esc(c.tit)+'" title="Alterar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>':'')+'</div>';
   }).join("");
   var warn=$("tdlWarn")?$("tdlWarn").innerHTML:"";
   /* ---- reporte por squad ---- */
@@ -5546,7 +5578,16 @@ function agendaNova(){
   }).join(""):'<p class="agn-vazio">'+(D.ref?"Nada registrado no último dia.":"Nenhum dia registrado antes desta data ainda.")+'</p>';
   agendaNova.grupos=ordem.map(function(n){return G[n]});
   var acts=[];
-  if(rs)acts.push('<button type="button" class="link" data-more="raw">'+(DEXP.raw?"Ver resumo":"Ver como digitei")+'</button>');
+  var muda=[];
+  if(rs){
+    var gNome=function(t){var c=agnOsDe(t,r);if(!c)return "Geral";var n=r.nums&&r.nums[c]||"";return sqOf(c,n)||"Sem squad definido"};
+    var nl=function(t){return String(t).toLowerCase().replace(/\s+/g," ").replace(/[\s.;:!?]+$/,"").trim()};
+    var porG=function(L){var o={};L.forEach(function(t){var g=gNome(t);(o[g]=o[g]||[]).push(nl(t))});return o};
+    var A1=porG(D.fiz),A2=porG(rs),nomes=Object.keys(A1).concat(Object.keys(A2)).filter(function(n,i,a){return a.indexOf(n)===i});
+    muda=nomes.filter(function(n){return (A1[n]||[]).join("|")!==(A2[n]||[]).join("|")});
+  }
+  agendaNova.muda=muda;
+  if(rs&&(muda.length||DEXP.raw))acts.push('<button type="button" class="link" data-more="raw">'+(DEXP.raw?"Ver resumo":"Ver como digitei")+'</button>');
   if(D.ref&&D.fiz.length)acts.push('<button type="button" class="link" data-goday="'+D.ref+'">Ver registro completo</button>');
   /* ---- próximos dias e lembretes: mesma estrutura (rótulo do dia, depois linhas "hora · título") ---- */
   var wkx=P(alvo);wkx.setDate(wkx.getDate()+15);var wkEnd=iso(wkx);
@@ -5556,6 +5597,8 @@ function agendaNova(){
   function agGroups(list,lab){var o=[],M={};list.forEach(function(e){var l=lab(e);if(!M[l]){M[l]={l:l,its:[]};o.push(M[l])}M[l].its.push(e)});return o}
   var CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var delB=function(e){return canWrite?'<button type="button" data-evdel="'+esc(e.id)+'" class="agn-del'+(evArmed===e.id?" arm":"")+'" aria-label="Remover: '+esc(e.titulo)+'">'+(evArmed===e.id?"Remover?":"×")+'</button>':''};
+  var edB=function(e){return canWrite?'<button type="button" class="agn-edit" data-evedit="'+esc(e.id)+'" aria-label="Alterar: '+esc(e.titulo)+'" title="Alterar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>':''};
+  var acB=function(e){return '<span class="agl-a">'+edB(e)+delB(e)+'</span>'};
   var hrs=function(h){return h?esc(h.replace(":","h")):'<span aria-hidden="true">—</span>'};
   var lemG=agGroups(lems,function(e){return !e.feito&&e.data<HOJE?"Atrasado · "+fmt(e.data):dayLab(e.data)});
   lemG.forEach(function(g){g.its.sort(function(a,b){return (a.feito?1:0)-(b.feito?1:0)})});
@@ -5563,12 +5606,12 @@ function agendaNova(){
     return '<div class="agl-g'+(/^Atrasado/.test(g.l)?" late":"")+'"><div class="agl-d">'+esc(g.l)+'</div>'+g.its.map(function(e){var late=!e.feito&&e.data<HOJE;
       return '<div class="agl-r agl-lem lem-row'+(e.feito?" done":"")+(late?" late":"")+'">'+
         (canWrite?'<button type="button" class="lem-ck" data-lemok="'+esc(e.id)+'" aria-pressed="'+(e.feito?"true":"false")+'" aria-label="'+(e.feito?"Desmarcar":"Marcar como feito")+': '+esc(e.titulo)+'">'+CK+'</button>':'<span class="lem-ck" aria-hidden="true">'+CK+'</span>')+
-        '<span class="agl-t agn-t">'+esc(e.titulo)+'</span>'+delB(e)+'</div>'}).join("")+'</div>'}).join("")+'</div>':'<p class="agn-vazio">Nenhum lembrete pendente.</p>';
+        '<span class="agl-t agn-t">'+esc(e.titulo)+'</span>'+acB(e)+'</div>'}).join("")+'</div>'}).join("")+'</div>':'<p class="agn-vazio">Nenhum lembrete pendente.</p>';
   var nLem=lems.filter(function(e){return !e.feito}).length;
   var hUp=up.length?'<div class="agl">'+agGroups(up,function(e){return dayLab(e.data)}).map(function(g){
     return '<div class="agl-g"><div class="agl-d">'+esc(g.l)+'</div>'+g.its.map(function(e){
       return '<div class="agl-r"><span class="agl-m"><i class="ev-dot ev-'+e.tipo+'" role="img" aria-label="'+esc(EVT[e.tipo])+'" title="'+esc(EVT[e.tipo])+'"></i></span>'+
-        '<span class="agl-h">'+hrs(e.hora)+'</span><span class="agl-t">'+esc(String(e.titulo).replace(/tech talk/gi,"Tech Talk"))+'</span>'+delB(e)+'</div>'}).join("")+'</div>'}).join("")+'</div>':'<p class="agn-vazio">Nenhum evento nos próximos 15 dias.</p>';
+        '<span class="agl-h">'+hrs(e.hora)+'</span><span class="agl-t">'+esc(String(e.titulo).replace(/tech talk/gi,"Tech Talk"))+'</span>'+acB(e)+'</div>'}).join("")+'</div>'}).join("")+'</div>':'<p class="agn-vazio">Nenhum evento nos próximos 15 dias.</p>';
   var miss=missingDays(),hMiss=miss.length?'<p class="agn-miss">'+miss.length+(miss.length>1?" dias úteis sem registro":" dia útil sem registro")+" ("+miss.slice(0,3).map(function(d){return fmt(d)}).join(", ")+(miss.length>3?"…":"")+")</p>":'';
   /* ---- cartões: cabeçalho padrão (alça de arrastar, título, botão de criar) e ordem escolhida pela pessoa ---- */
   var GRIP='<svg viewBox="0 0 12 16" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="9" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="9" cy="13" r="1.5"/></g></svg>';
@@ -5647,6 +5690,7 @@ window.addEventListener("resize",function(){agKick(100)});
       var prev=e.feito;e.feito=prev?"":HOJE;buildDaily();
       var o={data:e.data,hora:e.hora,tipo:e.tipo,titulo:e.titulo,fonte:e.fonte||"manual"};if(e.criado)o.criado=e.criado;if(e.feito)o.feito=e.feito;
       dbh.doc("eventos/"+e.id).set(o).catch(function(){e.feito=prev;buildDaily()});return}
+    var ed=ev.target.closest("[data-evedit]");if(ed){agnAlterar(ed.dataset.evedit);return}
     var nw=ev.target.closest("[data-agnnew]");if(nw){agnNovo(nw.dataset.agnnew);return}
     var s=ev.target.closest("[data-agnsq]");
     if(s){OSSQ[s.dataset.k]=s.dataset.agnsq;try{if(dbh)dbh.collection("ossquad").doc(s.dataset.k).set({os:s.dataset.lab,sq:s.dataset.agnsq})}catch(e){}buildDaily();return}
@@ -5658,6 +5702,7 @@ window.addEventListener("resize",function(){agKick(100)});
       var txt=g.nome+"\n"+g.its.map(function(i){return "- "+(i.lab?i.lab+": ":"")+i.t}).join("\n")+(g.bl.length?"\nBloqueio: "+g.bl.map(function(i){return i.t}).join("; "):"\nSem bloqueios.");
       var ok=function(){c.textContent="Copiado";setTimeout(function(){c.textContent="Copiar"},1600)},no=function(){c.textContent="Não foi possível copiar";setTimeout(function(){c.textContent="Copiar"},2200)};
       try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}return}
+    if(ev.target.closest('[data-more="raw"]')){var AB=agendaNova.abertos||(agendaNova.abertos={}),M=agendaNova.muda||[];M.forEach(function(n){AB[n]=true});if(M.length)ASEL=M[0]}
     dailyClick(ev);
   });
 })();
@@ -5696,6 +5741,40 @@ function agnNovo(k){
   var t=document.querySelector("#evForm .evtitle");if(t)t.textContent=cfg[0];$("evForm").setAttribute("aria-label",cfg[0]);
   evModo(k==="lem");
   $("ev-t").value=cfg[1];$("ev-d").value=k==="lem"?hojeLocal():cfg[2];$("ev-ti").placeholder=cfg[3];
+  $("evSave").setAttribute("aria-label","Salvar lembrete");
+}
+
+/* Alterar evento ou lembrete: abre o mesmo formulário já preenchido e grava no mesmo registro */
+var EVEDIT=null;
+(function(){
+  var _ab=openReminder;
+  openReminder=function(){if(EVEDIT){EVEDIT=null;$("ev-ti").value="";$("ev-h").value="";$("ev-d").value=""}_ab.apply(this,arguments)};
+  var _sub=$("evForm").onsubmit;
+  $("evForm").onsubmit=function(ev){
+    if(!EVEDIT)return _sub.call(this,ev);
+    ev.preventDefault();
+    var st=$("evStatus"),e=EVEDIT;
+    if(!dbh||!canWrite){st.textContent="Não dá para salvar nesta visualização.";st.className="status err";return}
+    var d=$("ev-d").value,h=$("ev-h").value,ti=$("ev-ti").value.trim(),t=e.tipo==="lembrete"?"lembrete":$("ev-t").value;
+    if(!d||!ti){st.textContent="Preencha a data e o título.";st.className="status err";return}
+    if($("evSave").disabled)return;
+    $("evSave").disabled=true;st.className="status";st.textContent="";
+    var o={data:d,hora:h,tipo:t,titulo:ti.slice(0,90),fonte:e.fonte||"manual",alterado:new Date().toISOString()};
+    if(e.criado)o.criado=e.criado;if(e.feito)o.feito=e.feito;
+    dbh.doc("eventos/"+e.id).set(o).then(function(){
+      EVEDIT=null;$("ev-ti").value="";$("ev-h").value="";closeReminder();
+    },function(er){st.textContent=dbMsg(er);st.className="status err";$("evSave").disabled=false});
+  };
+})();
+function agnAlterar(id){
+  var e=EVS.filter(function(x){return x.id===id})[0];if(!e||!dbh||!canWrite)return;
+  var lem=e.tipo==="lembrete",nome=lem?"Alterar lembrete":"Alterar evento";
+  openReminder();EVEDIT=e;
+  var t=document.querySelector("#evForm .evtitle");if(t)t.textContent=nome;$("evForm").setAttribute("aria-label",nome);
+  evModo(lem);
+  if(lem){var l=$("ev-d").closest("label");if(l)l.hidden=false}
+  $("ev-d").value=e.data;$("ev-h").value=e.hora||"";$("ev-t").value=e.tipo;$("ev-ti").value=e.titulo;
+  $("evSave").setAttribute("aria-label",lem?"Salvar o lembrete":"Salvar o evento");
 }
 (function(){
   var box=$("agn");if(!box)return;

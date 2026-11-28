@@ -53,7 +53,7 @@ Nesta demo, os cenários, as tarefas e as respostas do Bit, inclusive nos testes
 
 | Aba | O que tem |
 | --- | --- |
-| Agenda | Eventos do dia com as dailies e a indicação de qual participar pela OS do dia anterior, próximos dias, lembretes e o meu reporte. A partir das 18h, mostra o próximo dia útil. Pelo meu reporte se abre o cadastro do dia, que detecta cliente, OS, squad e tipo de atividade a partir do texto. |
+| Agenda | Eventos do dia com as dailies e a indicação de qual participar pela OS do dia anterior, próximos dias, lembretes e o meu reporte. Compromissos e lembretes podem ser alterados pelo lápis ao lado do ×. A partir das 18h, mostra o próximo dia útil. Pelo meu reporte se abre o cadastro do dia, que detecta cliente, OS, squad e tipo de atividade a partir do texto. |
 | Diário | Um cartão por dia, com busca e filtros por time, cliente e tipo de atividade, em lista ou em calendário. |
 | Indicadores | Números do estágio (dias registrados, clientes atendidos, tarefas validadas e dias com melhoria, workshop ou bloqueio) e os clientes com os dias de trabalho de cada um |
 | Tarefas | Tarefas por OS, com situação, cenários de teste e importação do PDF da OS |
@@ -77,7 +77,7 @@ Além dos testes do Bit, a página inteira tem testes end-to-end em [Cypress](ht
 | `01-navegacao` | Abre na Agenda com o dia certo, a página é um documento só em português com prévia de link, cada aba mostra só o seu painel e aponta para ele, as páginas de bastidores abrem pelo menu, o aviso de demonstração abre e fecha e a barra lateral recolhe no computador |
 | `02-diario` | Ordem dos dias, busca, filtros de tipo, time e cliente, botão Limpar, expandir e recolher, troca para o calendário |
 | `03-cadastro` | Detecção de cliente, squad e tipo pelo texto, tarefas sugeridas pelo Bit ao salvar, edição de um dia existente sem duplicar, data obrigatória, nada salvo ao recarregar e rascunho que não volta depois de recarregar |
-| `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar |
+| `04-agenda` | Daily indicada pela OS do dia anterior, reporte agrupado por squad, pergunta do squad de uma OS desconhecida, lembrete que só é removido depois de confirmar, alteração de compromisso e de lembrete, formulário que fecha ao tocar fora e "Ver registro completo" sem barra lateral |
 | `05-bit` | Chat abre e fecha com Esc, responde com os números do relatório, testes da página do Bit e revisão das tarefas lidas do texto |
 | `06-sql` | Consultas prontas, recusa de comandos que não são `SELECT` e de consultas que não são só leitura (`INTO`, arquivos, JavaScript embutido) |
 | `07-tema-e-celular` | Tema escuro lembrado ao recarregar, gaveta do menu no celular, chat que cabe na tela e nenhuma rolagem horizontal |
