@@ -4371,7 +4371,7 @@ function resumir(d,doc){
     if(!it.length)throw {code:"invalid_json"};
     var r={h:rHash(x),itens:it,val:va,gerado:new Date().toISOString()};RES[d]=r;buildStats();
     var tv=normTev(a&&a.tarefas);
-    if(doc){TSUG={d:d,l:tv.map(function(e){return {e:e,st:"pend"}})};buildSug()}
+    if(doc){TSUG={d:d,l:tSugFrom(d,tv)};buildSug();if(!TSUG.l.some(function(s){return s.st==="pend"}))tSugSave()}
     else tSave(d,tv);
     return dbh.doc("resumos/"+d).set(r);
   }).catch(function(e){
@@ -4468,18 +4468,24 @@ function evCreate(d,list){
 }
 function hTxt(h){return h.replace(":","h")}
 /* tarefas que o Bit encontrou: ficam pendentes até você confirmar */
+var TIGN={};
+function tKey(e){return e.os+"|"+e.n}
+/* ao salvar de novo, o que já foi confirmado (mesma OS, tarefa e situação) ou ignorado não volta a pedir confirmação */
+function tSugFrom(d,tv){var ok={},ign={};(TEV[d]||[]).forEach(function(e){ok[tKey(e)+"|"+e.st]=1});(TIGN[d]||[]).forEach(function(k){ign[k]=1});
+  return tv.map(function(e){return ok[tKey(e)+"|"+e.st]?{e:e,st:"ok",old:true}:ign[tKey(e)]?{e:e,st:"no",old:true}:{e:e,st:"pend"}})}
 var TSUG={d:null,l:[]},TREV={on:false,busy:false,tot:0,feitos:0,res:{},conf:{}};
-function tSave(d,tv){TEV[d]=tv;buildTasks();buildStats();buildDaily();if(!dbh)return Promise.resolve();return dbh.doc("tarefasdia/"+d).set({ev:tv.map(function(e){return {os:e.os,tarefa:e.n,situacao:e.st}}),gerado:new Date().toISOString()}).catch(function(){})}
+function tSave(d,tv){TEV[d]=tv;buildTasks();buildStats();buildDaily();if(!dbh)return Promise.resolve();return dbh.doc("tarefasdia/"+d).set({ev:tv.map(function(e){return {os:e.os,tarefa:e.n,situacao:e.st}}),ign:TIGN[d]||[],gerado:new Date().toISOString()}).catch(function(){})}
 function tRow(e,acts){return '<div class="sg tsg"><div class="sg-t"><i class="tsg-dot tsg-'+e.st+'" aria-hidden="true"></i><span><strong>'+esc(dotLab?dotLab(e.os):e.os)+' · '+esc(tName(e))+'</strong><small>'+esc(TST[e.st])+'</small></span></div><div class="sg-a">'+acts+'</div></div>'}
 function tSugHtml(fd){
-  if(TSUG.d!==fd||!TSUG.l.length)return "";
-  var pend=TSUG.l.filter(function(s){return s.st==="pend"}).length;
+  var vis=TSUG.d===fd?TSUG.l.map(function(s,i){return {s:s,i:i}}).filter(function(o){return !o.s.old}):[];
+  if(!vis.length)return "";
+  var pend=vis.filter(function(o){return o.s.st==="pend"}).length;
   return '<div class="sub tsg-hd"><span>Tarefas que o Bit encontrou</span>'+(pend>1?'<button type="button" class="btn sm" data-tsall="1">Confirmar todas</button>':'')+'</div>'+
-    TSUG.l.map(function(s,i){
+    vis.map(function(o){var s=o.s,i=o.i;
       return tRow(s.e,s.st==="pend"?'<button type="button" class="btn sm" data-tsok="'+i+'">Confirmar</button><button type="button" class="btn ghost sm" data-tsno="'+i+'">Ignorar</button>':'<span class="tsg-lab">'+(s.st==="ok"?"Confirmada":"Ignorada")+'</span>');
     }).join("");
 }
-function tSugSave(){var d=TSUG.d;if(!d)return;tSave(d,TSUG.l.filter(function(s){return s.st==="ok"}).map(function(s){return s.e}))}
+function tSugSave(){var d=TSUG.d;if(!d)return;var ig={};(TIGN[d]||[]).forEach(function(k){ig[k]=1});TSUG.l.forEach(function(s){var k=tKey(s.e);if(s.st==="no")ig[k]=1;else if(s.st==="ok")delete ig[k]});TIGN[d]=Object.keys(ig);tSave(d,TSUG.l.filter(function(s){return s.st==="ok"}).map(function(s){return s.e}))}
 function tRevCands(){return DIAS.filter(function(x){return (x.txt||[]).length&&!TEV[x.d]}).map(function(x){return x.d})}
 function tRevStart(){
   if(TREV.busy||!SMP)return;var L=tRevCands();if(!L.length)return;
@@ -5191,7 +5197,7 @@ showTab((location.hash||"").slice(1)||"resumo");
     EVS=snap.docs.map(function(s){return normEv(s.data(),s.id)}).filter(Boolean);buildDaily();buildTasks();
   },function(){});
   db.collection("tarefasdia").onSnapshot(function(snap){
-    TEV={};snap.docs.forEach(function(s){var v=s.data();if(/^\d{4}-\d{2}-\d{2}$/.test(s.id)&&v)TEV[s.id]=normTev(v.ev)});buildTasks();buildDaily();
+    TEV={};TIGN={};snap.docs.forEach(function(s){var v=s.data();if(/^\d{4}-\d{2}-\d{2}$/.test(s.id)&&v){TEV[s.id]=normTev(v.ev);if(Array.isArray(v.ign))TIGN[s.id]=v.ign.map(String).slice(0,80)}});buildTasks();buildDaily();
   },function(){});
   db.collection("tarefas").onSnapshot(function(snap){
     TOV={};snap.docs.forEach(function(s){var v=s.data();if(v&&TST[v.st]&&typeof v.d==="string")TOV[s.id]={st:v.st,d:v.d}});buildTasks();buildDaily();
