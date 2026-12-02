@@ -78,7 +78,8 @@ describe("Diário", () => {
     cy.get("#dvBtnCal").click().should("have.attr", "aria-pressed", "true");
     cy.get("#dvCal").should("be.visible");
     cy.get("#dvLista").should("not.be.visible");
-    cy.get("#calNav").should("contain", "dias registrados");
+    // no começo do mês pode haver um dia só ("1 dia registrado")
+    cy.get("#calNav .cm small").invoke("text").should("match", /^\d+ dias? registrados?$/);
     cy.get("#cal button[data-d]").should("have.length.greaterThan", 0);
 
     cy.get("#dvBtnLista").click().should("have.attr", "aria-pressed", "true");
